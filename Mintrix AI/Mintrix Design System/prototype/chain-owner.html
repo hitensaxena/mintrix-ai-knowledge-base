@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chain Owner — Mintrix Onboarding</title>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations');font-weight:100 700;font-style:normal;font-display:swap}
+:root{
+  --base:#FAF8F5;--indent:#F2EFEC;--s2:#F4F4F4;--white:#FFFFFF;
+  --ink:#333333;--sub:#4D4D4D;--dis:#A6A6A6;--hair:#E5E1DC;--div:#EDEAE5;
+  --success:#3F7A4A;--success-bg:#E8EFE6;--error:#A93F3F;--error-bg:#F0E2E0;--warning:#8B6914;--warning-bg:#F2EAD8;
+  --r-rg:8px;--r-md:12px;--r-lx:16px;
+  --font:'IBM Plex Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--base);color:var(--ink);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+
+/* TOP BAR */
+.topbar{height:48px;border-bottom:1px solid var(--hair);display:flex;align-items:center;padding:0 20px;gap:16px;background:var(--base);flex-shrink:0;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:16px}
+.wordmark{font-size:15px;font-weight:600;letter-spacing:-0.01em}
+.breadcrumb{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--warning);display:inline-block}
+.pulse-label{font-size:12px;color:var(--warning);display:flex;align-items:center;gap:6px}
+.back-hub{font-size:13px;color:var(--sub);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;font-family:var(--font)}
+.back-hub:hover{color:var(--ink)}
+
+/* SHELL */
+.shell{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:240px;border-right:1px solid var(--hair);background:var(--base);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sidebar-org{padding:16px 20px;border-bottom:1px solid var(--div)}
+.sidebar-org-name{font-size:14px;font-weight:500}
+.sidebar-org-sub{font-size:12px;color:var(--sub);margin-top:2px}
+.sidebar-section{padding:12px 0}
+.sidebar-section-label{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dis);padding:0 20px 8px}
+.phase-item{display:flex;align-items:center;gap:10px;padding:8px 20px;cursor:pointer;font-size:13px;color:var(--sub);transition:background .1s}
+.phase-item:hover{background:var(--indent)}
+.phase-item.active{background:var(--indent);color:var(--ink);font-weight:500;border-left:2px solid var(--ink)}
+.phase-item.done{color:var(--success)}
+.phase-num{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--hair);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.phase-item.active .phase-num{background:var(--ink);border-color:var(--ink);color:#fff}
+.phase-item.done .phase-num{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.content{flex:1;overflow-y:auto;padding:40px 48px}
+.content-inner{max-width:640px}
+.phase-label{font-size:12px;color:var(--sub);margin-bottom:6px;font-weight:500}
+h1{font-size:22px;font-weight:400;line-height:1.35;letter-spacing:-0.01em;margin-bottom:6px}
+.subtitle{font-size:14px;color:var(--sub);line-height:1.5;margin-bottom:32px}
+
+/* FORM ELEMENTS */
+.field{margin-bottom:20px}
+.field label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:var(--ink)}
+.field .hint{font-size:12px;color:var(--sub);margin-top:4px}
+input,select,textarea{width:100%;height:40px;border:1px solid var(--hair);border-radius:var(--r-rg);background:var(--white);font-family:var(--font);font-size:14px;color:var(--ink);padding:0 12px;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:#999}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* UPLOAD PLACEHOLDER */
+.upload-zone{border:1.5px dashed var(--hair);border-radius:var(--r-rg);padding:24px;text-align:center;background:var(--indent);cursor:pointer;transition:border-color .15s}
+.upload-zone:hover{border-color:#bbb}
+.upload-zone p{font-size:13px;color:var(--sub);margin-top:8px}
+.upload-zone small{font-size:11px;color:var(--dis);margin-top:4px;display:block}
+
+/* INFO NOTE */
+.info-note{background:var(--indent);border-radius:var(--r-rg);padding:12px 16px;font-size:13px;color:var(--sub);display:flex;align-items:flex-start;gap:8px;margin-top:20px}
+.info-note-warning{background:var(--warning-bg);color:var(--warning)}
+.info-note-success{background:var(--success-bg);color:var(--success)}
+
+/* SCHOOL CARD LIST */
+.school-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.school-card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:14px 16px;display:flex;align-items:center;gap:12px}
+.school-card-body{flex:1}
+.school-card-body h4{font-size:14px;font-weight:500}
+.school-card-body p{font-size:12px;color:var(--sub);margin-top:2px}
+.school-card-actions{display:flex;gap:8px;flex-shrink:0}
+.btn-sm{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px;border-radius:var(--r-rg);font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--hair);background:var(--white);color:var(--sub);transition:background .1s}
+.btn-sm:hover{background:var(--indent)}
+.btn-sm.danger:hover{color:var(--error);border-color:var(--error-bg)}
+.school-add-card{border:1.5px dashed var(--hair);border-radius:var(--r-rg);padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--sub);background:transparent;width:100%;font-family:var(--font);transition:background .1s}
+.school-add-card:hover{background:var(--indent)}
+
+/* INVITE ROW */
+.invite-list{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+.invite-row{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:14px 16px;display:flex;align-items:center;gap:12px}
+.invite-school-name{font-size:13px;font-weight:500;min-width:180px;flex-shrink:0}
+.invite-row input{flex:1;height:36px;font-size:13px}
+.btn-invite{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:var(--r-rg);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;border:none;background:var(--ink);color:#fff;white-space:nowrap;flex-shrink:0;transition:opacity .15s}
+.btn-invite:hover{opacity:.85}
+.btn-invite.invited{background:var(--success-bg);color:var(--success);pointer-events:none}
+
+/* PORTFOLIO TABLE */
+.portfolio-table{border:1px solid var(--hair);border-radius:var(--r-rg);overflow:hidden;margin-bottom:20px}
+.portfolio-header{display:grid;grid-template-columns:1.6fr 2fr 80px 100px 120px;padding:10px 16px;background:var(--indent);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);gap:12px}
+.portfolio-row{display:grid;grid-template-columns:1.6fr 2fr 80px 100px 120px;padding:14px 16px;font-size:13px;border-top:1px solid var(--div);gap:12px;align-items:center}
+.portfolio-row-name{font-weight:500}
+.progress-wrap{display:flex;align-items:center;gap:8px}
+.progress-bar-track{flex:1;height:4px;background:var(--div);border-radius:2px;overflow:hidden}
+.progress-bar-fill{height:100%;border-radius:2px;background:var(--ink)}
+.progress-label{font-size:12px;color:var(--sub);white-space:nowrap}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px}
+.tag-neutral{background:var(--indent);color:var(--sub)}
+.tag-success{background:var(--success-bg);color:var(--success)}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--hair);padding:12px 48px;display:flex;align-items:center;justify-content:space-between;background:var(--base);flex-shrink:0}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:var(--r-md);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;border:none;transition:opacity .15s}
+.btn:hover{opacity:.88}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-secondary{background:var(--indent);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--sub);font-size:13px;height:auto;padding:4px 0}
+.btn-ghost:hover{text-decoration:underline;opacity:1}
+.btn-large{height:44px;padding:0 28px;font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="back-hub" onclick="location.href='index.html'"><i data-lucide="arrow-left" style="width:14px;height:14px"></i> All personas</button>
+    <span style="color:var(--hair)">|</span>
+    <span class="wordmark">Mintrix</span>
+    <div class="breadcrumb">
+      <span>Chain Owner</span>
+      <i data-lucide="chevron-right" style="width:12px;height:12px;color:var(--dis)"></i>
+      <span id="breadcrumb-screen">Org profile</span>
+    </div>
+  </div>
+  <div class="topbar-right" id="topbar-right"></div>
+</header>
+
+<div class="shell">
+
+  <nav class="sidebar">
+    <div class="sidebar-org">
+      <div class="sidebar-org-name">Greenfield Education Trust</div>
+      <div class="sidebar-org-sub">Chain owner setup</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Setup</div>
+      <div class="phase-item active" id="nav-0" onclick="goScreen(0)">
+        <div class="phase-num" id="pnum-0">1</div>
+        <span>Org profile</span>
+      </div>
+      <div class="phase-item" id="nav-1" onclick="goScreen(1)">
+        <div class="phase-num" id="pnum-1">2</div>
+        <span>Schools</span>
+      </div>
+      <div class="phase-item" id="nav-2" onclick="goScreen(2)">
+        <div class="phase-num" id="pnum-2">3</div>
+        <span>Invite admins</span>
+      </div>
+      <div class="phase-item" id="nav-3" onclick="goScreen(3)">
+        <div class="phase-num" id="pnum-3">4</div>
+        <span>Portfolio</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="content" id="content">
+
+      <!-- SCREEN 0: Org Profile -->
+      <div class="content-inner screen" id="s0">
+        <div class="phase-label">Step 1 of 4 — Organisation profile</div>
+        <h1>Set up your organisation.</h1>
+        <p class="subtitle">This seeds the default branding and board for all your school instances.</p>
+
+        <div class="field">
+          <label>Organisation name</label>
+          <input type="text" value="Greenfield Education Trust">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>HQ city</label>
+            <select>
+              <option selected>Bengaluru</option>
+              <option>Mumbai</option>
+              <option>Delhi</option>
+              <option>Chennai</option>
+              <option>Hyderabad</option>
+              <option>Pune</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Website <span style="font-weight:400;color:var(--sub)">(optional)</span></label>
+            <input type="url" placeholder="https://greenfieldtrust.edu.in">
+          </div>
+        </div>
+        <div class="field">
+          <label>Logo</label>
+          <div class="upload-zone">
+            <i data-lucide="image" style="width:28px;height:28px;color:var(--dis)"></i>
+            <p>Upload logo — PNG or SVG, min 200×200px</p>
+            <small>Drag and drop, or click to browse</small>
+          </div>
+        </div>
+
+        <div class="info-note">
+          <i data-lucide="info" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i>
+          Schools will inherit your board preference as a starting point — they can override in Phase 1.
+        </div>
+      </div>
+
+      <!-- SCREEN 1: Add Schools -->
+      <div class="content-inner screen" id="s1" style="display:none">
+        <div class="phase-label">Step 2 of 4 — Add schools</div>
+        <h1>Which schools are in the trust?</h1>
+        <p class="subtitle">Add each school instance. School Admins will complete their own setup after you invite them.</p>
+
+        <div class="school-list">
+          <div class="school-card">
+            <div style="width:36px;height:36px;border-radius:var(--r-rg);background:var(--indent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <i data-lucide="school" style="width:16px;height:16px"></i>
+            </div>
+            <div class="school-card-body">
+              <h4>Greenfield High School</h4>
+              <p>Bengaluru · CBSE</p>
+            </div>
+            <div class="school-card-actions">
+              <button class="btn-sm"><i data-lucide="pencil" style="width:12px;height:12px"></i> Edit</button>
+              <button class="btn-sm danger"><i data-lucide="trash-2" style="width:12px;height:12px"></i> Remove</button>
+            </div>
+          </div>
+          <div class="school-card">
+            <div style="width:36px;height:36px;border-radius:var(--r-rg);background:var(--indent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <i data-lucide="school" style="width:16px;height:16px"></i>
+            </div>
+            <div class="school-card-body">
+              <h4>Greenfield Junior School</h4>
+              <p>Bengaluru · CBSE</p>
+            </div>
+            <div class="school-card-actions">
+              <button class="btn-sm"><i data-lucide="pencil" style="width:12px;height:12px"></i> Edit</button>
+              <button class="btn-sm danger"><i data-lucide="trash-2" style="width:12px;height:12px"></i> Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="school-add-card">
+          <i data-lucide="plus" style="width:14px;height:14px"></i>
+          Add another school
+        </button>
+
+        <div class="info-note" style="margin-top:16px">
+          <i data-lucide="info" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i>
+          Each school gets its own Admin. You can add more schools at any time.
+        </div>
+      </div>
+
+      <!-- SCREEN 2: Invite School Admins -->
+      <div class="content-inner screen" id="s2" style="display:none">
+        <div class="phase-label">Step 3 of 4 — Invite school admins</div>
+        <h1>Invite your school administrators.</h1>
+        <p class="subtitle">Each school Admin will receive an activation email and complete their own 6-phase setup.</p>
+
+        <div class="invite-list">
+          <div class="invite-row">
+            <span class="invite-school-name"><i data-lucide="school" style="width:13px;height:13px;vertical-align:-2px;margin-right:6px"></i>Greenfield High School</span>
+            <input type="email" value="admin@greenfieldhs.edu.in" readonly style="background:var(--indent);color:var(--sub)">
+            <button class="btn-invite invited"><i data-lucide="check" style="width:13px;height:13px"></i> Invited</button>
+          </div>
+          <div class="invite-row">
+            <span class="invite-school-name"><i data-lucide="school" style="width:13px;height:13px;vertical-align:-2px;margin-right:6px"></i>Greenfield Junior School</span>
+            <input type="email" placeholder="Admin email">
+            <button class="btn-invite">Send invite</button>
+          </div>
+        </div>
+
+        <div class="info-note">
+          <i data-lucide="clock" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i>
+          Invite links expire in 7 days. You can resend from the Portfolio View.
+        </div>
+      </div>
+
+      <!-- SCREEN 3: Portfolio View -->
+      <div class="content-inner screen" id="s3" style="display:none">
+        <div class="phase-label">Portfolio — Greenfield Education Trust</div>
+        <h1>Your trust is set up.</h1>
+        <p class="subtitle">Monitor setup progress and activation across your schools. Cross-school insights will surface as data builds up.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px">
+          <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:14px;text-align:center">
+            <div style="font-size:22px;font-weight:600;letter-spacing:-0.02em;line-height:1">2</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:4px">Schools</div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:14px;text-align:center">
+            <div style="font-size:22px;font-weight:600;letter-spacing:-0.02em;line-height:1">847</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:4px">Students</div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:14px;text-align:center">
+            <div style="font-size:22px;font-weight:600;letter-spacing:-0.02em;line-height:1">62</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:4px">Staff</div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:14px;text-align:center">
+            <div style="font-size:22px;font-weight:600;letter-spacing:-0.02em;line-height:1">1</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:4px">Pending invite</div>
+          </div>
+        </div>
+
+        <div class="portfolio-table">
+          <div class="portfolio-header">
+            <span>School</span>
+            <span>Setup progress</span>
+            <span>Staff</span>
+            <span>Students</span>
+            <span>Calibration</span>
+          </div>
+          <div class="portfolio-row">
+            <div>
+              <div class="portfolio-row-name">Greenfield High School</div>
+              <div style="font-size:11px;color:var(--sub);margin-top:2px">Bengaluru · CBSE</div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-bar-track"><div class="progress-bar-fill" style="width:100%"></div></div>
+              <span class="progress-label" style="color:var(--success)">Live ✓</span>
+            </div>
+            <span>62</span>
+            <span>847</span>
+            <span class="tag" style="background:var(--warning-bg);color:var(--warning)">Day 1 of 14</span>
+          </div>
+          <div class="portfolio-row">
+            <div>
+              <div class="portfolio-row-name">Greenfield Junior School</div>
+              <div style="font-size:11px;color:var(--sub);margin-top:2px">Bengaluru · CBSE</div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-bar-track"><div class="progress-bar-fill" style="width:4%"></div></div>
+              <span class="progress-label" style="color:var(--dis)">Admin invited</span>
+            </div>
+            <span style="color:var(--dis)">—</span>
+            <span style="color:var(--dis)">—</span>
+            <span style="color:var(--dis)">—</span>
+          </div>
+        </div>
+
+        <div style="background:var(--warning-bg);border:1px solid #D4B87A;border-radius:var(--r-rg);padding:14px 16px;display:flex;align-items:flex-start;gap:10px;margin-bottom:20px">
+          <i data-lucide="clock" style="width:15px;height:15px;color:var(--warning);flex-shrink:0;margin-top:1px"></i>
+          <div>
+            <div style="font-size:13px;font-weight:500;color:var(--warning)">Junior School admin hasn't accepted the invite yet</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:2px">Invite link expires in 7 days. <a href="#" style="color:var(--ink)">Resend invite →</a></div>
+          </div>
+        </div>
+
+        <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px 20px;display:flex;align-items:flex-start;gap:12px">
+          <i data-lucide="building-2" style="width:16px;height:16px;flex-shrink:0;margin-top:1px;color:var(--sub)"></i>
+          <div>
+            <div style="font-size:13px;font-weight:500">Trust portfolio is live</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:2px">Add schools, manage admins, and approve autonomy upgrades from here. Greenfield High is in Calibration — proposals will appear from Day 3.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+
+    <footer class="footer" id="footer">
+      <button class="btn btn-ghost" id="skip-btn" onclick="nextScreen()">Skip for now</button>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn btn-secondary" id="back-btn" onclick="prevScreen()" style="display:none">Back</button>
+        <button class="btn btn-primary btn-large" id="next-btn" onclick="nextScreen()">Save &amp; continue</button>
+      </div>
+    </footer>
+
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<script>
+lucide.createIcons();
+
+let current = 0;
+const total = 3;
+const labels = ['Org profile','Schools','Invite admins','Portfolio'];
+const nextLabels = ['Save & continue','Save & continue','Save & continue','Done — go to portfolio'];
+const skipVisible = [true,true,true,false];
+const backVisible = [false,true,true,true];
+
+function show(n){
+  document.querySelectorAll('.screen').forEach((s,i)=>s.style.display=i===n?'':'none');
+  current=n;
+  document.getElementById('breadcrumb-screen').textContent=labels[n];
+
+  // sidebar nav
+  for(let i=0;i<=3;i++){
+    const nav=document.getElementById('nav-'+i);
+    const pnum=document.getElementById('pnum-'+i);
+    if(!nav)continue;
+    nav.className='phase-item';
+    pnum.textContent=i+1;
+    if(i===n){nav.classList.add('active')}
+    else if(i<n){nav.classList.add('done');pnum.textContent='✓'}
+  }
+
+  // pulse dot — only visible during active setup, hide on portfolio
+  const tr=document.getElementById('topbar-right');
+  if(n<3){tr.innerHTML='<div class="pulse-label"><span class="pulse-dot"></span> Setting up trust</div>';}
+  else{tr.innerHTML='';}
+
+  // footer
+  const footer=document.getElementById('footer');
+  if(n===3){
+    footer.style.display='none';
+  } else {
+    footer.style.display='';
+    footer.innerHTML='<button class="btn btn-ghost" id="skip-btn" onclick="nextScreen()">Skip for now</button><div style="display:flex;gap:10px;align-items:center"><button class="btn btn-secondary" id="back-btn" onclick="prevScreen()" style="display:none">Back</button><button class="btn btn-primary btn-large" id="next-btn" onclick="nextScreen()">Save &amp; continue</button></div>';
+    const nextBtn=document.getElementById('next-btn');
+    const skipBtn=document.getElementById('skip-btn');
+    const backBtn=document.getElementById('back-btn');
+    if(nextBtn) nextBtn.textContent=nextLabels[n];
+    if(skipBtn) skipBtn.style.display=skipVisible[n]?'':'none';
+    if(backBtn) backBtn.style.display=backVisible[n]?'':'none';
+  }
+}
+
+function goScreen(n){show(n);}
+function nextScreen(){if(current<total)show(current+1);}
+function prevScreen(){if(current>0)show(current-1);}
+
+show(0);
+</script>
+</body>
+</html>

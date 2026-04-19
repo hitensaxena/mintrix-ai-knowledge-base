@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOD First-Run — Mintrix Onboarding</title>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations');font-weight:100 700;font-style:normal;font-display:swap}
+:root{
+  --base:#FAF8F5;--indent:#F2EFEC;--s2:#F4F4F4;--white:#FFFFFF;
+  --ink:#333333;--sub:#4D4D4D;--dis:#A6A6A6;--hair:#E5E1DC;--div:#EDEAE5;
+  --success:#3F7A4A;--success-bg:#E8EFE6;--error:#A93F3F;--error-bg:#F0E2E0;--warning:#8B6914;--warning-bg:#F2EAD8;
+  --r-rg:8px;--r-md:12px;--r-lx:16px;
+  --font:'IBM Plex Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--base);color:var(--ink);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+
+/* TOP BAR */
+.topbar{height:48px;border-bottom:1px solid var(--hair);display:flex;align-items:center;padding:0 20px;gap:16px;background:var(--base);flex-shrink:0;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:16px}
+.wordmark{font-size:15px;font-weight:600;letter-spacing:-0.01em}
+.breadcrumb{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--warning);display:inline-block}
+.pulse-label{font-size:12px;color:var(--warning);display:flex;align-items:center;gap:6px}
+.back-hub{font-size:13px;color:var(--sub);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;font-family:var(--font)}
+.back-hub:hover{color:var(--ink)}
+
+/* SHELL */
+.shell{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:240px;border-right:1px solid var(--hair);background:var(--base);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sidebar-user{padding:16px 20px;border-bottom:1px solid var(--div)}
+.sidebar-user-name{font-size:14px;font-weight:500}
+.sidebar-user-sub{font-size:12px;color:var(--sub);margin-top:2px}
+.sidebar-section{padding:12px 0}
+.sidebar-section-label{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dis);padding:0 20px 8px}
+.phase-item{display:flex;align-items:center;gap:10px;padding:8px 20px;cursor:pointer;font-size:13px;color:var(--sub);transition:background .1s}
+.phase-item:hover{background:var(--indent)}
+.phase-item.active{background:var(--indent);color:var(--ink);font-weight:500;border-left:2px solid var(--ink)}
+.phase-item.done{color:var(--success)}
+.phase-num{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--hair);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.phase-item.active .phase-num{background:var(--ink);border-color:var(--ink);color:#fff}
+.phase-item.done .phase-num{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.content{flex:1;overflow-y:auto;padding:40px 48px}
+.content-inner{max-width:640px}
+.phase-label{font-size:12px;color:var(--sub);margin-bottom:6px;font-weight:500}
+h1{font-size:22px;font-weight:400;line-height:1.35;letter-spacing:-0.01em;margin-bottom:6px}
+.subtitle{font-size:14px;color:var(--sub);line-height:1.5;margin-bottom:32px}
+
+/* FORM ELEMENTS */
+.field{margin-bottom:20px}
+.field label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:var(--ink)}
+.field .hint{font-size:12px;color:var(--sub);margin-top:4px}
+input,select,textarea{width:100%;height:40px;border:1px solid var(--hair);border-radius:var(--r-rg);background:var(--white);font-family:var(--font);font-size:14px;color:var(--ink);padding:0 12px;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:#999}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* INFO NOTE */
+.info-note{background:var(--indent);border-radius:var(--r-rg);padding:12px 16px;font-size:13px;color:var(--sub);display:flex;align-items:flex-start;gap:8px;margin-top:20px}
+
+/* TEACHER ROWS */
+.teacher-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.teacher-card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:12px 16px;display:flex;align-items:center;gap:12px}
+.teacher-avatar{width:34px;height:34px;border-radius:50%;background:var(--indent);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--sub);flex-shrink:0}
+.teacher-body{flex:1}
+.teacher-body h4{font-size:13px;font-weight:500}
+.teacher-body p{font-size:12px;color:var(--sub);margin-top:1px}
+.teacher-actions{flex-shrink:0}
+.btn-ghost-small{background:none;border:none;font-family:var(--font);font-size:12px;color:var(--sub);cursor:pointer;padding:4px 8px;border-radius:var(--r-rg);transition:background .1s}
+.btn-ghost-small:hover{background:var(--indent)}
+.ghost-add-btn{border:1.5px dashed var(--hair);border-radius:var(--r-rg);padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--sub);background:transparent;width:100%;font-family:var(--font);transition:background .1s}
+.ghost-add-btn:hover{background:var(--indent)}
+
+/* INVITE ROW (HOD version — name + email + role + add) */
+.staff-invite-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.staff-invite-row{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.staff-invite-row input{height:36px;font-size:13px;flex:1;min-width:0}
+.staff-invite-row select{height:36px;font-size:13px;flex:0 0 150px}
+.btn-add{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 14px;border-radius:var(--r-rg);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;border:none;background:var(--ink);color:#fff;white-space:nowrap;flex-shrink:0;transition:opacity .15s}
+.btn-add:hover{opacity:.85}
+.btn-add.added{background:var(--success-bg);color:var(--success);pointer-events:none}
+
+/* AUTONOMY CARDS */
+.autonomy-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.autonomy-card{border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px 18px;cursor:pointer;transition:border-color .15s,background .15s;display:flex;align-items:flex-start;gap:14px}
+.autonomy-card:hover{border-color:#bbb}
+.autonomy-card.selected{border-color:var(--ink);background:var(--white)}
+.autonomy-card.disabled-card{opacity:.55;cursor:not-allowed;pointer-events:none}
+.radio-outer{width:18px;height:18px;border-radius:50%;border:2px solid var(--hair);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:border-color .15s}
+.autonomy-card.selected .radio-outer{border-color:var(--ink)}
+.radio-inner{width:8px;height:8px;border-radius:50%;background:var(--ink);display:none}
+.autonomy-card.selected .radio-inner{display:block}
+.autonomy-body h4{font-size:14px;font-weight:500;margin-bottom:3px}
+.autonomy-body p{font-size:13px;color:var(--sub);line-height:1.4}
+.autonomy-body .disabled-note{font-size:11px;color:var(--dis);margin-top:6px}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--hair);padding:12px 48px;display:flex;align-items:center;justify-content:space-between;background:var(--base);flex-shrink:0}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:var(--r-md);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;border:none;transition:opacity .15s}
+.btn:hover{opacity:.88}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-secondary{background:var(--indent);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--sub);font-size:13px;height:auto;padding:4px 0}
+.btn-ghost:hover{text-decoration:underline;opacity:1}
+.btn-large{height:44px;padding:0 28px;font-size:15px}
+
+/* CALIBRATION BAR */
+.cal-bar-wrap{display:flex;flex-direction:column;gap:6px}
+.cal-bar-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+.cal-bar-track{height:6px;background:var(--div);border-radius:3px;position:relative;overflow:visible}
+.cal-bar-fill{height:100%;background:var(--warning);border-radius:3px;width:7.14%}
+.cal-bar-marker{position:absolute;top:-4px;left:7.14%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--warning);border:2px solid var(--base)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.stat-card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px;text-align:center}
+.stat-num{font-size:26px;font-weight:600;letter-spacing:-0.02em;line-height:1}
+.stat-label{font-size:12px;color:var(--sub);margin-top:4px}
+.section-eyebrow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--dis);margin-bottom:10px}
+.status-badge-ok{font-size:12px;color:var(--success);display:flex;align-items:center;gap:4px}
+.status-badge-pending{font-size:12px;color:var(--dis);display:flex;align-items:center;gap:4px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="back-hub" onclick="location.href='index.html'"><i data-lucide="arrow-left" style="width:14px;height:14px"></i> All personas</button>
+    <span style="color:var(--hair)">|</span>
+    <span class="wordmark">Mintrix</span>
+    <div class="breadcrumb">
+      <span>HOD</span>
+      <i data-lucide="chevron-right" style="width:12px;height:12px;color:var(--dis)"></i>
+      <span id="breadcrumb-screen">Profile</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="pulse-label"><span class="pulse-dot"></span> Calibrating · Day 1 of 14</div>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="sidebar">
+    <div class="sidebar-user">
+      <div class="sidebar-user-name">Dr. Kavita Nair</div>
+      <div class="sidebar-user-sub">HOD Science</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">First-run</div>
+      <div class="phase-item active" id="nav-0" onclick="goScreen(0)">
+        <div class="phase-num" id="pnum-0">1</div>
+        <span>Profile</span>
+      </div>
+      <div class="phase-item" id="nav-1" onclick="goScreen(1)">
+        <div class="phase-num" id="pnum-1">2</div>
+        <span>Department scope</span>
+      </div>
+      <div class="phase-item" id="nav-2" onclick="goScreen(2)">
+        <div class="phase-num" id="pnum-2">3</div>
+        <span>Invite staff</span>
+      </div>
+      <div class="phase-item" id="nav-3" onclick="goScreen(3)">
+        <div class="phase-num" id="pnum-3">4</div>
+        <span>Autonomy defaults</span>
+      </div>
+      <div class="phase-item" id="nav-4" onclick="goScreen(4)">
+        <div class="phase-num" id="pnum-4">5</div>
+        <span>Department home</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="content" id="content">
+
+      <!-- SCREEN 0: Profile Confirm -->
+      <div class="content-inner screen" id="s0">
+        <div class="phase-label">Step 1 of 4 — Your profile</div>
+        <h1>You lead the Science department.</h1>
+        <p class="subtitle">Confirm your details — about 2 minutes. You can edit these anytime in Settings.</p>
+
+        <div class="field">
+          <label>Full name</label>
+          <input type="text" value="Dr. Kavita Nair">
+        </div>
+        <div class="field">
+          <label>Phone number</label>
+          <input type="tel" placeholder="+91 98XXXXXXXX">
+        </div>
+        <div class="field">
+          <label>Department</label>
+          <input type="text" value="Science — Grades 8–12" readonly style="background:var(--indent);color:var(--sub)">
+          <div class="hint">Assigned by your School Admin. Contact them to change this.</div>
+        </div>
+        <div class="field">
+          <label>Language preference</label>
+          <select>
+            <option selected>English</option>
+            <option>Hindi</option>
+            <option>Hinglish</option>
+          </select>
+        </div>
+
+        <div class="info-note">
+          <i data-lucide="user" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i>
+          Your account was created by Ananya Krishnan (School Admin).
+        </div>
+      </div>
+
+      <!-- SCREEN 1: Department Scope -->
+      <div class="content-inner screen" id="s1" style="display:none">
+        <div class="phase-label">Step 2 of 4 — Scope your department</div>
+        <h1>Review your Science department.</h1>
+        <p class="subtitle">Mintrix pre-mapped teachers from the Phase 4 staff import. Adjust if anything looks off.</p>
+
+        <div class="teacher-list">
+          <div class="teacher-card">
+            <div class="teacher-avatar">RK</div>
+            <div class="teacher-body">
+              <h4>Mr. Rajesh Kumar</h4>
+              <p>Physics · Grades 9, 10</p>
+            </div>
+            <div class="teacher-actions">
+              <button class="btn-ghost-small">Change section</button>
+            </div>
+          </div>
+          <div class="teacher-card">
+            <div class="teacher-avatar">PJ</div>
+            <div class="teacher-body">
+              <h4>Ms. Priya Joshi</h4>
+              <p>Chemistry · Grades 8, 9</p>
+            </div>
+            <div class="teacher-actions">
+              <button class="btn-ghost-small">Change section</button>
+            </div>
+          </div>
+          <div class="teacher-card">
+            <div class="teacher-avatar">SN</div>
+            <div class="teacher-body">
+              <h4>Mr. Suresh Nair</h4>
+              <p>Biology · Grades 10, 11, 12</p>
+            </div>
+            <div class="teacher-actions">
+              <button class="btn-ghost-small">Change section</button>
+            </div>
+          </div>
+          <div class="teacher-card">
+            <div class="teacher-avatar">AT</div>
+            <div class="teacher-body">
+              <h4>Ms. Anita Thomas</h4>
+              <p>Science · Grade 8</p>
+            </div>
+            <div class="teacher-actions">
+              <button class="btn-ghost-small">Change section</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="ghost-add-btn">
+          <i data-lucide="plus" style="width:14px;height:14px"></i>
+          Assign more teachers
+        </button>
+
+        <div class="info-note" style="margin-top:16px">
+          <i data-lucide="door-open" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i>
+          2 rooms are assigned to Science. <a href="#" style="color:var(--ink)">View room schedule →</a>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: Invite Staff -->
+      <div class="content-inner screen" id="s2" style="display:none">
+        <div class="phase-label">Step 3 of 4 — Missing staff</div>
+        <h1>Anyone missing from your department?</h1>
+        <p class="subtitle">Staff added here will receive activation emails with their section assignments.</p>
+
+        <div class="staff-invite-list">
+          <!-- Pre-filled added row -->
+          <div class="staff-invite-row">
+            <input type="text" value="Ms. Deepa Sharma" readonly style="background:var(--indent);color:var(--sub)">
+            <input type="email" value="deepa@greenfieldhs.edu.in" readonly style="background:var(--indent);color:var(--sub)">
+            <select style="background:var(--indent);color:var(--sub)"><option>Physics Teacher</option></select>
+            <button class="btn-add added"><i data-lucide="check" style="width:13px;height:13px"></i> Added</button>
+          </div>
+          <!-- Empty row for new addition -->
+          <div class="staff-invite-row">
+            <input type="text" placeholder="Full name">
+            <input type="email" placeholder="Email address">
+            <select>
+              <option value="">Role</option>
+              <option>Physics Teacher</option>
+              <option>Chemistry Teacher</option>
+              <option>Biology Teacher</option>
+              <option>Science Teacher</option>
+              <option>Lab Assistant</option>
+            </select>
+            <button class="btn-add"><i data-lucide="plus" style="width:13px;height:13px"></i> Add</button>
+          </div>
+        </div>
+
+        <div class="info-note">
+          <i data-lucide="info" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i>
+          Skip for now — you can add staff from Department Settings at any time.
+        </div>
+      </div>
+
+      <!-- SCREEN 3: Autonomy Preferences -->
+      <div class="content-inner screen" id="s3" style="display:none">
+        <div class="phase-label">Step 4 of 4 — AI defaults</div>
+        <h1>How much should Mintrix do for your department?</h1>
+        <p class="subtitle">These are starting defaults. Your Principal will review and may adjust during the 14-day Calibration Period.</p>
+
+        <div class="autonomy-list">
+          <div class="autonomy-card selected" id="aut-0" onclick="selectAutonomy(0)">
+            <div class="radio-outer"><div class="radio-inner"></div></div>
+            <div class="autonomy-body">
+              <h4>L1 — Show me suggestions</h4>
+              <p>Mintrix drafts actions; I approve every one.</p>
+            </div>
+          </div>
+          <div class="autonomy-card" id="aut-1" onclick="selectAutonomy(1)">
+            <div class="radio-outer"><div class="radio-inner"></div></div>
+            <div class="autonomy-body">
+              <h4>L2 — Prepare actions</h4>
+              <p>Mintrix prepares routine actions (like attendance reminders) ready to send — I review before they go.</p>
+            </div>
+          </div>
+          <div class="autonomy-card disabled-card" id="aut-2">
+            <div class="radio-outer"><div class="radio-inner"></div></div>
+            <div class="autonomy-body">
+              <h4>L3 — Handle routine tasks</h4>
+              <p>Mintrix handles clearly routine tasks autonomously. I see a log.</p>
+              <div class="disabled-note">Requires Principal approval during Calibration.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: HOD Department Home -->
+      <div class="content-inner screen" id="s4" style="display:none">
+        <div class="phase-label">You're set — Day 1 of 14</div>
+        <h1>Science department is live.</h1>
+        <p class="subtitle">Mintrix is watching your department. Calibration proposals from your Principal will appear here from Day 3 onwards.</p>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-num">5</div>
+            <div class="stat-label">Teachers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">5</div>
+            <div class="stat-label">Subjects</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Rooms</div>
+          </div>
+        </div>
+
+        <div style="background:var(--warning-bg);border:1px solid #D4B87A;border-radius:var(--r-rg);padding:14px 16px;display:flex;align-items:flex-start;gap:10px;margin-bottom:24px">
+          <i data-lucide="alert-triangle" style="width:15px;height:15px;color:var(--warning);flex-shrink:0;margin-top:1px"></i>
+          <div>
+            <div style="font-size:13px;font-weight:500;color:var(--warning)">2 teachers haven't activated yet</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:3px">Mr. Suresh Nair and Ms. Deepa Sharma haven't completed first-run. <a href="#" style="color:var(--ink)">Send reminder →</a></div>
+          </div>
+        </div>
+
+        <div class="section-eyebrow">Staff status</div>
+        <div class="teacher-list" style="margin-bottom:28px">
+          <div class="teacher-card">
+            <div class="teacher-avatar">RK</div>
+            <div class="teacher-body"><h4>Mr. Rajesh Kumar</h4><p>Physics · Grades 9, 10</p></div>
+            <span class="status-badge-ok"><i data-lucide="check-circle" style="width:13px;height:13px"></i> Active</span>
+          </div>
+          <div class="teacher-card">
+            <div class="teacher-avatar">PJ</div>
+            <div class="teacher-body"><h4>Ms. Priya Joshi</h4><p>Chemistry · Grades 8, 9</p></div>
+            <span class="status-badge-ok"><i data-lucide="check-circle" style="width:13px;height:13px"></i> Active</span>
+          </div>
+          <div class="teacher-card">
+            <div class="teacher-avatar">SN</div>
+            <div class="teacher-body"><h4>Mr. Suresh Nair</h4><p>Biology · Grades 10–12</p></div>
+            <span class="status-badge-pending"><i data-lucide="clock" style="width:13px;height:13px"></i> Not activated</span>
+          </div>
+          <div class="teacher-card">
+            <div class="teacher-avatar">AT</div>
+            <div class="teacher-body"><h4>Ms. Anita Thomas</h4><p>Science · Grade 8</p></div>
+            <span class="status-badge-ok"><i data-lucide="check-circle" style="width:13px;height:13px"></i> Active</span>
+          </div>
+          <div class="teacher-card">
+            <div class="teacher-avatar">DS</div>
+            <div class="teacher-body"><h4>Ms. Deepa Sharma</h4><p>Physics · Grades 11, 12</p></div>
+            <span class="status-badge-pending"><i data-lucide="clock" style="width:13px;height:13px"></i> Not activated</span>
+          </div>
+        </div>
+
+        <div class="cal-bar-wrap">
+          <div class="cal-bar-labels">
+            <span>Calibration · Day 1</span>
+            <span>Day 14</span>
+          </div>
+          <div class="cal-bar-track">
+            <div class="cal-bar-fill"></div>
+            <div class="cal-bar-marker"></div>
+          </div>
+          <div style="font-size:12px;color:var(--sub);margin-top:8px">Your autonomy defaults are set to <strong>L1 — suggestions only</strong>. Your Principal may propose upgrades after Day 3.</div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+
+    <footer class="footer" id="footer">
+      <button class="btn btn-ghost" id="skip-btn" onclick="nextScreen()">Skip for now</button>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn btn-secondary" id="back-btn" onclick="prevScreen()" style="display:none">Back</button>
+        <button class="btn btn-primary btn-large" id="next-btn" onclick="nextScreen()">Save &amp; continue</button>
+      </div>
+    </footer>
+
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<script>
+lucide.createIcons();
+
+let current = 0;
+const total = 4;
+const labels = ['Profile','Department scope','Invite staff','Autonomy defaults','Department home'];
+const nextLabels = ['Save & continue','Save & continue','Save & continue','Set defaults & finish',''];
+const skipVisible = [false,true,true,false,false];
+const backVisible = [false,true,true,true,false];
+
+function show(n){
+  document.querySelectorAll('.screen').forEach((s,i)=>s.style.display=i===n?'':'none');
+  current=n;
+  document.getElementById('breadcrumb-screen').textContent=labels[n];
+
+  for(let i=0;i<=4;i++){
+    const nav=document.getElementById('nav-'+i);
+    const pnum=document.getElementById('pnum-'+i);
+    if(!nav)continue;
+    nav.className='phase-item';
+    pnum.textContent=i+1;
+    if(i===n){nav.classList.add('active')}
+    else if(i<n){nav.classList.add('done');pnum.textContent='✓'}
+  }
+
+  const footer=document.getElementById('footer');
+  if(n===4){
+    footer.style.display='none';
+  } else if(n===3){
+    footer.style.display='';
+    footer.innerHTML='<div></div><div style="display:flex;gap:10px;align-items:center"><button class="btn btn-secondary btn-large" onclick="show(2)">Back</button><button class="btn btn-primary btn-large" onclick="show(4)">Set defaults &amp; finish</button></div>';
+  } else {
+    footer.style.display='';
+    footer.innerHTML='<button class="btn btn-ghost" id="skip-btn" onclick="nextScreen()">Skip for now</button><div style="display:flex;gap:10px;align-items:center"><button class="btn btn-secondary" id="back-btn" onclick="prevScreen()" style="display:none">Back</button><button class="btn btn-primary btn-large" id="next-btn" onclick="nextScreen()">Save &amp; continue</button></div>';
+    const nextBtn=document.getElementById('next-btn');
+    const skipBtn=document.getElementById('skip-btn');
+    const backBtn=document.getElementById('back-btn');
+    if(nextBtn) nextBtn.textContent=nextLabels[n];
+    if(skipBtn) skipBtn.style.display=skipVisible[n]?'':'none';
+    if(backBtn) backBtn.style.display=backVisible[n]?'':'none';
+  }
+}
+
+function goScreen(n){show(n);}
+function nextScreen(){if(current<total)show(current+1);}
+function prevScreen(){if(current>0)show(current-1);}
+
+function selectAutonomy(n){
+  for(let i=0;i<3;i++){
+    const card=document.getElementById('aut-'+i);
+    if(card&&!card.classList.contains('disabled-card')){
+      card.classList.remove('selected');
+    }
+  }
+  const chosen=document.getElementById('aut-'+n);
+  if(chosen)chosen.classList.add('selected');
+}
+
+show(0);
+</script>
+</body>
+</html>

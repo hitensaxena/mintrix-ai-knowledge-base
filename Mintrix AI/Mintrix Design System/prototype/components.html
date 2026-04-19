@@ -1,0 +1,1952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Component Sheet — Mintrix Design System</title>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations');font-weight:100 700;font-style:normal;font-display:swap}
+:root{
+  --base:#FAF8F5;--indent:#F2EFEC;--s2:#F4F4F4;--white:#FFFFFF;
+  --ink:#333333;--sub:#4D4D4D;--dis:#A6A6A6;--hair:#E5E1DC;--div:#EDEAE5;
+  --success:#3F7A4A;--success-bg:#E8EFE6;--error:#A93F3F;--error-bg:#F0E2E0;--warning:#8B6914;--warning-bg:#F2EAD8;
+  --r-rg:8px;--r-md:12px;--r-lx:16px;
+  --el1:0 1px 0 rgba(0,0,0,.02);
+  --el2:0 1px 2px rgba(0,0,0,.04),0 1px 3px rgba(0,0,0,.06);
+  --el3:0 4px 12px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.08);
+  --font:'IBM Plex Sans',system-ui,sans-serif;
+  --focus:0 0 0 3px rgba(51,51,51,0.32);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--base);color:var(--ink);min-height:100vh}
+
+/* TOP BAR */
+.topbar{height:48px;border-bottom:1px solid var(--hair);display:flex;align-items:center;padding:0 20px;gap:16px;background:var(--base);position:sticky;top:0;z-index:10;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:16px}
+.wordmark{font-size:15px;font-weight:600;letter-spacing:-0.01em}
+.breadcrumb{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.back-hub{font-size:13px;color:var(--sub);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;font-family:var(--font)}
+.back-hub:hover{color:var(--ink)}
+.topbar-right{font-size:12px;color:var(--sub)}
+
+/* SHELL */
+.shell{display:flex;max-width:1280px;margin:0 auto}
+.toc{width:220px;padding:32px 16px 32px 24px;position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto;flex-shrink:0}
+.toc-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dis);margin-bottom:10px}
+.toc a{display:block;font-size:13px;color:var(--sub);text-decoration:none;padding:5px 10px;border-radius:6px;transition:background .1s;line-height:1.3}
+.toc a:hover{background:var(--indent);color:var(--ink)}
+.toc a.sub{padding-left:22px;font-size:12px}
+.main{flex:1;padding:32px 48px 120px;max-width:920px;min-width:0}
+
+/* SECTION */
+.section{margin-bottom:64px;scroll-margin-top:64px}
+.section-eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dis);margin-bottom:6px}
+.section-title{font-size:24px;font-weight:400;line-height:1.3;letter-spacing:-0.01em;margin-bottom:6px}
+.section-sub{font-size:14px;color:var(--sub);line-height:1.5;margin-bottom:28px;max-width:640px}
+.subsection{margin-top:28px}
+.subsection-title{font-size:13px;font-weight:500;margin-bottom:12px;color:var(--ink)}
+.spec-label{font-size:11px;color:var(--dis);font-family:'SF Mono',Menlo,monospace;margin-top:4px;letter-spacing:.02em}
+
+/* DEMO BLOCK */
+.demo{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-md);padding:24px;margin-bottom:10px}
+.demo-dark{background:var(--indent)}
+.demo-flex{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.demo-flex-col{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+
+/* COLOR SWATCHES */
+.swatch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.swatch{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);overflow:hidden}
+.swatch-chip{height:72px;width:100%;border-bottom:1px solid var(--hair)}
+.swatch-body{padding:10px 12px}
+.swatch-name{font-size:12px;font-weight:500}
+.swatch-value{font-size:10px;color:var(--sub);font-family:'SF Mono',Menlo,monospace;margin-top:2px;text-transform:uppercase}
+
+/* TYPOGRAPHY */
+.type-row{display:grid;grid-template-columns:140px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--div);align-items:baseline}
+.type-row:last-child{border-bottom:none}
+.type-meta{font-size:11px;color:var(--dis);font-family:'SF Mono',Menlo,monospace;line-height:1.5}
+.type-h1{font-size:26px;font-weight:400;letter-spacing:-0.01em;line-height:1.25}
+.type-h2{font-size:22px;font-weight:400;letter-spacing:-0.01em;line-height:1.35}
+.type-h3{font-size:18px;font-weight:500;letter-spacing:-0.005em;line-height:1.4}
+.type-lead{font-size:15px;color:var(--sub);line-height:1.5}
+.type-body{font-size:14px;color:var(--ink);line-height:1.5}
+.type-sub{font-size:13px;color:var(--sub);line-height:1.5}
+.type-small{font-size:12px;color:var(--sub)}
+.type-eyebrow{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dis)}
+.type-mono{font-family:'SF Mono',Menlo,monospace;font-size:12px;color:var(--sub)}
+
+/* RADIUS & ELEVATION */
+.chip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.r-chip{aspect-ratio:1;background:var(--indent);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--sub)}
+.e-chip{height:96px;background:var(--white);border:1px solid var(--hair);border-radius:var(--r-md);display:flex;align-items:flex-end;padding:12px;font-size:12px;color:var(--sub)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:var(--r-md);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;border:none;transition:opacity .15s;white-space:nowrap}
+.btn:hover{opacity:.88}
+.btn:focus-visible{outline:none;box-shadow:var(--focus)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-secondary{background:var(--indent);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--sub);font-size:13px;height:auto;padding:4px 0}
+.btn-ghost:hover{text-decoration:underline;opacity:1}
+.btn-large{height:44px;padding:0 28px;font-size:15px}
+.btn-sm{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px;border-radius:var(--r-rg);font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--hair);background:var(--white);color:var(--sub);transition:background .1s}
+.btn-sm:hover{background:var(--indent)}
+.btn-disabled{opacity:.4;cursor:not-allowed}
+.btn-danger{background:var(--error);color:#fff}
+
+/* FORM */
+.field{max-width:380px;margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:var(--ink)}
+.field .hint{font-size:12px;color:var(--sub);margin-top:4px}
+input,select,textarea{width:100%;height:40px;border:1px solid var(--hair);border-radius:var(--r-rg);background:var(--white);font-family:var(--font);font-size:14px;color:var(--ink);padding:0 12px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:var(--focus)}
+textarea{height:80px;padding:10px 12px;resize:none}
+.field-error input{border-color:var(--error)}
+.field-err-msg{font-size:12px;color:var(--error);margin-top:4px;display:flex;align-items:center;gap:4px}
+
+/* TOGGLE */
+.toggle{width:36px;height:20px;border-radius:10px;background:var(--s2);border:1.5px solid var(--hair);position:relative;cursor:pointer;transition:background .15s;flex-shrink:0;display:inline-block;vertical-align:middle}
+.toggle.on{background:var(--ink);border-color:var(--ink)}
+.toggle::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:1px;left:1px;transition:left .15s}
+.toggle.on::after{left:17px}
+
+/* RADIO CARDS */
+.radio-card{border:1px solid var(--hair);border-radius:var(--r-rg);padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s;display:flex;align-items:flex-start;gap:12px;max-width:420px}
+.radio-card:hover{border-color:#bbb}
+.radio-card.selected{border-color:var(--ink);background:var(--white)}
+.radio-card.disabled{opacity:.55;pointer-events:none}
+.radio-outer{width:18px;height:18px;border-radius:50%;border:2px solid var(--hair);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.radio-card.selected .radio-outer{border-color:var(--ink)}
+.radio-inner{width:8px;height:8px;border-radius:50%;background:var(--ink);display:none}
+.radio-card.selected .radio-inner{display:block}
+.radio-body h4{font-size:14px;font-weight:500;margin-bottom:2px}
+.radio-body p{font-size:13px;color:var(--sub);line-height:1.4}
+
+/* CHECKBOX */
+.check-box{width:18px;height:18px;border:1.5px solid var(--hair);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:var(--white);vertical-align:middle;transition:border-color .15s,background .15s}
+.check-box.checked{background:var(--ink);border-color:var(--ink);color:#fff}
+.check-row-demo{display:flex;align-items:center;gap:10px;font-size:13px;padding:6px 0}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px 18px}
+.card-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.card-icon{width:36px;height:36px;border-radius:var(--r-rg);background:var(--indent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card-title{font-size:14px;font-weight:500}
+.card-body{font-size:13px;color:var(--sub);line-height:1.45}
+
+/* STAT CARDS */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat-card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px;text-align:center}
+.stat-num{font-size:24px;font-weight:600;letter-spacing:-0.02em;line-height:1}
+.stat-label{font-size:12px;color:var(--sub);margin-top:4px}
+
+/* INFO NOTES */
+.info-note{background:var(--indent);border-radius:var(--r-rg);padding:12px 16px;font-size:13px;color:var(--sub);display:flex;align-items:flex-start;gap:8px}
+.info-success{background:var(--success-bg);color:var(--success);border:1px solid #BAD3B8}
+.info-warning{background:var(--warning-bg);color:var(--warning);border:1px solid #D4B87A}
+.info-error{background:var(--error-bg);color:var(--error);border:1px solid #D49F9F}
+
+/* BANNERS */
+.banner{border-radius:var(--r-rg);padding:14px 16px;display:flex;align-items:flex-start;gap:10px;max-width:520px}
+.banner-title{font-size:13px;font-weight:500}
+.banner-desc{font-size:12px;margin-top:3px;color:var(--sub)}
+
+/* BADGES & TAGS */
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px}
+.tag-neutral{background:var(--indent);color:var(--sub)}
+.tag-success{background:var(--success-bg);color:var(--success)}
+.tag-warning{background:var(--warning-bg);color:var(--warning)}
+.tag-error{background:var(--error-bg);color:var(--error)}
+.badge-ok{font-size:12px;color:var(--success);display:inline-flex;align-items:center;gap:4px}
+.badge-pending{font-size:12px;color:var(--dis);display:inline-flex;align-items:center;gap:4px}
+.badge-live{font-size:12px;color:var(--success);display:inline-flex;align-items:center;gap:4px;font-weight:500}
+
+/* PULSE INDICATOR */
+.pulse-row{display:flex;flex-direction:column;gap:14px}
+.pulse-demo{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg)}
+.pulse-demo .pulse-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;display:inline-block}
+.pulse-demo .pulse-label{font-size:12px;display:flex;align-items:center;gap:6px;min-width:180px}
+.pulse-calibration .pulse-dot{background:var(--warning)}
+.pulse-calibration .pulse-label{color:var(--warning)}
+.pulse-exam .pulse-dot{background:var(--success)}
+.pulse-exam .pulse-label{color:var(--success)}
+.pulse-alert .pulse-dot{background:var(--error);animation:pulse 1.4s ease-in-out infinite}
+.pulse-alert .pulse-label{color:var(--error)}
+.pulse-normal .pulse-dot{background:var(--dis);opacity:.4}
+.pulse-normal .pulse-label{color:var(--sub)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.pulse-spec{font-size:11px;color:var(--sub);margin-left:auto;font-family:'SF Mono',Menlo,monospace}
+
+/* PROGRESS BARS */
+.progress-wrap{display:flex;align-items:center;gap:8px;max-width:420px}
+.progress-bar-track{flex:1;height:4px;background:var(--div);border-radius:2px;overflow:hidden}
+.progress-bar-fill{height:100%;border-radius:2px;background:var(--ink)}
+.progress-label{font-size:12px;color:var(--sub);white-space:nowrap;min-width:80px}
+
+/* CALIBRATION BAR */
+.cal-bar-wrap{max-width:420px}
+.cal-bar-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-bottom:6px}
+.cal-bar-track{height:6px;background:var(--div);border-radius:3px;position:relative;overflow:visible}
+.cal-bar-fill{height:100%;background:var(--warning);border-radius:3px;width:35%}
+.cal-bar-marker{position:absolute;top:-4px;left:35%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--warning);border:2px solid var(--base)}
+.cal-bar-dots{display:flex;justify-content:space-between;padding:0 1px;margin-top:4px}
+.cal-dot{width:4px;height:4px;border-radius:50%;background:var(--hair)}
+.cal-dot.done{background:var(--warning)}
+
+/* EMPTY STATE */
+.empty-state{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:40px 24px;text-align:center;max-width:420px}
+.empty-icon{width:44px;height:44px;border-radius:50%;background:var(--indent);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;color:var(--dis)}
+.empty-state h4{font-size:14px;font-weight:500;margin-bottom:4px}
+.empty-state p{font-size:13px;color:var(--sub)}
+
+/* AVATARS */
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--indent);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--sub);flex-shrink:0}
+.avatar-lg{width:52px;height:52px;font-size:14px}
+.avatar-sm{width:28px;height:28px;font-size:11px}
+.avatar-img{background:linear-gradient(135deg,#8B9DC3 0%,#C38BAF 100%);color:#fff}
+
+/* LIST ROW */
+.list-row{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:12px 16px;display:flex;align-items:center;gap:12px}
+.list-body{flex:1}
+.list-body h4{font-size:13px;font-weight:500}
+.list-body p{font-size:12px;color:var(--sub);margin-top:1px}
+
+/* TABLE */
+.table{border:1px solid var(--hair);border-radius:var(--r-rg);overflow:hidden}
+.table-header{display:grid;grid-template-columns:1.5fr 80px 100px 100px;padding:10px 16px;background:var(--indent);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);gap:12px}
+.table-row{display:grid;grid-template-columns:1.5fr 80px 100px 100px;padding:12px 16px;font-size:13px;border-top:1px solid var(--div);gap:12px;align-items:center}
+
+/* NAV ITEMS (sidebar demo) */
+.nav-demo{width:240px;background:var(--base);border:1px solid var(--hair);border-radius:var(--r-md);padding:12px 0;overflow:hidden}
+.phase-item{display:flex;align-items:center;gap:10px;padding:8px 20px;cursor:pointer;font-size:13px;color:var(--sub);transition:background .1s}
+.phase-item:hover{background:var(--indent)}
+.phase-item.active{background:var(--indent);color:var(--ink);font-weight:500;border-left:2px solid var(--ink)}
+.phase-item.done{color:var(--success)}
+.phase-item.locked{opacity:.45}
+.phase-num{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--hair);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.phase-item.active .phase-num{background:var(--ink);border-color:var(--ink);color:#fff}
+.phase-item.done .phase-num{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+
+/* OTP BOXES */
+.otp-row{display:flex;gap:8px}
+.otp-box{width:44px;height:52px;border:1px solid var(--hair);border-radius:var(--r-rg);background:var(--white);font-family:var(--font);font-size:20px;color:var(--ink);text-align:center;padding:0}
+.otp-box.filled{border-color:var(--ink)}
+
+/* SHELL PREVIEWS */
+.shell-preview{border:1px solid var(--hair);border-radius:var(--r-md);overflow:hidden;background:var(--base)}
+.shell-preview-topbar{height:36px;border-bottom:1px solid var(--hair);display:flex;align-items:center;padding:0 14px;font-size:11px;color:var(--sub);gap:10px}
+.shell-preview-body{display:flex;height:220px}
+.shell-preview-sidebar{width:80px;border-right:1px solid var(--hair);padding:12px 8px;font-size:10px;color:var(--sub);line-height:1.6}
+.shell-preview-content{flex:1;padding:14px;font-size:11px;color:var(--sub)}
+.shell-preview-footer{height:28px;border-top:1px solid var(--hair);display:flex;align-items:center;justify-content:flex-end;padding:0 14px;gap:6px}
+.shell-preview-chip{height:18px;border-radius:4px;background:var(--ink);width:60px}
+.shell-preview-chip-ghost{height:14px;border-radius:4px;background:var(--indent);width:50px}
+
+/* MOBILE FRAME PREVIEW */
+.phone-frame{width:220px;height:440px;border:1px solid var(--hair);border-radius:24px;padding:10px;background:var(--white);box-shadow:var(--el2);margin:0 auto}
+.phone-screen{width:100%;height:100%;border-radius:16px;background:var(--base);padding:14px;font-size:11px;color:var(--sub);line-height:1.5}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:flex-start}
+
+/* FOCUS RING DEMO */
+.focus-demo{display:inline-block;padding:6px 14px;border-radius:var(--r-rg);background:var(--white);border:1px solid var(--hair);font-size:13px;box-shadow:var(--focus)}
+
+/* ============================================================
+   SHELLS — full-scale realistic previews
+   ============================================================ */
+.shell-frame{border:1px solid var(--hair);border-radius:var(--r-md);overflow:hidden;background:var(--base);box-shadow:var(--el2)}
+.sh-topbar{height:44px;border-bottom:1px solid var(--hair);display:flex;align-items:center;padding:0 16px;gap:12px;background:var(--base);justify-content:space-between}
+.sh-topbar-left{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--sub);min-width:0}
+.sh-topbar-left .sh-word{font-size:13px;font-weight:600;color:var(--ink)}
+.sh-topbar-left .sh-crumb-sep{color:var(--hair)}
+.sh-topbar-right{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--sub)}
+.sh-body{display:flex;min-height:340px}
+.sh-sidebar{width:180px;border-right:1px solid var(--hair);padding:14px 0;flex-shrink:0;background:var(--base)}
+.sh-sidebar-user{padding:0 14px 10px;border-bottom:1px solid var(--div);margin-bottom:10px}
+.sh-sidebar-user-name{font-size:12px;font-weight:500;color:var(--ink)}
+.sh-sidebar-user-sub{font-size:10px;color:var(--sub);margin-top:1px}
+.sh-sidebar-label{font-size:9px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dis);padding:0 14px 6px;margin-top:10px}
+.sh-sidebar-label:first-of-type{margin-top:0}
+.sh-nav-item{display:flex;align-items:center;gap:8px;padding:6px 14px;font-size:11px;color:var(--sub);cursor:default}
+.sh-nav-item.active{background:var(--indent);color:var(--ink);font-weight:500;border-left:2px solid var(--ink);padding-left:12px}
+.sh-nav-item.done{color:var(--success)}
+.sh-nav-item.locked{opacity:.45}
+.sh-nav-circle{width:16px;height:16px;border-radius:50%;border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.sh-nav-item.active .sh-nav-circle{background:var(--ink);border-color:var(--ink);color:#fff}
+.sh-nav-item.done .sh-nav-circle{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+.sh-nav-icon{width:14px;height:14px;flex-shrink:0;color:var(--sub)}
+.sh-nav-item.active .sh-nav-icon{color:var(--ink)}
+.sh-content{flex:1;padding:20px 24px;font-size:11px;color:var(--sub);overflow:hidden;min-width:0}
+.sh-eyebrow{font-size:9px;color:var(--dis);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.sh-title{font-size:16px;color:var(--ink);font-weight:400;margin-bottom:4px;letter-spacing:-0.01em;line-height:1.3}
+.sh-sub{font-size:11px;color:var(--sub);margin-bottom:14px;line-height:1.5}
+.sh-input{height:26px;background:var(--white);border:1px solid var(--hair);border-radius:4px;margin-bottom:6px;padding:0 8px;font-size:10px;display:flex;align-items:center;color:var(--sub)}
+.sh-input-label{font-size:10px;color:var(--ink);margin-bottom:3px;font-weight:500}
+.sh-field{margin-bottom:10px}
+.sh-footer{height:40px;border-top:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--base);flex-shrink:0}
+.sh-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:4px;font-size:10px;font-weight:500;cursor:default;white-space:nowrap}
+.sh-btn-primary{background:var(--ink);color:#fff}
+.sh-btn-secondary{background:var(--indent);color:var(--ink)}
+.sh-btn-ghost{color:var(--sub);background:transparent}
+
+/* Shell pulse indicator in topbar */
+.sh-pulse{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--warning)}
+.sh-pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--warning)}
+.sh-pulse-green .sh-pulse-dot{background:var(--success)}
+.sh-pulse-green{color:var(--success)}
+
+/* Icon rail (compact nav) */
+.sh-icon-rail{width:56px;border-right:1px solid var(--hair);padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--base);flex-shrink:0}
+.sh-icon-btn{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--sub);cursor:default}
+.sh-icon-btn.active{background:var(--indent);color:var(--ink)}
+.sh-icon-btn i{width:16px;height:16px}
+.sh-rail-divider{width:24px;height:1px;background:var(--hair);margin:6px 0}
+
+/* Right rail */
+.sh-right-rail{width:220px;border-left:1px solid var(--hair);padding:16px;font-size:11px;color:var(--sub);flex-shrink:0;background:var(--base);overflow-y:auto}
+.sh-rail-title{font-size:11px;font-weight:500;color:var(--ink);margin-bottom:10px}
+.sh-rail-item{padding:8px 0;border-bottom:1px solid var(--div);font-size:10px}
+
+/* Split view list pane */
+.sh-list-pane{width:220px;border-right:1px solid var(--hair);padding:0;flex-shrink:0;background:var(--base);overflow-y:auto}
+.sh-list-head{padding:12px 14px;border-bottom:1px solid var(--div);font-size:11px;font-weight:500;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.sh-list-item{padding:10px 14px;border-bottom:1px solid var(--div);font-size:10px;color:var(--sub);cursor:default;line-height:1.5}
+.sh-list-item.active{background:var(--indent);border-left:2px solid var(--ink);padding-left:12px}
+.sh-list-item-title{font-size:11px;font-weight:500;color:var(--ink);margin-bottom:2px}
+
+/* Mobile shell */
+.mobile-shell{width:260px;height:520px;border:1px solid var(--hair);border-radius:26px;padding:8px;background:var(--white);box-shadow:var(--el2);margin:0 auto;flex-shrink:0}
+.mobile-screen{width:100%;height:100%;border-radius:18px;background:var(--base);overflow:hidden;display:flex;flex-direction:column}
+.mobile-topbar{height:38px;border-bottom:1px solid var(--hair);display:flex;align-items:center;padding:0 14px;font-size:11px;color:var(--ink);justify-content:space-between;background:var(--base);flex-shrink:0;font-weight:500}
+.mobile-content{flex:1;padding:14px;overflow-y:auto;font-size:11px;color:var(--sub);line-height:1.5}
+.mobile-tabbar{height:52px;border-top:1px solid var(--hair);display:flex;padding:6px 0 4px;background:var(--base);flex-shrink:0}
+.mobile-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9px;color:var(--sub)}
+.mobile-tab.active{color:var(--ink);font-weight:500}
+.mobile-tab i{width:18px;height:18px}
+
+/* Modal / dialog */
+.modal-demo-frame{background:rgba(51,51,51,0.32);padding:28px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;min-height:280px}
+.modal-card{width:100%;max-width:400px;background:var(--white);border:1px solid var(--hair);border-radius:var(--r-md);box-shadow:var(--el3);padding:24px}
+.modal-card h4{font-size:16px;font-weight:500;margin-bottom:8px}
+.modal-card p{font-size:13px;color:var(--sub);line-height:1.5;margin-bottom:20px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+
+/* Drawer */
+.drawer-demo-frame{background:var(--indent);border:1px solid var(--hair);border-radius:var(--r-md);overflow:hidden;display:flex;height:380px;position:relative}
+.drawer-backdrop{flex:1;background:rgba(51,51,51,0.2);padding:16px;font-size:10px;color:#eee;line-height:1.4;background-image:linear-gradient(rgba(51,51,51,0.12),rgba(51,51,51,0.22));position:relative}
+.drawer-bg-list{background:var(--white);opacity:.55;padding:10px;border-radius:4px;margin-bottom:6px;font-size:10px;color:var(--sub)}
+.drawer-panel{width:320px;background:var(--white);border-left:1px solid var(--hair);padding:20px;box-shadow:-8px 0 24px rgba(0,0,0,.1);display:flex;flex-direction:column;gap:14px}
+.drawer-close{align-self:flex-end;width:22px;height:22px;border-radius:4px;background:var(--indent);display:flex;align-items:center;justify-content:center;color:var(--sub)}
+
+/* Wizard stepper (top-aligned) */
+.stepper{display:flex;align-items:center;gap:6px;padding:14px 20px;background:var(--base);border-bottom:1px solid var(--hair)}
+.step{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub)}
+.step-num{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--hair);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--sub);background:var(--base)}
+.step.done .step-num{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+.step.active .step-num{background:var(--ink);border-color:var(--ink);color:#fff}
+.step.active{color:var(--ink);font-weight:500}
+.step-dash{flex:1;height:1px;background:var(--hair);min-width:20px;max-width:60px}
+
+/* ============================================================
+   PATTERNS
+   ============================================================ */
+
+/* Page header */
+.page-header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--div);margin-bottom:20px}
+.page-header-left{flex:1;min-width:0}
+.page-header-crumbs{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:4px;margin-bottom:6px}
+.page-header-title{font-size:22px;font-weight:400;letter-spacing:-0.01em;line-height:1.25}
+.page-header-meta{font-size:12px;color:var(--sub);margin-top:4px}
+.page-header-actions{display:flex;gap:8px;flex-shrink:0}
+
+/* Tabs */
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--hair)}
+.tab-item{padding:10px 0;font-size:13px;color:var(--sub);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:6px}
+.tab-item:hover{color:var(--ink)}
+.tab-item.active{color:var(--ink);font-weight:500;border-bottom-color:var(--ink)}
+.tab-item .count{font-size:11px;background:var(--indent);color:var(--sub);padding:1px 7px;border-radius:10px;font-weight:500}
+.tab-item.active .count{background:var(--ink);color:#fff}
+
+/* Segmented control */
+.segmented{display:inline-flex;background:var(--indent);border-radius:var(--r-rg);padding:3px}
+.seg-btn{padding:6px 14px;font-size:12px;font-weight:500;color:var(--sub);cursor:pointer;border-radius:6px;border:none;background:transparent;font-family:var(--font);transition:background .1s,color .1s}
+.seg-btn.active{background:var(--white);color:var(--ink);box-shadow:var(--el1)}
+.seg-btn:hover:not(.active){color:var(--ink)}
+
+/* Filter bar */
+.filter-bar{display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);flex-wrap:wrap}
+.filter-search{position:relative;flex:1;min-width:200px}
+.filter-search input{height:32px;padding:0 10px 0 34px;font-size:13px}
+.filter-search > i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--dis);width:14px;height:14px}
+.filter-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;background:var(--indent);border-radius:var(--r-rg);font-size:12px;color:var(--sub);cursor:pointer;border:none;font-family:var(--font)}
+.filter-chip.active{background:var(--ink);color:#fff}
+.filter-chip .close-x{opacity:.7}
+
+/* Toast */
+.toast-stack{display:flex;flex-direction:column;gap:10px;max-width:380px}
+.toast{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);box-shadow:var(--el2);font-size:13px;animation:toast-in .25s ease-out}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.toast-success{border-left:3px solid var(--success)}
+.toast-error{border-left:3px solid var(--error)}
+.toast-info{border-left:3px solid var(--ink)}
+.toast-title{font-weight:500;color:var(--ink)}
+.toast-desc{font-size:12px;color:var(--sub);margin-top:2px;line-height:1.4}
+.toast-close{color:var(--dis);cursor:pointer;margin-left:auto;padding:2px}
+
+/* Command palette */
+.cmd-palette{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-md);box-shadow:var(--el3);overflow:hidden;max-width:520px;margin:0 auto}
+.cmd-search{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--div)}
+.cmd-search i{color:var(--dis);flex-shrink:0}
+.cmd-search input{border:none;padding:0;height:auto;font-size:14px;background:transparent}
+.cmd-search input:focus{box-shadow:none;border:none}
+.cmd-section{padding:6px 0}
+.cmd-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dis);padding:6px 16px}
+.cmd-item{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:13px;color:var(--ink);cursor:pointer}
+.cmd-item:hover,.cmd-item.active{background:var(--indent)}
+.cmd-item i{width:14px;height:14px;color:var(--sub)}
+.cmd-shortcut{margin-left:auto;font-size:10px;color:var(--dis);font-family:'SF Mono',Menlo,monospace;background:var(--indent);padding:2px 6px;border-radius:4px}
+
+/* Skeleton */
+.sk{background:linear-gradient(90deg,var(--indent) 0%,var(--s2) 50%,var(--indent) 100%);background-size:200% 100%;animation:sk-shimmer 1.6s ease-in-out infinite;border-radius:4px}
+@keyframes sk-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.sk-line{height:12px;border-radius:4px}
+.sk-card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px}
+
+/* Kanban */
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kan-col{background:var(--indent);border-radius:var(--r-rg);padding:12px;min-height:300px}
+.kan-col-head{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);margin-bottom:10px}
+.kan-count{background:var(--white);border:1px solid var(--hair);border-radius:10px;padding:1px 7px;font-size:10px;font-weight:500;color:var(--sub)}
+.kan-card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:10px 12px;margin-bottom:8px;box-shadow:var(--el1)}
+.kan-card-title{font-size:12px;font-weight:500;margin-bottom:4px;color:var(--ink)}
+.kan-card-meta{font-size:11px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.kan-card-tag{font-size:10px;padding:1px 6px;border-radius:8px}
+
+/* Feed */
+.feed{display:flex;flex-direction:column;gap:0}
+.feed-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--div)}
+.feed-item:last-child{border-bottom:none}
+.feed-avatar{width:28px;height:28px;border-radius:50%;background:var(--indent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--sub);flex-shrink:0}
+.feed-body{flex:1;min-width:0}
+.feed-meta{font-size:11px;color:var(--dis);margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.feed-text{font-size:13px;color:var(--ink);line-height:1.5}
+.feed-text strong{font-weight:500}
+
+/* Metric card with trend */
+.metric-card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px}
+.metric-label{font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin-bottom:8px}
+.metric-value{font-size:26px;font-weight:500;letter-spacing:-0.02em;line-height:1}
+.metric-trend{font-size:12px;margin-top:6px;display:flex;align-items:center;gap:4px}
+.metric-trend-up{color:var(--success)}
+.metric-trend-down{color:var(--error)}
+.metric-trend i{width:12px;height:12px}
+.metric-spark{height:24px;margin-top:10px;display:flex;align-items:flex-end;gap:2px}
+.metric-spark-bar{flex:1;background:var(--ink);opacity:.15;border-radius:2px}
+.metric-spark-bar.last{opacity:1}
+
+/* Settings layout */
+.settings-shell{display:grid;grid-template-columns:200px 1fr;gap:32px;background:var(--white);border:1px solid var(--hair);border-radius:var(--r-md);padding:24px}
+.sub-nav{display:flex;flex-direction:column;gap:2px}
+.sub-nav-group-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dis);padding:6px 12px;margin-top:14px}
+.sub-nav-group-label:first-child{margin-top:0}
+.sub-nav-item{padding:7px 12px;font-size:13px;color:var(--sub);cursor:pointer;border-radius:6px;display:flex;align-items:center;gap:8px}
+.sub-nav-item:hover{background:var(--indent)}
+.sub-nav-item.active{background:var(--indent);color:var(--ink);font-weight:500}
+.sub-nav-item i{width:13px;height:13px}
+
+/* Two-column form */
+.two-col-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* Compare grid */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* Chart placeholder */
+.chart-ph{height:160px;background:var(--indent);border-radius:var(--r-rg);padding:16px;display:flex;align-items:flex-end;gap:4px}
+.chart-bar{flex:1;background:var(--ink);opacity:.6;border-radius:3px 3px 0 0}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="back-hub" onclick="location.href='index.html'"><i data-lucide="arrow-left" style="width:14px;height:14px"></i> All personas</button>
+    <span style="color:var(--hair)">|</span>
+    <span class="wordmark">Mintrix</span>
+    <div class="breadcrumb">
+      <span>Design System</span>
+      <i data-lucide="chevron-right" style="width:12px;height:12px;color:var(--dis)"></i>
+      <span>Component sheet</span>
+    </div>
+  </div>
+  <div class="topbar-right">v0.1 · Base tokens</div>
+</header>
+
+<div class="shell">
+
+  <nav class="toc">
+    <div class="toc-label">Foundations</div>
+    <a href="#colors">Colors</a>
+    <a href="#typography">Typography</a>
+    <a href="#radius">Radius &amp; elevation</a>
+    <a href="#focus">Focus ring</a>
+
+    <div class="toc-label" style="margin-top:20px">Components</div>
+    <a href="#buttons">Buttons</a>
+    <a href="#forms">Form inputs</a>
+    <a href="#toggles">Toggles &amp; selection</a>
+    <a href="#cards">Cards</a>
+    <a href="#notes">Info notes &amp; banners</a>
+    <a href="#tags">Tags &amp; status</a>
+    <a href="#pulse">Pulse indicator</a>
+    <a href="#progress">Progress &amp; calibration</a>
+    <a href="#empty">Empty state</a>
+    <a href="#avatars">Avatars</a>
+    <a href="#list">List rows</a>
+    <a href="#table">Tables</a>
+    <a href="#nav">Sidebar nav</a>
+    <a href="#otp">OTP input</a>
+
+    <div class="toc-label" style="margin-top:20px">Shells</div>
+    <a href="#shell-wizard">Onboarding wizard</a>
+    <a href="#shell-app">App home (desktop)</a>
+    <a href="#shell-split">Split view</a>
+    <a href="#shell-dashboard">Dashboard shell</a>
+    <a href="#shell-mobile-app">Mobile app</a>
+    <a href="#shell-mobile-wizard">Mobile wizard</a>
+    <a href="#shell-modal">Modal / dialog</a>
+    <a href="#shell-drawer">Drawer / side sheet</a>
+    <a href="#shell-stepper">Stepper wizard</a>
+    <a href="#shell-settings">Settings shell</a>
+
+    <div class="toc-label" style="margin-top:20px">Patterns</div>
+    <a href="#page-header">Page header</a>
+    <a href="#tabs">Tabs &amp; segmented</a>
+    <a href="#filter">Filter bar</a>
+    <a href="#metrics">Metric cards</a>
+    <a href="#kanban">Kanban board</a>
+    <a href="#feed">Activity feed</a>
+    <a href="#toast">Toasts</a>
+    <a href="#cmd">Command palette</a>
+    <a href="#skeleton">Skeleton loading</a>
+    <a href="#confirm">Confirmation dialog</a>
+    <a href="#two-col">Two-column form</a>
+  </nav>
+
+  <main class="main">
+
+    <div style="margin-bottom:48px">
+      <div class="section-eyebrow">Mintrix · Design System</div>
+      <div class="section-title" style="font-size:30px;margin-bottom:10px">Component sheet</div>
+      <div class="section-sub">A living reference of every primitive in the Mintrix design system — tokens, components, layout patterns. All values are drawn from <code style="background:var(--indent);padding:2px 5px;border-radius:4px;font-size:12px">DESIGN.md §2–5</code> and used verbatim by every persona prototype.</div>
+    </div>
+
+    <!-- ============ COLORS ============ -->
+    <section id="colors" class="section">
+      <div class="section-eyebrow">01 · Foundation</div>
+      <div class="section-title">Colors</div>
+      <div class="section-sub">Warm paper-ink palette — calm surfaces, high-contrast type, reserved semantic hues for state.</div>
+
+      <div class="subsection-title">Surfaces</div>
+      <div class="swatch-grid" style="margin-bottom:24px">
+        <div class="swatch"><div class="swatch-chip" style="background:#FAF8F5"></div><div class="swatch-body"><div class="swatch-name">Base</div><div class="swatch-value">#FAF8F5</div></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#F2EFEC"></div><div class="swatch-body"><div class="swatch-name">Indent</div><div class="swatch-value">#F2EFEC</div></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#F4F4F4"></div><div class="swatch-body"><div class="swatch-name">Surface 2</div><div class="swatch-value">#F4F4F4</div></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#FFFFFF"></div><div class="swatch-body"><div class="swatch-name">White</div><div class="swatch-value">#FFFFFF</div></div></div>
+      </div>
+
+      <div class="subsection-title">Text</div>
+      <div class="swatch-grid" style="margin-bottom:24px">
+        <div class="swatch"><div class="swatch-chip" style="background:#333333"></div><div class="swatch-body"><div class="swatch-name">Ink</div><div class="swatch-value">#333333</div></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#4D4D4D"></div><div class="swatch-body"><div class="swatch-name">Sub</div><div class="swatch-value">#4D4D4D</div></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#A6A6A6"></div><div class="swatch-body"><div class="swatch-name">Disabled</div><div class="swatch-value">#A6A6A6</div></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#E5E1DC"></div><div class="swatch-body"><div class="swatch-name">Hairline</div><div class="swatch-value">#E5E1DC</div></div></div>
+      </div>
+
+      <div class="subsection-title">Semantic</div>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-chip" style="background:#3F7A4A"></div><div class="swatch-body"><div class="swatch-name">Success</div><div class="swatch-value">#3F7A4A</div></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#E8EFE6"></div><div class="swatch-body"><div class="swatch-name">Success bg</div><div class="swatch-value">#E8EFE6</div></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#8B6914"></div><div class="swatch-body"><div class="swatch-name">Warning</div><div class="swatch-value">#8B6914</div></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#F2EAD8"></div><div class="swatch-body"><div class="swatch-name">Warning bg</div><div class="swatch-value">#F2EAD8</div></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#A93F3F"></div><div class="swatch-body"><div class="swatch-name">Error</div><div class="swatch-value">#A93F3F</div></div></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#F0E2E0"></div><div class="swatch-body"><div class="swatch-name">Error bg</div><div class="swatch-value">#F0E2E0</div></div></div>
+      </div>
+    </section>
+
+    <!-- ============ TYPOGRAPHY ============ -->
+    <section id="typography" class="section">
+      <div class="section-eyebrow">02 · Foundation</div>
+      <div class="section-title">Typography</div>
+      <div class="section-sub">IBM Plex Sans — variable-weight, variable-width. One family covers every role from marketing headline to form input to monospace-feel labels.</div>
+
+      <div class="demo" style="padding:0 24px">
+        <div class="type-row">
+          <div class="type-meta">h1<br>26 / 400 / -0.01em</div>
+          <div class="type-h1">You lead the Science department.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">h2<br>22 / 400 / -0.01em</div>
+          <div class="type-h2">Set your comfort level.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">h3<br>18 / 500 / -0.005em</div>
+          <div class="type-h3">Active modules</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">lead<br>15 / 400 · sub</div>
+          <div class="type-lead">Setup complete. Mintrix is now in Calibration Mode.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">body<br>14 / 400 · ink</div>
+          <div class="type-body">The paper-ink palette keeps the chrome calm and reserves hue for state — warning amber, success green, error rust.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">sub<br>13 / 400 · sub</div>
+          <div class="type-sub">Used for subtitles, card bodies, and secondary copy.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">small<br>12 / 400 · sub</div>
+          <div class="type-small">Hints, timestamps, metadata.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">eyebrow<br>11 / 600 / uppercase</div>
+          <div class="type-eyebrow">Section Label</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">mono<br>12 / monospace</div>
+          <div class="type-mono">--base: #FAF8F5</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RADIUS & ELEVATION ============ -->
+    <section id="radius" class="section">
+      <div class="section-eyebrow">03 · Foundation</div>
+      <div class="section-title">Radius &amp; elevation</div>
+      <div class="section-sub">Three radii (regular / medium / large) and four elevation tiers. Most surfaces live at L0 or L1; only modals and popovers use L3.</div>
+
+      <div class="subsection-title" style="margin-top:0">Radius</div>
+      <div class="chip-grid" style="margin-bottom:28px">
+        <div><div class="r-chip" style="border-radius:8px">8</div><div class="spec-label">--r-rg · 8px</div></div>
+        <div><div class="r-chip" style="border-radius:12px">12</div><div class="spec-label">--r-md · 12px</div></div>
+        <div><div class="r-chip" style="border-radius:16px">16</div><div class="spec-label">--r-lx · 16px</div></div>
+        <div><div class="r-chip" style="border-radius:50%">∞</div><div class="spec-label">pill · 50%</div></div>
+      </div>
+
+      <div class="subsection-title">Elevation</div>
+      <div class="chip-grid">
+        <div><div class="e-chip" style="box-shadow:none">L0 · flat</div><div class="spec-label">no shadow</div></div>
+        <div><div class="e-chip" style="box-shadow:var(--el1)">L1 · subtle</div><div class="spec-label">0 1 0 / .02</div></div>
+        <div><div class="e-chip" style="box-shadow:var(--el2)">L2 · card</div><div class="spec-label">card lift</div></div>
+        <div><div class="e-chip" style="box-shadow:var(--el3)">L3 · modal</div><div class="spec-label">popover</div></div>
+      </div>
+    </section>
+
+    <!-- ============ FOCUS RING ============ -->
+    <section id="focus" class="section">
+      <div class="section-eyebrow">04 · Foundation</div>
+      <div class="section-title">Focus ring</div>
+      <div class="section-sub">A single focus treatment across all interactive surfaces — 3px semi-transparent ink. Visible only on keyboard focus.</div>
+      <div class="demo">
+        <span class="focus-demo">:focus-visible</span>
+        <div class="spec-label" style="margin-top:14px">box-shadow: 0 0 0 3px rgba(51,51,51,0.32)</div>
+      </div>
+    </section>
+
+    <!-- ============ BUTTONS ============ -->
+    <section id="buttons" class="section">
+      <div class="section-eyebrow">05 · Component</div>
+      <div class="section-title">Buttons</div>
+      <div class="section-sub">One primary, one secondary, one ghost. Three sizes. Never more than one primary per view.</div>
+
+      <div class="subsection-title">Primary</div>
+      <div class="demo demo-flex">
+        <button class="btn btn-primary btn-large">Save &amp; continue</button>
+        <button class="btn btn-primary">Save &amp; continue</button>
+        <button class="btn btn-primary" style="height:36px;padding:0 16px;font-size:13px">Add staff</button>
+        <button class="btn btn-primary btn-disabled">Disabled</button>
+      </div>
+
+      <div class="subsection-title">Secondary &amp; ghost</div>
+      <div class="demo demo-flex">
+        <button class="btn btn-secondary btn-large">Back</button>
+        <button class="btn btn-secondary">Back</button>
+        <button class="btn btn-ghost">Skip for now</button>
+        <button class="btn-sm"><i data-lucide="pencil" style="width:12px;height:12px"></i> Edit</button>
+        <button class="btn-sm" style="color:var(--error);border-color:var(--error-bg)"><i data-lucide="trash-2" style="width:12px;height:12px"></i> Remove</button>
+      </div>
+
+      <div class="subsection-title">With icon</div>
+      <div class="demo demo-flex">
+        <button class="btn btn-primary"><i data-lucide="plus" style="width:14px;height:14px"></i> Add school</button>
+        <button class="btn btn-secondary"><i data-lucide="arrow-left" style="width:14px;height:14px"></i> Back</button>
+        <button class="btn btn-primary">Continue <i data-lucide="arrow-right" style="width:14px;height:14px"></i></button>
+      </div>
+
+      <div class="subsection-title">Danger</div>
+      <div class="demo demo-flex">
+        <button class="btn btn-danger">Delete school</button>
+      </div>
+    </section>
+
+    <!-- ============ FORM INPUTS ============ -->
+    <section id="forms" class="section">
+      <div class="section-eyebrow">06 · Component</div>
+      <div class="section-title">Form inputs</div>
+      <div class="section-sub">40px height, 8px radius, 1px hairline border. Focus: ink border + 3px ring.</div>
+
+      <div class="demo">
+        <div class="field">
+          <label>Full name</label>
+          <input type="text" value="Dr. Kavita Nair">
+        </div>
+        <div class="field">
+          <label>Phone number</label>
+          <input type="tel" placeholder="+91 98XXXXXXXX">
+          <div class="hint">We'll only use this for critical school alerts.</div>
+        </div>
+        <div class="field">
+          <label>Department</label>
+          <input type="text" value="Science — Grades 8–12" readonly style="background:var(--indent);color:var(--sub)">
+          <div class="hint">Assigned by your School Admin.</div>
+        </div>
+        <div class="field">
+          <label>Board</label>
+          <select><option>CBSE</option><option>ICSE</option><option>IB</option><option>State Board</option></select>
+        </div>
+        <div class="field">
+          <label>Notes</label>
+          <textarea placeholder="Optional notes about this section…"></textarea>
+        </div>
+        <div class="field field-error">
+          <label>Email</label>
+          <input type="email" value="admin@greenfield" style="border-color:var(--error)">
+          <div class="field-err-msg"><i data-lucide="alert-circle" style="width:13px;height:13px"></i> Enter a valid email address.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOGGLES & SELECTION ============ -->
+    <section id="toggles" class="section">
+      <div class="section-eyebrow">07 · Component</div>
+      <div class="section-title">Toggles &amp; selection</div>
+      <div class="section-sub">Toggles for binary settings, radio cards for mutually exclusive paths, checkboxes for multi-select.</div>
+
+      <div class="subsection-title">Toggle</div>
+      <div class="demo demo-flex">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="toggle on" onclick="this.classList.toggle('on')"></span>
+          <span style="font-size:13px">AI features enabled</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-left:20px">
+          <span class="toggle" onclick="this.classList.toggle('on')"></span>
+          <span style="font-size:13px;color:var(--sub)">Off</span>
+        </div>
+      </div>
+
+      <div class="subsection-title">Radio card group</div>
+      <div class="demo demo-flex-col">
+        <div class="radio-card selected">
+          <div class="radio-outer"><div class="radio-inner"></div></div>
+          <div class="radio-body">
+            <h4>L1 — Show me suggestions</h4>
+            <p>Mintrix drafts actions; I approve every one.</p>
+          </div>
+        </div>
+        <div class="radio-card">
+          <div class="radio-outer"><div class="radio-inner"></div></div>
+          <div class="radio-body">
+            <h4>L2 — Prepare actions</h4>
+            <p>Mintrix prepares routine actions ready to send — I review before they go.</p>
+          </div>
+        </div>
+        <div class="radio-card disabled">
+          <div class="radio-outer"><div class="radio-inner"></div></div>
+          <div class="radio-body">
+            <h4>L3 — Handle routine tasks</h4>
+            <p>Mintrix handles clearly routine tasks autonomously. I see a log.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection-title">Checkbox</div>
+      <div class="demo">
+        <div class="check-row-demo"><span class="check-box checked" onclick="this.classList.toggle('checked')"><i data-lucide="check" style="width:12px;height:12px"></i></span> Send WhatsApp on absence</div>
+        <div class="check-row-demo"><span class="check-box checked" onclick="this.classList.toggle('checked')"><i data-lucide="check" style="width:12px;height:12px"></i></span> Send SMS on absence</div>
+        <div class="check-row-demo"><span class="check-box" onclick="this.classList.toggle('checked')"></span> Send email digest weekly</div>
+      </div>
+    </section>
+
+    <!-- ============ CARDS ============ -->
+    <section id="cards" class="section">
+      <div class="section-eyebrow">08 · Component</div>
+      <div class="section-title">Cards</div>
+      <div class="section-sub">Content containers with 8px radius and 1px hairline border. White fill on base surface.</div>
+
+      <div class="subsection-title">Feature card</div>
+      <div class="demo two-col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i data-lucide="inbox" style="width:16px;height:16px"></i></div>
+            <div class="card-title">Approval queue</div>
+          </div>
+          <div class="card-body">As the system builds confidence, it will propose upgrades here — e.g. 'auto-send fee reminders'. You decide.</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon"><i data-lucide="tag" style="width:16px;height:16px"></i></div>
+            <div class="card-title">Every AI action is labeled</div>
+          </div>
+          <div class="card-body">You'll always see why Mintrix surfaced something and what it did. Nothing is hidden.</div>
+        </div>
+      </div>
+
+      <div class="subsection-title">Stat cards</div>
+      <div class="demo">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-num">847</div><div class="stat-label">Students</div></div>
+          <div class="stat-card"><div class="stat-num">62</div><div class="stat-label">Staff</div></div>
+          <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Modules</div></div>
+          <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Departments</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INFO NOTES & BANNERS ============ -->
+    <section id="notes" class="section">
+      <div class="section-eyebrow">09 · Component</div>
+      <div class="section-title">Info notes &amp; banners</div>
+      <div class="section-sub">Low-emphasis system messages. Semantic color used only when state is actionable or important.</div>
+
+      <div class="subsection-title">Inline info notes</div>
+      <div class="demo demo-flex-col">
+        <div class="info-note" style="max-width:520px">
+          <i data-lucide="info" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i>
+          Staff receive activation emails only after you complete Phase 5.
+        </div>
+        <div class="info-note info-success" style="max-width:520px">
+          <i data-lucide="check-circle" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i>
+          Communication module is active. Parents will receive a welcome message on go-live.
+        </div>
+        <div class="info-note info-warning" style="max-width:520px">
+          <i data-lucide="clock" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i>
+          Invite links expire in 7 days. You can resend from the Portfolio View.
+        </div>
+        <div class="info-note info-error" style="max-width:520px">
+          <i data-lucide="alert-circle" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i>
+          CSV validation failed — 3 rows have missing required fields.
+        </div>
+      </div>
+
+      <div class="subsection-title">Attention banners</div>
+      <div class="demo demo-flex-col">
+        <div class="banner info-warning">
+          <i data-lucide="alert-triangle" style="width:15px;height:15px;flex-shrink:0;margin-top:1px;color:var(--warning)"></i>
+          <div>
+            <div class="banner-title" style="color:var(--warning)">14 staff haven't activated yet</div>
+            <div class="banner-desc">Activation emails sent. Staff must complete first-run within 7 days. <a href="#" style="color:var(--ink)">View pending list →</a></div>
+          </div>
+        </div>
+        <div class="banner info-success">
+          <i data-lucide="check-circle" style="width:15px;height:15px;flex-shrink:0;margin-top:1px;color:var(--success)"></i>
+          <div>
+            <div class="banner-title" style="color:var(--success)">Trust setup complete</div>
+            <div class="banner-desc">Your portfolio is live. You can approve autonomy upgrades from here.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAGS & STATUS ============ -->
+    <section id="tags" class="section">
+      <div class="section-eyebrow">10 · Component</div>
+      <div class="section-title">Tags &amp; status indicators</div>
+      <div class="section-sub">Pill tags for filterable state; inline badges for row-level status.</div>
+
+      <div class="subsection-title">Tags</div>
+      <div class="demo demo-flex">
+        <span class="tag tag-neutral">Not started</span>
+        <span class="tag tag-success">Live</span>
+        <span class="tag tag-warning">Day 1 of 14</span>
+        <span class="tag tag-error">Failed</span>
+        <span class="tag tag-neutral">Draft</span>
+      </div>
+
+      <div class="subsection-title">Inline status badges</div>
+      <div class="demo demo-flex">
+        <span class="badge-ok"><i data-lucide="check-circle" style="width:13px;height:13px"></i> Active</span>
+        <span class="badge-pending"><i data-lucide="clock" style="width:13px;height:13px"></i> Not activated</span>
+        <span class="badge-live"><i data-lucide="radio" style="width:13px;height:13px"></i> Live ✓</span>
+        <span style="font-size:12px;color:var(--error);display:inline-flex;align-items:center;gap:4px"><i data-lucide="x-circle" style="width:13px;height:13px"></i> Invitation expired</span>
+      </div>
+    </section>
+
+    <!-- ============ PULSE INDICATOR ============ -->
+    <section id="pulse" class="section">
+      <div class="section-eyebrow">11 · Component · Brand</div>
+      <div class="section-title">Pulse indicator</div>
+      <div class="section-sub">The dot in the top-right corner signals system mode. Off during normal operation; hue indicates state.</div>
+
+      <div class="demo">
+        <div class="pulse-row">
+          <div class="pulse-demo pulse-normal"><div class="pulse-label"><span class="pulse-dot"></span> Normal</div> <span class="pulse-spec">hidden</span></div>
+          <div class="pulse-demo pulse-calibration"><div class="pulse-label"><span class="pulse-dot"></span> Calibrating · Day 1 of 14</div> <span class="pulse-spec">#8B6914</span></div>
+          <div class="pulse-demo pulse-exam"><div class="pulse-label"><span class="pulse-dot"></span> Exam Mode · Grade 10 Boards</div> <span class="pulse-spec">#3F7A4A</span></div>
+          <div class="pulse-demo pulse-alert"><div class="pulse-label"><span class="pulse-dot"></span> Alert · Attendance anomaly</div> <span class="pulse-spec">#A93F3F · pulse</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROGRESS & CALIBRATION ============ -->
+    <section id="progress" class="section">
+      <div class="section-eyebrow">12 · Component</div>
+      <div class="section-title">Progress &amp; calibration bars</div>
+      <div class="section-sub">Thin 4px tracks for generic progress; 6px calibration track with marker + day dots for the 14-day calibration window.</div>
+
+      <div class="subsection-title">Progress bar</div>
+      <div class="demo demo-flex-col">
+        <div class="progress-wrap">
+          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:100%;background:var(--success)"></div></div>
+          <span class="progress-label" style="color:var(--success)">Live ✓</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:60%"></div></div>
+          <span class="progress-label">Phases 1–3 complete</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:4%"></div></div>
+          <span class="progress-label" style="color:var(--dis)">Admin invited</span>
+        </div>
+      </div>
+
+      <div class="subsection-title">Calibration bar</div>
+      <div class="demo">
+        <div class="cal-bar-wrap">
+          <div class="cal-bar-labels">
+            <span>Calibration · Day 5</span>
+            <span>Day 14</span>
+          </div>
+          <div class="cal-bar-track">
+            <div class="cal-bar-fill"></div>
+            <div class="cal-bar-marker"></div>
+          </div>
+          <div class="cal-bar-dots">
+            <div class="cal-dot done"></div><div class="cal-dot done"></div><div class="cal-dot done"></div><div class="cal-dot done"></div><div class="cal-dot done"></div>
+            <div class="cal-dot"></div><div class="cal-dot"></div><div class="cal-dot"></div><div class="cal-dot"></div>
+            <div class="cal-dot"></div><div class="cal-dot"></div><div class="cal-dot"></div><div class="cal-dot"></div>
+            <div class="cal-dot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EMPTY STATE ============ -->
+    <section id="empty" class="section">
+      <div class="section-eyebrow">13 · Component</div>
+      <div class="section-title">Empty state</div>
+      <div class="section-sub">Spec copy speaks in Mintrix voice — the system acknowledges what's expected and when.</div>
+      <div class="demo">
+        <div class="empty-state">
+          <div class="empty-icon"><i data-lucide="inbox" style="width:22px;height:22px"></i></div>
+          <h4>No approvals waiting.</h4>
+          <p>I'll surface them here when they need you.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AVATARS ============ -->
+    <section id="avatars" class="section">
+      <div class="section-eyebrow">14 · Component</div>
+      <div class="section-title">Avatars</div>
+      <div class="section-sub">Initials avatars by default; photo avatars with gradient fallback. Three sizes.</div>
+
+      <div class="demo demo-flex">
+        <span class="avatar avatar-sm">SN</span>
+        <span class="avatar">RK</span>
+        <span class="avatar avatar-lg">AK</span>
+        <span class="avatar avatar-img avatar-lg">PJ</span>
+      </div>
+    </section>
+
+    <!-- ============ LIST ROWS ============ -->
+    <section id="list" class="section">
+      <div class="section-eyebrow">15 · Component</div>
+      <div class="section-title">List rows</div>
+      <div class="section-sub">Generic row pattern used for staff, invitations, schools. Avatar / initials on the left, meta at right.</div>
+
+      <div class="demo demo-flex-col" style="gap:8px">
+        <div class="list-row" style="width:100%;max-width:520px">
+          <span class="avatar">RK</span>
+          <div class="list-body">
+            <h4>Mr. Rajesh Kumar</h4>
+            <p>Physics · Grades 9, 10</p>
+          </div>
+          <span class="badge-ok"><i data-lucide="check-circle" style="width:13px;height:13px"></i> Active</span>
+        </div>
+        <div class="list-row" style="width:100%;max-width:520px">
+          <span class="avatar">SN</span>
+          <div class="list-body">
+            <h4>Mr. Suresh Nair</h4>
+            <p>Biology · Grades 10–12</p>
+          </div>
+          <span class="badge-pending"><i data-lucide="clock" style="width:13px;height:13px"></i> Not activated</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TABLES ============ -->
+    <section id="table" class="section">
+      <div class="section-eyebrow">16 · Component</div>
+      <div class="section-title">Tables</div>
+      <div class="section-sub">Rule-based rows with eyebrow header. CSS grid columns for adaptive widths.</div>
+
+      <div class="demo">
+        <div class="table" style="max-width:640px">
+          <div class="table-header">
+            <span>Student</span>
+            <span>Grade</span>
+            <span>Section</span>
+            <span>Parent</span>
+          </div>
+          <div class="table-row">
+            <span>Priya Sharma</span>
+            <span>8</span>
+            <span>A</span>
+            <span style="color:var(--success)">✓ linked</span>
+          </div>
+          <div class="table-row">
+            <span>Aarav Patel</span>
+            <span>8</span>
+            <span>A</span>
+            <span style="color:var(--success)">✓ linked</span>
+          </div>
+          <div class="table-row">
+            <span>Rohan Mehta</span>
+            <span>9</span>
+            <span>B</span>
+            <span style="color:var(--dis)">— no parent</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIDEBAR NAV ============ -->
+    <section id="nav" class="section">
+      <div class="section-eyebrow">17 · Component</div>
+      <div class="section-title">Sidebar nav items</div>
+      <div class="section-sub">Four states: default, active, done (step completed), locked (not yet available).</div>
+
+      <div class="demo">
+        <div class="nav-demo">
+          <div class="phase-item done"><div class="phase-num">✓</div><span>Org profile</span></div>
+          <div class="phase-item done"><div class="phase-num">✓</div><span>Schools</span></div>
+          <div class="phase-item active"><div class="phase-num">3</div><span>Invite admins</span></div>
+          <div class="phase-item"><div class="phase-num">4</div><span>Portfolio</span></div>
+          <div class="phase-item locked"><div class="phase-num">5</div><span>Reports</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OTP INPUT ============ -->
+    <section id="otp" class="section">
+      <div class="section-eyebrow">18 · Component</div>
+      <div class="section-title">OTP input</div>
+      <div class="section-sub">6-box numeric entry used in Parent onboarding. 44×52 boxes, filled state darkens border.</div>
+      <div class="demo">
+        <div class="otp-row">
+          <input class="otp-box filled" value="9" maxlength="1">
+          <input class="otp-box filled" value="2" maxlength="1">
+          <input class="otp-box filled" value="4" maxlength="1">
+          <input class="otp-box" value="" maxlength="1">
+          <input class="otp-box" value="" maxlength="1">
+          <input class="otp-box" value="" maxlength="1">
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!--  SHELLS — full-scale realistic previews                   -->
+    <!-- ======================================================== -->
+
+    <!-- ============ 19 · ONBOARDING WIZARD SHELL ============ -->
+    <section id="shell-wizard" class="section">
+      <div class="section-eyebrow">19 · Shell</div>
+      <div class="section-title">Onboarding wizard</div>
+      <div class="section-sub">48px topbar · 240px phase sidebar · main content (max 640) · 56px sticky footer. Canonical Mintrix onboarding shell — used by Admin, HOD, Principal, Chain Owner first-run flows.</div>
+
+      <div class="demo" style="padding:12px">
+        <div class="shell-frame">
+          <div class="sh-topbar">
+            <div class="sh-topbar-left">
+              <span class="sh-word">Mintrix</span>
+              <span class="sh-crumb-sep">|</span>
+              <span>HOD</span>
+              <i data-lucide="chevron-right" style="width:10px;height:10px;color:var(--dis)"></i>
+              <span style="color:var(--ink)">Department scope</span>
+            </div>
+            <div class="sh-topbar-right">
+              <div class="sh-pulse"><span class="sh-pulse-dot"></span> Calibrating · Day 1 of 14</div>
+            </div>
+          </div>
+          <div class="sh-body">
+            <div class="sh-sidebar">
+              <div class="sh-sidebar-user">
+                <div class="sh-sidebar-user-name">Dr. Kavita Nair</div>
+                <div class="sh-sidebar-user-sub">HOD Science</div>
+              </div>
+              <div class="sh-sidebar-label">First-run</div>
+              <div class="sh-nav-item done"><div class="sh-nav-circle">✓</div><span>Profile</span></div>
+              <div class="sh-nav-item active"><div class="sh-nav-circle">2</div><span>Department scope</span></div>
+              <div class="sh-nav-item"><div class="sh-nav-circle">3</div><span>Invite staff</span></div>
+              <div class="sh-nav-item"><div class="sh-nav-circle">4</div><span>Autonomy defaults</span></div>
+              <div class="sh-nav-item"><div class="sh-nav-circle">5</div><span>Department home</span></div>
+            </div>
+            <div class="sh-content">
+              <div class="sh-eyebrow">Step 2 of 5</div>
+              <div class="sh-title">Review your Science department.</div>
+              <div class="sh-sub">Mintrix pre-mapped teachers from the Phase 4 staff import. Adjust if anything looks off.</div>
+              <div style="background:var(--white);border:1px solid var(--hair);border-radius:4px;padding:8px 10px;display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                <div style="width:20px;height:20px;border-radius:50%;background:var(--indent);font-size:9px;color:var(--sub);display:flex;align-items:center;justify-content:center">RK</div>
+                <div style="flex:1"><div style="font-size:10px;color:var(--ink);font-weight:500">Mr. Rajesh Kumar</div><div style="font-size:9px">Physics · Grades 9, 10</div></div>
+                <div style="font-size:9px;color:var(--dis)">Change section</div>
+              </div>
+              <div style="background:var(--white);border:1px solid var(--hair);border-radius:4px;padding:8px 10px;display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                <div style="width:20px;height:20px;border-radius:50%;background:var(--indent);font-size:9px;color:var(--sub);display:flex;align-items:center;justify-content:center">PJ</div>
+                <div style="flex:1"><div style="font-size:10px;color:var(--ink);font-weight:500">Ms. Priya Joshi</div><div style="font-size:9px">Chemistry · Grades 8, 9</div></div>
+                <div style="font-size:9px;color:var(--dis)">Change section</div>
+              </div>
+              <div style="border:1.5px dashed var(--hair);border-radius:4px;padding:8px 10px;font-size:10px;color:var(--sub);margin-top:6px">+ Assign more teachers</div>
+            </div>
+          </div>
+          <div class="sh-footer">
+            <span class="sh-btn sh-btn-ghost">Skip for now</span>
+            <div style="display:flex;gap:6px">
+              <span class="sh-btn sh-btn-secondary">Back</span>
+              <span class="sh-btn sh-btn-primary">Save &amp; continue</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="info-note"><i data-lucide="layout-grid" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><strong style="color:var(--ink);font-weight:500">Anatomy</strong><br>Topbar 48 · Sidebar 240 · Content max 640 · Footer 56</div></div>
+        <div class="info-note"><i data-lucide="git-branch" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><strong style="color:var(--ink);font-weight:500">States</strong><br>Each nav item: default / active / done (✓) / locked</div></div>
+      </div>
+    </section>
+
+    <!-- ============ 20 · APP HOME SHELL ============ -->
+    <section id="shell-app" class="section">
+      <div class="section-eyebrow">20 · Shell</div>
+      <div class="section-title">App home (desktop)</div>
+      <div class="section-sub">Post-onboarding shell. 56px icon rail · 200px nav · main content · optional 220px right rail. This is the day-to-day working surface.</div>
+
+      <div class="demo" style="padding:12px">
+        <div class="shell-frame">
+          <div class="sh-topbar">
+            <div class="sh-topbar-left">
+              <span class="sh-word">Mintrix</span>
+              <span class="sh-crumb-sep">|</span>
+              <span style="color:var(--ink)">Greenfield High School</span>
+            </div>
+            <div class="sh-topbar-right">
+              <div class="sh-pulse"><span class="sh-pulse-dot"></span> Calibrating · Day 3 of 14</div>
+              <i data-lucide="bell" style="width:14px;height:14px;color:var(--sub)"></i>
+              <span style="width:22px;height:22px;border-radius:50%;background:var(--indent);font-size:10px;color:var(--sub);display:inline-flex;align-items:center;justify-content:center;font-weight:600">AK</span>
+            </div>
+          </div>
+          <div class="sh-body">
+            <div class="sh-icon-rail">
+              <div class="sh-icon-btn active"><i data-lucide="home"></i></div>
+              <div class="sh-icon-btn"><i data-lucide="inbox"></i></div>
+              <div class="sh-icon-btn"><i data-lucide="users"></i></div>
+              <div class="sh-icon-btn"><i data-lucide="book"></i></div>
+              <div class="sh-icon-btn"><i data-lucide="indian-rupee"></i></div>
+              <div class="sh-rail-divider"></div>
+              <div class="sh-icon-btn"><i data-lucide="bar-chart-2"></i></div>
+              <div class="sh-icon-btn"><i data-lucide="settings"></i></div>
+            </div>
+            <div class="sh-sidebar" style="width:160px">
+              <div class="sh-sidebar-label">Home</div>
+              <div class="sh-nav-item active"><i data-lucide="layout-dashboard" class="sh-nav-icon"></i><span>Overview</span></div>
+              <div class="sh-nav-item"><i data-lucide="activity" class="sh-nav-icon"></i><span>Today</span></div>
+              <div class="sh-sidebar-label">Approvals</div>
+              <div class="sh-nav-item"><i data-lucide="check-square" class="sh-nav-icon"></i><span>Pending <span style="margin-left:auto;background:var(--ink);color:#fff;font-size:8px;padding:1px 5px;border-radius:7px">3</span></span></div>
+              <div class="sh-nav-item"><i data-lucide="history" class="sh-nav-icon"></i><span>History</span></div>
+              <div class="sh-sidebar-label">Departments</div>
+              <div class="sh-nav-item"><span style="width:14px"></span><span>Science ✓</span></div>
+              <div class="sh-nav-item"><span style="width:14px"></span><span>Mathematics</span></div>
+              <div class="sh-nav-item"><span style="width:14px"></span><span>English</span></div>
+            </div>
+            <div class="sh-content">
+              <div class="sh-eyebrow">Principal Home · Day 3</div>
+              <div class="sh-title">Good morning, Ananya.</div>
+              <div class="sh-sub">3 approvals waiting · 2 departments still awaiting HOD activation.</div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">
+                <div style="background:var(--white);border:1px solid var(--hair);border-radius:4px;padding:8px;text-align:center"><div style="font-size:14px;font-weight:600;color:var(--ink)">847</div><div style="font-size:9px">Students</div></div>
+                <div style="background:var(--white);border:1px solid var(--hair);border-radius:4px;padding:8px;text-align:center"><div style="font-size:14px;font-weight:600;color:var(--ink)">62</div><div style="font-size:9px">Staff</div></div>
+                <div style="background:var(--white);border:1px solid var(--hair);border-radius:4px;padding:8px;text-align:center"><div style="font-size:14px;font-weight:600;color:var(--ink)">94%</div><div style="font-size:9px">Attendance</div></div>
+                <div style="background:var(--white);border:1px solid var(--hair);border-radius:4px;padding:8px;text-align:center"><div style="font-size:14px;font-weight:600;color:var(--warning)">3</div><div style="font-size:9px">To approve</div></div>
+              </div>
+              <div style="font-size:9px;color:var(--dis);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:6px">Latest signals</div>
+              <div style="background:var(--white);border:1px solid var(--hair);border-radius:4px;padding:8px 10px;margin-bottom:4px;font-size:10px"><strong style="color:var(--ink);font-weight:500">Attendance Agent</strong> flagged Grade 9-B — 78% week-over-week</div>
+              <div style="background:var(--white);border:1px solid var(--hair);border-radius:4px;padding:8px 10px;font-size:10px"><strong style="color:var(--ink);font-weight:500">Fee Agent</strong> drafted 14 reminders for review</div>
+            </div>
+            <div class="sh-right-rail">
+              <div class="sh-rail-title">Calibration</div>
+              <div style="height:4px;background:var(--div);border-radius:2px;margin-bottom:6px;overflow:hidden"><div style="width:21%;height:100%;background:var(--warning)"></div></div>
+              <div style="font-size:10px;margin-bottom:14px">Day 3 of 14 · 11 days left</div>
+              <div class="sh-rail-title">Pending invites</div>
+              <div class="sh-rail-item">3 HODs awaiting activation</div>
+              <div class="sh-rail-item">14 teachers pending</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 21 · SPLIT VIEW SHELL ============ -->
+    <section id="shell-split" class="section">
+      <div class="section-eyebrow">21 · Shell</div>
+      <div class="section-title">Split view</div>
+      <div class="section-sub">Three-pane pattern: nav · list · detail. Used for inbox-like views — approvals queue, signals triage, student browser.</div>
+
+      <div class="demo" style="padding:12px">
+        <div class="shell-frame">
+          <div class="sh-topbar">
+            <div class="sh-topbar-left">
+              <span class="sh-word">Mintrix</span>
+              <span class="sh-crumb-sep">|</span>
+              <span>Approvals</span>
+              <i data-lucide="chevron-right" style="width:10px;height:10px;color:var(--dis)"></i>
+              <span style="color:var(--ink)">Pending</span>
+            </div>
+          </div>
+          <div class="sh-body">
+            <div class="sh-icon-rail">
+              <div class="sh-icon-btn"><i data-lucide="home"></i></div>
+              <div class="sh-icon-btn active"><i data-lucide="inbox"></i></div>
+              <div class="sh-icon-btn"><i data-lucide="users"></i></div>
+              <div class="sh-icon-btn"><i data-lucide="book"></i></div>
+              <div class="sh-icon-btn"><i data-lucide="settings"></i></div>
+            </div>
+            <div class="sh-list-pane">
+              <div class="sh-list-head">Pending <span class="kan-count">3</span></div>
+              <div class="sh-list-item active">
+                <div class="sh-list-item-title">Auto-send fee reminders</div>
+                <div>Fee Agent · 14 drafts ready</div>
+              </div>
+              <div class="sh-list-item">
+                <div class="sh-list-item-title">Promote Attendance Agent to L2</div>
+                <div>System · Based on Day 2 accuracy</div>
+              </div>
+              <div class="sh-list-item">
+                <div class="sh-list-item-title">Grade 9-B attendance flag</div>
+                <div>Attendance · 78% week-over-week</div>
+              </div>
+            </div>
+            <div class="sh-content">
+              <div class="sh-eyebrow">Fee Agent · Proposal</div>
+              <div class="sh-title">Auto-send fee reminders</div>
+              <div class="sh-sub">14 draft messages ready for students with overdue fees. Review and send, or delegate recurring batches to the agent.</div>
+              <div style="background:var(--indent);border-radius:4px;padding:10px;font-size:10px;color:var(--sub);line-height:1.55;margin-bottom:10px">"Dear parent, this is a gentle reminder that Priya's fees for April are due. Please settle by the 15th to avoid late fees…"</div>
+              <div style="display:flex;gap:6px">
+                <span class="sh-btn sh-btn-primary">Approve &amp; send</span>
+                <span class="sh-btn sh-btn-secondary">Review all 14</span>
+                <span class="sh-btn sh-btn-ghost">Delegate to agent</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 22 · DASHBOARD SHELL ============ -->
+    <section id="shell-dashboard" class="section">
+      <div class="section-eyebrow">22 · Shell</div>
+      <div class="section-title">Dashboard shell</div>
+      <div class="section-sub">Stats row · chart · activity feed. The analytics/overview surface for Chain Owners and Principals.</div>
+
+      <div class="demo" style="padding:12px">
+        <div class="shell-frame">
+          <div class="sh-topbar">
+            <div class="sh-topbar-left">
+              <span class="sh-word">Mintrix</span>
+              <span class="sh-crumb-sep">|</span>
+              <span style="color:var(--ink)">Chain Overview</span>
+            </div>
+            <div class="sh-topbar-right">
+              <span style="background:var(--indent);padding:3px 8px;border-radius:4px;font-size:10px">Last 7 days ▾</span>
+            </div>
+          </div>
+          <div class="sh-body" style="min-height:380px">
+            <div class="sh-icon-rail">
+              <div class="sh-icon-btn active"><i data-lucide="bar-chart-2"></i></div>
+              <div class="sh-icon-btn"><i data-lucide="building-2"></i></div>
+              <div class="sh-icon-btn"><i data-lucide="users"></i></div>
+              <div class="sh-icon-btn"><i data-lucide="settings"></i></div>
+            </div>
+            <div class="sh-content">
+              <div class="sh-eyebrow">Greenfield Education Trust</div>
+              <div class="sh-title">Portfolio overview</div>
+              <div class="sh-sub">Across 2 schools · 847 students · 62 staff</div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px">
+                <div class="metric-card" style="padding:10px"><div class="metric-label" style="font-size:8px;margin-bottom:3px">Attendance</div><div class="metric-value" style="font-size:16px">94.2%</div><div class="metric-trend metric-trend-up" style="font-size:9px">↑ 1.4 pts</div></div>
+                <div class="metric-card" style="padding:10px"><div class="metric-label" style="font-size:8px;margin-bottom:3px">Fee collected</div><div class="metric-value" style="font-size:16px">82%</div><div class="metric-trend metric-trend-up" style="font-size:9px">↑ 6%</div></div>
+                <div class="metric-card" style="padding:10px"><div class="metric-label" style="font-size:8px;margin-bottom:3px">Open signals</div><div class="metric-value" style="font-size:16px">8</div><div class="metric-trend metric-trend-down" style="font-size:9px">↓ 2</div></div>
+                <div class="metric-card" style="padding:10px"><div class="metric-label" style="font-size:8px;margin-bottom:3px">AI confidence</div><div class="metric-value" style="font-size:16px">74%</div><div class="metric-trend metric-trend-up" style="font-size:9px">↑ 3%</div></div>
+              </div>
+              <div class="chart-ph" style="height:90px;padding:10px">
+                <div class="chart-bar" style="height:40%"></div><div class="chart-bar" style="height:55%"></div><div class="chart-bar" style="height:45%"></div><div class="chart-bar" style="height:68%"></div><div class="chart-bar" style="height:60%"></div><div class="chart-bar" style="height:80%;opacity:1"></div><div class="chart-bar" style="height:72%;opacity:1"></div>
+              </div>
+              <div style="font-size:9px;color:var(--dis);margin-top:6px">Mon · Tue · Wed · Thu · Fri · Sat · Sun</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 23 · MOBILE APP SHELL ============ -->
+    <section id="shell-mobile-app" class="section">
+      <div class="section-eyebrow">23 · Shell</div>
+      <div class="section-title">Mobile app shell</div>
+      <div class="section-sub">Phone frame with bottom tab bar. Used by Parent and Student day-to-day app. Top bar shows title, bottom bar shows 4 destinations.</div>
+
+      <div class="demo" style="background:var(--s2);padding:32px;display:flex;justify-content:center">
+        <div class="mobile-shell">
+          <div class="mobile-screen">
+            <div class="mobile-topbar">
+              <i data-lucide="menu" style="width:16px;height:16px;color:var(--sub)"></i>
+              <span>Parent · Priya</span>
+              <i data-lucide="bell" style="width:16px;height:16px;color:var(--sub)"></i>
+            </div>
+            <div class="mobile-content">
+              <div style="font-size:10px;color:var(--dis);margin-bottom:3px">Today · 18 Apr</div>
+              <div style="color:var(--ink);font-size:14px;font-weight:400;line-height:1.3;margin-bottom:12px">Priya's school day</div>
+              <div style="background:var(--white);border:1px solid var(--hair);border-radius:8px;padding:12px;margin-bottom:8px">
+                <div style="font-size:9px;color:var(--dis);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;font-weight:600">Attendance</div>
+                <div style="color:var(--success);font-size:12px;font-weight:500;display:flex;align-items:center;gap:4px"><i data-lucide="check-circle" style="width:12px;height:12px"></i> Present · Marked 8:12am</div>
+              </div>
+              <div style="background:var(--warning-bg);border:1px solid #D4B87A;border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:11px;color:var(--warning)">
+                <div style="font-weight:500;margin-bottom:2px">Fee reminder</div>
+                <div style="color:var(--sub);font-size:10px">April fees due in 3 days.</div>
+              </div>
+              <div style="background:var(--white);border:1px solid var(--hair);border-radius:8px;padding:12px">
+                <div style="font-size:9px;color:var(--dis);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;font-weight:600">Homework · Science</div>
+                <div style="color:var(--ink);font-size:11px;line-height:1.4">Chapter 4 questions 1–5. Due Friday.</div>
+              </div>
+            </div>
+            <div class="mobile-tabbar">
+              <div class="mobile-tab active"><i data-lucide="home"></i>Home</div>
+              <div class="mobile-tab"><i data-lucide="book-open"></i>Academic</div>
+              <div class="mobile-tab"><i data-lucide="message-circle"></i>Chat</div>
+              <div class="mobile-tab"><i data-lucide="user"></i>Profile</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 24 · MOBILE WIZARD SHELL ============ -->
+    <section id="shell-mobile-wizard" class="section">
+      <div class="section-eyebrow">24 · Shell</div>
+      <div class="section-title">Mobile wizard</div>
+      <div class="section-sub">Phone frame with outer navigation arrows and "Screen N of M" counter. Used for Teacher, Parent, Student, Ops Staff onboarding.</div>
+
+      <div class="demo" style="background:var(--s2);padding:32px">
+        <div style="font-size:11px;color:var(--sub);text-align:center;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:14px">
+          <i data-lucide="chevron-left" style="width:14px;height:14px"></i>
+          <span>Screen 3 of 4</span>
+          <i data-lucide="chevron-right" style="width:14px;height:14px"></i>
+        </div>
+        <div class="mobile-shell" style="height:500px">
+          <div class="mobile-screen">
+            <div style="flex:1;padding:20px 16px;overflow-y:auto;font-size:11px;color:var(--sub);line-height:1.5">
+              <div style="font-size:10px;color:var(--dis);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em;font-weight:600">Step 3 of 4</div>
+              <div style="color:var(--ink);font-size:16px;font-weight:400;line-height:1.3;margin-bottom:6px;letter-spacing:-0.01em">Link your children.</div>
+              <div style="margin-bottom:16px;font-size:11px">We found 2 students matching your number.</div>
+              <div style="background:var(--white);border:1px solid var(--hair);border-radius:8px;padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:10px">
+                <div style="width:32px;height:32px;border-radius:50%;background:var(--indent);font-size:11px;font-weight:600;color:var(--sub);display:flex;align-items:center;justify-content:center">PS</div>
+                <div style="flex:1"><div style="color:var(--ink);font-size:12px;font-weight:500">Priya Sharma</div><div style="font-size:10px">Grade 8 · A · Greenfield High</div></div>
+                <span class="check-box checked" style="width:16px;height:16px"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+              </div>
+              <div style="background:var(--white);border:1px solid var(--hair);border-radius:8px;padding:12px;display:flex;align-items:center;gap:10px">
+                <div style="width:32px;height:32px;border-radius:50%;background:var(--indent);font-size:11px;font-weight:600;color:var(--sub);display:flex;align-items:center;justify-content:center">RS</div>
+                <div style="flex:1"><div style="color:var(--ink);font-size:12px;font-weight:500">Rohan Sharma</div><div style="font-size:10px">Grade 10 · B · Greenfield High</div></div>
+                <span class="check-box checked" style="width:16px;height:16px"><i data-lucide="check" style="width:10px;height:10px"></i></span>
+              </div>
+            </div>
+            <div style="border-top:1px solid var(--hair);padding:12px 16px;background:var(--base);flex-shrink:0">
+              <div style="height:36px;background:var(--ink);color:#fff;font-size:12px;font-weight:500;border-radius:8px;display:flex;align-items:center;justify-content:center">Confirm 2 children</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 25 · MODAL / DIALOG ============ -->
+    <section id="shell-modal" class="section">
+      <div class="section-eyebrow">25 · Shell</div>
+      <div class="section-title">Modal / dialog</div>
+      <div class="section-sub">Centered card at L3 elevation over a 32% ink backdrop. For confirmations, single-focus tasks, and short forms.</div>
+
+      <div class="demo" style="padding:0">
+        <div class="modal-demo-frame">
+          <div class="modal-card">
+            <h4>Invite School Admin</h4>
+            <p>Send an activation email to set up Greenfield Junior School. The admin will complete their own 6-phase setup.</p>
+            <div class="field" style="margin-bottom:16px">
+              <label>Admin email</label>
+              <input type="email" placeholder="admin@school.edu.in">
+            </div>
+            <div class="modal-actions">
+              <button class="btn btn-secondary">Cancel</button>
+              <button class="btn btn-primary">Send invite</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 26 · DRAWER / SIDE SHEET ============ -->
+    <section id="shell-drawer" class="section">
+      <div class="section-eyebrow">26 · Shell</div>
+      <div class="section-title">Drawer / side sheet</div>
+      <div class="section-sub">Right-aligned slide-out panel for contextual detail — preview an approval, view a student record, drill into a signal.</div>
+
+      <div class="demo" style="padding:0">
+        <div class="drawer-demo-frame">
+          <div class="drawer-backdrop">
+            <div style="font-size:10px;color:var(--ink);opacity:.5;margin-bottom:8px;font-weight:500">Approval queue (3)</div>
+            <div class="drawer-bg-list">Auto-send fee reminders · Fee Agent</div>
+            <div class="drawer-bg-list">Promote Attendance Agent to L2 · System</div>
+            <div class="drawer-bg-list">Grade 9-B attendance flag · Attendance</div>
+          </div>
+          <div class="drawer-panel">
+            <div class="drawer-close"><i data-lucide="x" style="width:12px;height:12px"></i></div>
+            <div>
+              <div style="font-size:11px;color:var(--dis);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:4px">Fee Agent · Proposal</div>
+              <div style="font-size:16px;font-weight:400;letter-spacing:-0.01em;line-height:1.3">Auto-send fee reminders</div>
+            </div>
+            <div style="font-size:12px;color:var(--sub);line-height:1.5">14 draft messages ready for students with overdue fees. Review and send individually, or delegate recurring reminder batches to the agent.</div>
+            <div style="background:var(--indent);border-radius:var(--r-rg);padding:10px 12px;font-size:11px;color:var(--sub);line-height:1.5">"Dear parent, this is a gentle reminder that Priya's fees for April are due. Please settle by the 15th to avoid late fees…"</div>
+            <div style="display:flex;gap:6px;margin-top:auto">
+              <button class="btn btn-primary" style="flex:1;font-size:12px;height:34px">Approve &amp; send</button>
+              <button class="btn btn-secondary" style="font-size:12px;height:34px">Review all</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 27 · STEPPER WIZARD ============ -->
+    <section id="shell-stepper" class="section">
+      <div class="section-eyebrow">27 · Shell</div>
+      <div class="section-title">Stepper wizard</div>
+      <div class="section-sub">Alternative wizard layout — horizontal step indicator at the top instead of a sidebar. Used for short, linear flows.</div>
+
+      <div class="demo" style="padding:12px">
+        <div class="shell-frame">
+          <div class="sh-topbar">
+            <div class="sh-topbar-left"><span class="sh-word">Mintrix</span><span class="sh-crumb-sep">|</span><span>Create announcement</span></div>
+            <div class="sh-topbar-right"><i data-lucide="x" style="width:14px;height:14px"></i></div>
+          </div>
+          <div class="stepper">
+            <div class="step done"><div class="step-num">✓</div>Audience</div>
+            <div class="step-dash"></div>
+            <div class="step done"><div class="step-num">✓</div>Channel</div>
+            <div class="step-dash"></div>
+            <div class="step active"><div class="step-num">3</div>Message</div>
+            <div class="step-dash"></div>
+            <div class="step"><div class="step-num">4</div>Review</div>
+          </div>
+          <div style="padding:24px;min-height:220px;background:var(--base)">
+            <div class="sh-eyebrow">Step 3 of 4 — Compose</div>
+            <div class="sh-title">Write your announcement.</div>
+            <div class="sh-sub">Sent to 847 parents via WhatsApp · English + Hindi variants will be auto-generated.</div>
+            <div style="background:var(--white);border:1px solid var(--hair);border-radius:4px;padding:8px 10px;margin-bottom:6px;font-size:10px;color:var(--sub)">Subject · School closure on 20th April</div>
+            <div style="background:var(--white);border:1px solid var(--hair);border-radius:4px;padding:12px;min-height:60px;font-size:10px;color:var(--sub);line-height:1.6">Due to the state elections, the school will remain closed on Saturday, 20 April. Regular classes resume on Monday.</div>
+          </div>
+          <div class="sh-footer">
+            <span class="sh-btn sh-btn-ghost">Save draft</span>
+            <div style="display:flex;gap:6px">
+              <span class="sh-btn sh-btn-secondary">Back</span>
+              <span class="sh-btn sh-btn-primary">Review →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 28 · SETTINGS SHELL ============ -->
+    <section id="shell-settings" class="section">
+      <div class="section-eyebrow">28 · Shell</div>
+      <div class="section-title">Settings shell</div>
+      <div class="section-sub">Grouped settings with left sub-nav. 200px nav · flex-grow content. Sections are grouped by domain (Profile, Organization, Agents).</div>
+
+      <div class="demo" style="padding:0">
+        <div class="settings-shell">
+          <div class="sub-nav">
+            <div class="sub-nav-group-label">Personal</div>
+            <div class="sub-nav-item active"><i data-lucide="user"></i> Profile</div>
+            <div class="sub-nav-item"><i data-lucide="bell"></i> Notifications</div>
+            <div class="sub-nav-item"><i data-lucide="key"></i> Security</div>
+            <div class="sub-nav-group-label">School</div>
+            <div class="sub-nav-item"><i data-lucide="school"></i> Organization</div>
+            <div class="sub-nav-item"><i data-lucide="users"></i> Roles &amp; access</div>
+            <div class="sub-nav-item"><i data-lucide="file-check"></i> Policies</div>
+            <div class="sub-nav-group-label">Agents</div>
+            <div class="sub-nav-item"><i data-lucide="bot"></i> Autonomy defaults</div>
+            <div class="sub-nav-item"><i data-lucide="tag"></i> Labeling</div>
+          </div>
+          <div>
+            <div class="page-header" style="padding-top:0;margin-bottom:20px">
+              <div class="page-header-left">
+                <div class="page-header-title" style="font-size:20px">Profile</div>
+                <div class="page-header-meta">How you appear across Mintrix.</div>
+              </div>
+              <div class="page-header-actions">
+                <button class="btn btn-secondary" style="height:34px;font-size:13px">Discard</button>
+                <button class="btn btn-primary" style="height:34px;font-size:13px">Save changes</button>
+              </div>
+            </div>
+            <div class="two-col-form">
+              <div class="field"><label>Full name</label><input value="Ananya Krishnan"></div>
+              <div class="field"><label>Role</label><input value="Principal" readonly style="background:var(--indent);color:var(--sub)"></div>
+              <div class="field"><label>Email</label><input value="ananya@greenfieldhs.edu.in"></div>
+              <div class="field"><label>Phone</label><input value="+91 98765 43210"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- PATTERNS                                                  -->
+    <!-- ======================================================== -->
+
+    <!-- ============ 29 · PAGE HEADER ============ -->
+    <section id="page-header" class="section">
+      <div class="section-eyebrow">29 · Pattern</div>
+      <div class="section-title">Page header</div>
+      <div class="section-sub">Breadcrumbs · title · optional meta · trailing action buttons. Separated from content by a hairline rule.</div>
+
+      <div class="demo">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-header-crumbs">
+              <span>Academics</span>
+              <i data-lucide="chevron-right" style="width:12px;height:12px;color:var(--dis)"></i>
+              <span>Grade 9</span>
+              <i data-lucide="chevron-right" style="width:12px;height:12px;color:var(--dis)"></i>
+              <span style="color:var(--ink)">Section B</span>
+            </div>
+            <div class="page-header-title">Grade 9 — Section B</div>
+            <div class="page-header-meta">42 students · Class teacher: Ms. Priya Joshi · Room 208</div>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-secondary" style="height:34px;font-size:13px"><i data-lucide="download" style="width:13px;height:13px"></i> Export</button>
+            <button class="btn btn-primary" style="height:34px;font-size:13px"><i data-lucide="plus" style="width:13px;height:13px"></i> Add student</button>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--dis);padding:12px">Page content starts here…</div>
+      </div>
+    </section>
+
+    <!-- ============ 30 · TABS & SEGMENTED ============ -->
+    <section id="tabs" class="section">
+      <div class="section-eyebrow">30 · Pattern</div>
+      <div class="section-title">Tabs &amp; segmented control</div>
+      <div class="section-sub">Tabs for switching between peer content; segmented control for view-mode toggles (e.g. table vs. board).</div>
+
+      <div class="subsection-title">Tabs</div>
+      <div class="demo">
+        <div class="tabs" style="margin-bottom:14px">
+          <div class="tab-item active">Pending <span class="count">3</span></div>
+          <div class="tab-item">Approved</div>
+          <div class="tab-item">Rejected</div>
+          <div class="tab-item">Snoozed</div>
+        </div>
+        <div style="font-size:12px;color:var(--dis);padding:8px 0">Tab content for "Pending"…</div>
+      </div>
+
+      <div class="subsection-title">Segmented control</div>
+      <div class="demo demo-flex">
+        <div class="segmented">
+          <button class="seg-btn active">Table</button>
+          <button class="seg-btn">Board</button>
+          <button class="seg-btn">Timeline</button>
+        </div>
+        <div class="segmented" style="margin-left:12px">
+          <button class="seg-btn">Day</button>
+          <button class="seg-btn active">Week</button>
+          <button class="seg-btn">Month</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 31 · FILTER BAR ============ -->
+    <section id="filter" class="section">
+      <div class="section-eyebrow">31 · Pattern</div>
+      <div class="section-title">Filter bar</div>
+      <div class="section-sub">Search + multi-select chips. Active filters highlighted in ink; dismissable with an "×".</div>
+
+      <div class="demo">
+        <div class="filter-bar">
+          <div class="filter-search">
+            <i data-lucide="search"></i>
+            <input type="text" placeholder="Search students, staff, signals…">
+          </div>
+          <button class="filter-chip active">Grade 9 <i data-lucide="x" class="close-x"></i></button>
+          <button class="filter-chip active">Attendance <i data-lucide="x" class="close-x"></i></button>
+          <button class="filter-chip">Fees</button>
+          <button class="filter-chip">Academic</button>
+          <button class="filter-chip"><i data-lucide="filter" style="width:12px;height:12px"></i> More</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 32 · METRIC CARDS ============ -->
+    <section id="metrics" class="section">
+      <div class="section-eyebrow">32 · Pattern</div>
+      <div class="section-title">Metric cards</div>
+      <div class="section-sub">Labelled number · trend indicator · optional sparkline. Green for improving, rust for declining.</div>
+
+      <div class="demo">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+          <div class="metric-card">
+            <div class="metric-label">Attendance</div>
+            <div class="metric-value">94.2%</div>
+            <div class="metric-trend metric-trend-up"><i data-lucide="trending-up"></i> +1.4 pts</div>
+            <div class="metric-spark">
+              <div class="metric-spark-bar" style="height:35%"></div><div class="metric-spark-bar" style="height:55%"></div><div class="metric-spark-bar" style="height:45%"></div><div class="metric-spark-bar" style="height:60%"></div><div class="metric-spark-bar" style="height:72%"></div><div class="metric-spark-bar" style="height:80%"></div><div class="metric-spark-bar last" style="height:94%"></div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Fee collected</div>
+            <div class="metric-value">₹12.4L</div>
+            <div class="metric-trend metric-trend-up"><i data-lucide="trending-up"></i> +6%</div>
+            <div class="metric-spark">
+              <div class="metric-spark-bar" style="height:30%"></div><div class="metric-spark-bar" style="height:45%"></div><div class="metric-spark-bar" style="height:50%"></div><div class="metric-spark-bar" style="height:65%"></div><div class="metric-spark-bar" style="height:75%"></div><div class="metric-spark-bar" style="height:78%"></div><div class="metric-spark-bar last" style="height:82%"></div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Open signals</div>
+            <div class="metric-value">8</div>
+            <div class="metric-trend metric-trend-down"><i data-lucide="trending-down"></i> −2</div>
+            <div class="metric-spark">
+              <div class="metric-spark-bar" style="height:80%"></div><div class="metric-spark-bar" style="height:72%"></div><div class="metric-spark-bar" style="height:68%"></div><div class="metric-spark-bar" style="height:55%"></div><div class="metric-spark-bar" style="height:50%"></div><div class="metric-spark-bar" style="height:42%"></div><div class="metric-spark-bar last" style="height:40%"></div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">AI confidence</div>
+            <div class="metric-value">74%</div>
+            <div class="metric-trend metric-trend-up"><i data-lucide="trending-up"></i> +3%</div>
+            <div class="metric-spark">
+              <div class="metric-spark-bar" style="height:40%"></div><div class="metric-spark-bar" style="height:48%"></div><div class="metric-spark-bar" style="height:55%"></div><div class="metric-spark-bar" style="height:60%"></div><div class="metric-spark-bar" style="height:65%"></div><div class="metric-spark-bar" style="height:70%"></div><div class="metric-spark-bar last" style="height:74%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 33 · KANBAN ============ -->
+    <section id="kanban" class="section">
+      <div class="section-eyebrow">33 · Pattern</div>
+      <div class="section-title">Kanban board</div>
+      <div class="section-sub">Three- or four-column board for signal triage, approval workflow, or ops ticketing.</div>
+
+      <div class="demo">
+        <div class="kanban">
+          <div class="kan-col">
+            <div class="kan-col-head">New <span class="kan-count">3</span></div>
+            <div class="kan-card">
+              <div class="kan-card-title">Grade 9-B attendance flag</div>
+              <div class="kan-card-meta"><span class="kan-card-tag tag-warning">Attendance</span> 12m ago</div>
+            </div>
+            <div class="kan-card">
+              <div class="kan-card-title">Parent escalation · Class 7-A</div>
+              <div class="kan-card-meta"><span class="kan-card-tag tag-error">Parent</span> 40m ago</div>
+            </div>
+            <div class="kan-card">
+              <div class="kan-card-title">Low fee collection · April</div>
+              <div class="kan-card-meta"><span class="kan-card-tag tag-warning">Finance</span> 1h ago</div>
+            </div>
+          </div>
+          <div class="kan-col">
+            <div class="kan-col-head">In review <span class="kan-count">2</span></div>
+            <div class="kan-card">
+              <div class="kan-card-title">Auto-send fee reminders</div>
+              <div class="kan-card-meta"><span class="kan-card-tag tag-neutral">Fee Agent</span> Principal</div>
+            </div>
+            <div class="kan-card">
+              <div class="kan-card-title">Promote Attendance → L2</div>
+              <div class="kan-card-meta"><span class="kan-card-tag tag-neutral">Autonomy</span> Principal</div>
+            </div>
+          </div>
+          <div class="kan-col">
+            <div class="kan-col-head">Resolved <span class="kan-count">8</span></div>
+            <div class="kan-card">
+              <div class="kan-card-title">Room 108 booking conflict</div>
+              <div class="kan-card-meta"><span class="kan-card-tag tag-success">Academic</span> Yesterday</div>
+            </div>
+            <div class="kan-card">
+              <div class="kan-card-title">Bus route 4 delay</div>
+              <div class="kan-card-meta"><span class="kan-card-tag tag-success">Transport</span> 2 days ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 34 · FEED ============ -->
+    <section id="feed" class="section">
+      <div class="section-eyebrow">34 · Pattern</div>
+      <div class="section-title">Activity feed</div>
+      <div class="section-sub">Chronological list of system and user actions. Used for audit logs, signal timelines, and calibration history.</div>
+
+      <div class="demo">
+        <div class="feed">
+          <div class="feed-item">
+            <div class="feed-avatar" style="background:var(--warning-bg);color:var(--warning)"><i data-lucide="bot" style="width:14px;height:14px"></i></div>
+            <div class="feed-body">
+              <div class="feed-meta">Fee Agent · 2 min ago <span class="tag tag-neutral" style="font-size:10px">L1</span></div>
+              <div class="feed-text"><strong>Drafted 14 fee reminders</strong> for students with April fees overdue. Awaiting your approval.</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-avatar">AK</div>
+            <div class="feed-body">
+              <div class="feed-meta">Ananya Krishnan · 12 min ago</div>
+              <div class="feed-text">Approved <strong>Communication Agent</strong> upgrade from L1 to L2 for weekly digest.</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-avatar" style="background:var(--error-bg);color:var(--error)"><i data-lucide="alert-triangle" style="width:14px;height:14px"></i></div>
+            <div class="feed-body">
+              <div class="feed-meta">Attendance Agent · 34 min ago <span class="tag tag-error" style="font-size:10px">Signal</span></div>
+              <div class="feed-text"><strong>Grade 9-B attendance dropped to 78%</strong> week-over-week. Ms. Priya Joshi notified.</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-avatar">KN</div>
+            <div class="feed-body">
+              <div class="feed-meta">Dr. Kavita Nair · 1h ago</div>
+              <div class="feed-text">Completed <strong>HOD first-run</strong> for Science department.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 35 · TOASTS ============ -->
+    <section id="toast" class="section">
+      <div class="section-eyebrow">35 · Pattern</div>
+      <div class="section-title">Toasts</div>
+      <div class="section-sub">Transient confirmation messages. Stacked bottom-right, dismiss on click or after 4s. Left bar color indicates status.</div>
+
+      <div class="demo" style="background:var(--s2)">
+        <div class="toast-stack" style="margin-left:auto">
+          <div class="toast toast-success">
+            <i data-lucide="check-circle" style="width:16px;height:16px;color:var(--success);flex-shrink:0;margin-top:1px"></i>
+            <div>
+              <div class="toast-title">Invite sent</div>
+              <div class="toast-desc">Greenfield Junior admin will receive the activation link in a few minutes.</div>
+            </div>
+            <i data-lucide="x" class="toast-close" style="width:14px;height:14px"></i>
+          </div>
+          <div class="toast toast-info">
+            <i data-lucide="info" style="width:16px;height:16px;color:var(--ink);flex-shrink:0;margin-top:1px"></i>
+            <div>
+              <div class="toast-title">Draft saved</div>
+              <div class="toast-desc">Changes auto-saved to your personal draft.</div>
+            </div>
+            <i data-lucide="x" class="toast-close" style="width:14px;height:14px"></i>
+          </div>
+          <div class="toast toast-error">
+            <i data-lucide="alert-circle" style="width:16px;height:16px;color:var(--error);flex-shrink:0;margin-top:1px"></i>
+            <div>
+              <div class="toast-title">CSV import failed</div>
+              <div class="toast-desc">3 rows have missing required fields. <a href="#" style="color:var(--ink);font-weight:500">Review →</a></div>
+            </div>
+            <i data-lucide="x" class="toast-close" style="width:14px;height:14px"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 36 · COMMAND PALETTE ============ -->
+    <section id="cmd" class="section">
+      <div class="section-eyebrow">36 · Pattern</div>
+      <div class="section-title">Command palette</div>
+      <div class="section-sub">⌘K spotlight. Fast navigation and actions without leaving the keyboard. Grouped by context.</div>
+
+      <div class="demo" style="background:rgba(51,51,51,0.2);padding:32px">
+        <div class="cmd-palette">
+          <div class="cmd-search">
+            <i data-lucide="search" style="width:16px;height:16px"></i>
+            <input type="text" value="fee" placeholder="Search commands…" style="width:100%">
+            <span class="cmd-shortcut">⌘K</span>
+          </div>
+          <div class="cmd-section">
+            <div class="cmd-label">Jump to</div>
+            <div class="cmd-item active"><i data-lucide="indian-rupee"></i> Fee collection dashboard <span class="cmd-shortcut">↵</span></div>
+            <div class="cmd-item"><i data-lucide="file-text"></i> Fee reminder templates</div>
+          </div>
+          <div class="cmd-section">
+            <div class="cmd-label">Actions</div>
+            <div class="cmd-item"><i data-lucide="send"></i> Send fee reminder batch <span class="cmd-shortcut">⌘⇧S</span></div>
+            <div class="cmd-item"><i data-lucide="download"></i> Export fee report (April)</div>
+          </div>
+          <div class="cmd-section">
+            <div class="cmd-label">Signals</div>
+            <div class="cmd-item"><i data-lucide="alert-triangle"></i> Low fee collection · April</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 37 · SKELETON ============ -->
+    <section id="skeleton" class="section">
+      <div class="section-eyebrow">37 · Pattern</div>
+      <div class="section-title">Skeleton loading</div>
+      <div class="section-sub">Shimmer placeholders while content fetches. Use on first load; prefer optimistic UI for subsequent updates.</div>
+
+      <div class="demo">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="sk-card">
+            <div class="sk sk-line" style="width:40%;margin-bottom:10px"></div>
+            <div class="sk" style="width:60%;height:24px;margin-bottom:10px"></div>
+            <div class="sk sk-line" style="width:100%;margin-bottom:6px"></div>
+            <div class="sk sk-line" style="width:100%;margin-bottom:6px"></div>
+            <div class="sk sk-line" style="width:70%"></div>
+          </div>
+          <div class="sk-card">
+            <div style="display:flex;gap:10px;margin-bottom:12px">
+              <div class="sk" style="width:36px;height:36px;border-radius:50%"></div>
+              <div style="flex:1">
+                <div class="sk sk-line" style="width:50%;margin-bottom:6px"></div>
+                <div class="sk sk-line" style="width:30%;height:10px"></div>
+              </div>
+            </div>
+            <div class="sk sk-line" style="width:100%;margin-bottom:6px"></div>
+            <div class="sk sk-line" style="width:90%;margin-bottom:6px"></div>
+            <div class="sk sk-line" style="width:60%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 38 · CONFIRMATION DIALOG ============ -->
+    <section id="confirm" class="section">
+      <div class="section-eyebrow">38 · Pattern</div>
+      <div class="section-title">Confirmation dialog</div>
+      <div class="section-sub">Destructive actions require a second confirmation. The destructive CTA is always on the right and uses the error token.</div>
+
+      <div class="demo" style="padding:0">
+        <div class="modal-demo-frame">
+          <div class="modal-card" style="max-width:420px">
+            <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:14px">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--error-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--error)">
+                <i data-lucide="alert-triangle" style="width:18px;height:18px"></i>
+              </div>
+              <div>
+                <h4 style="margin-bottom:6px">Remove Greenfield Junior School?</h4>
+                <p style="margin:0">This removes the school from the trust and revokes all admin and staff access. Student records are retained for 30 days, then permanently deleted.</p>
+              </div>
+            </div>
+            <div style="border-top:1px solid var(--div);padding-top:14px;display:flex;gap:8px;justify-content:flex-end">
+              <button class="btn btn-secondary">Cancel</button>
+              <button class="btn btn-danger">Yes, remove school</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 39 · TWO-COLUMN FORM ============ -->
+    <section id="two-col" class="section">
+      <div class="section-eyebrow">39 · Pattern</div>
+      <div class="section-title">Two-column form</div>
+      <div class="section-sub">Dense forms with grouped fields. Left column explains; right column is the form. Used in Settings and CSV mapping.</div>
+
+      <div class="demo">
+        <div style="display:grid;grid-template-columns:220px 1fr;gap:40px;padding-bottom:24px;border-bottom:1px solid var(--div);margin-bottom:24px">
+          <div>
+            <div style="font-size:14px;font-weight:500;margin-bottom:6px">School profile</div>
+            <div style="font-size:12px;color:var(--sub);line-height:1.5">We use your board and grade range to load the right academic presets.</div>
+          </div>
+          <div>
+            <div class="field"><label>School name</label><input value="Greenfield High School"></div>
+            <div class="two-col-form">
+              <div class="field"><label>Board</label><select><option>CBSE</option><option>ICSE</option></select></div>
+              <div class="field"><label>Academic year</label><select><option>2025–26</option></select></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:220px 1fr;gap:40px">
+          <div>
+            <div style="font-size:14px;font-weight:500;margin-bottom:6px">AI features</div>
+            <div style="font-size:12px;color:var(--sub);line-height:1.5">Toggle Copilot and Tutor availability. Requires textbook upload in Academic settings.</div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:flex-start;gap:16px;padding:12px 0;border-bottom:1px solid var(--div)">
+              <div style="flex:1">
+                <div style="font-size:14px;font-weight:500;margin-bottom:3px">Classroom Copilot</div>
+                <div style="font-size:12px;color:var(--sub);line-height:1.4">Live lesson assistant for teachers.</div>
+              </div>
+              <span class="toggle on" onclick="this.classList.toggle('on')"></span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:16px;padding:12px 0">
+              <div style="flex:1">
+                <div style="font-size:14px;font-weight:500;margin-bottom:3px">Student Tutor Agent</div>
+                <div style="font-size:12px;color:var(--sub);line-height:1.4">Personalised practice and gap identification for each student.</div>
+              </div>
+              <span class="toggle on" onclick="this.classList.toggle('on')"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<script>
+lucide.createIcons();
+
+// Smooth scroll for TOC
+document.querySelectorAll('.toc a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+// Active section tracking
+const sections=document.querySelectorAll('.section');
+const links=document.querySelectorAll('.toc a');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      links.forEach(l=>{
+        if(l.getAttribute('href')==='#'+id){
+          l.style.background='var(--indent)';
+          l.style.color='var(--ink)';
+        } else {
+          l.style.background='';
+          l.style.color='';
+        }
+      });
+    }
+  });
+},{rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

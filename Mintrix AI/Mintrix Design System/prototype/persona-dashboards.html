@@ -1,0 +1,1488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Persona Home · Chat-First · Mintrix</title>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations');font-weight:100 700;font-style:normal;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:#f0eee9;height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.ab *{transition:background-color .12s ease,border-color .15s ease,color .12s ease,opacity .12s ease,box-shadow .15s ease,transform .15s ease}
+.ab *:hover{transition-duration:.1s}
+@keyframes pulse-alert{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.ab *::-webkit-scrollbar{width:0;height:0}
+
+/* ===== TOOLBAR ===== */
+.toolbar{position:fixed;top:0;left:0;right:0;height:52px;background:rgba(250,248,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.08);display:flex;align-items:center;padding:0 20px;gap:14px;z-index:50;font-size:12px;color:#333}
+.tb-left{display:flex;align-items:center;gap:10px}
+.tb-back{background:none;border:none;color:#4D4D4D;display:flex;align-items:center;gap:4px;font-size:12px;font-family:inherit}
+.tb-back:hover{color:#1C1B1F}
+.tb-sep{color:#D6D1CB}
+.tb-title{font-weight:600;letter-spacing:-.01em;color:#1C1B1F}
+.tb-sub{color:#8A8784;font-family:monospace;font-size:10px;letter-spacing:.5px}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:11px;color:#4D4D4D}
+.zoom-btn{width:26px;height:26px;border-radius:4px;border:1px solid rgba(0,0,0,.08);background:#fff;color:#4D4D4D;display:grid;place-items:center}
+.zoom-pct{font-family:monospace;font-size:10px;color:#4D4D4D;min-width:40px;text-align:center}
+
+/* ===== VIEWPORT ===== */
+.viewport{position:fixed;top:52px;left:0;right:0;bottom:0;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#f0eee9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M120 0H0v120' fill='none' stroke='rgba(0,0,0,.06)' stroke-width='1'/%3E%3C/svg%3E");background-size:120px 120px;cursor:grab}
+.viewport.dragging{cursor:grabbing}
+.world{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform;padding:60px 40px 80px;width:max-content}
+
+/* ===== SECTION + ARTBOARD ===== */
+.section{margin-bottom:80px;position:relative}
+.section-head{padding:0 24px 28px}
+.section-title{font-size:22px;font-weight:600;color:rgba(40,30,20,.88);letter-spacing:-.3px;margin-bottom:4px}
+.section-sub{font-size:14px;color:rgba(60,50,40,.65);max-width:720px;line-height:1.5}
+.artboard-row{display:flex;gap:40px;padding:0 24px;align-items:flex-start;width:max-content}
+.artboard{position:relative;flex-shrink:0}
+.ab-label{position:absolute;bottom:100%;left:0;padding-bottom:10px;font-size:12px;font-weight:500;color:rgba(60,50,40,.7);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.ab-label-badge{font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px}
+.ab-label-badge.desktop{background:#1C1B1F;color:#FAF8F5}
+.ab-label-badge.mobile{background:#F2EFEC;color:#4D4D4D;border:1px solid #E5E1DC}
+.ab-label-sub{color:#A6A6A6;font-weight:400;margin-left:4px}
+.ab{border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06);overflow:hidden;background:#FAF8F5;--base:#FAF8F5;--surface:#fff;--indent:#F2EFEC;--s2:#F4F4F4;--ink:#333;--sub:#4D4D4D;--muted:#8A8784;--dis:#A6A6A6;--hair:#E5E1DC;--div:#EDEAE5;--success:#3F7A4A;--success-bg:#E8EFE6;--success-br:#BAD3B8;--warning:#8B6914;--warning-bg:#F2EAD8;--warning-br:#D4B87A;--error:#A93F3F;--error-bg:#F0E2E0;--error-br:#D49F9F;color:var(--ink);font-family:inherit}
+
+/* ===== DESKTOP SHELL · CHAT-APP ===== */
+.d-shell{width:1280px;height:820px;display:flex;background:var(--base)}
+
+/* --- Sidebar (chat history) --- */
+.d-sidebar{width:260px;background:var(--base);border-right:1px solid var(--hair);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden}
+.d-sb-top{padding:14px 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--div)}
+.d-sb-word{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.d-sb-persona{font-size:10px;color:var(--muted);font-family:monospace;padding:2px 7px;background:var(--indent);border-radius:10px;margin-left:auto}
+.d-sb-new{margin:12px 14px 8px;padding:10px 12px;background:var(--ink);color:var(--base);border-radius:10px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;justify-content:center}
+.d-sb-search{margin:0 14px 12px;padding:8px 10px;background:var(--indent);border-radius:8px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.d-sb-list{flex:1;overflow-y:auto;padding:6px 8px 12px}
+.d-sb-group{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dis);padding:12px 10px 6px}
+.d-th{padding:8px 10px;border-radius:7px;margin-bottom:1px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.d-th:hover{background:rgba(242,239,236,.6)}
+.d-th.active{background:var(--indent)}
+.d-th-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:7px;background:#D6D1CB}
+.d-th.active .d-th-dot{background:var(--warning);box-shadow:0 0 0 2px rgba(139,105,20,.15)}
+.d-th-body{flex:1;min-width:0}
+.d-th-title{font-size:12.5px;font-weight:500;color:var(--ink);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px;letter-spacing:-.003em}
+.d-th.active .d-th-title{color:var(--ink)}
+.d-th:not(.active) .d-th-title{color:var(--sub)}
+.d-th-meta{font-size:10.5px;color:var(--muted);letter-spacing:.005em}
+.d-sb-foot{padding:10px 14px;border-top:1px solid var(--div);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.d-sb-foot-avatar{width:28px;height:28px;border-radius:50%;background:var(--indent);display:grid;place-items:center;font-size:10px;font-weight:600;color:var(--sub)}
+.d-sb-foot-name{flex:1;font-size:12px;font-weight:500;color:var(--ink)}
+.d-sb-foot-role{font-size:10px;color:var(--muted)}
+
+/* --- Main chat area --- */
+.d-main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--base)}
+.d-top{height:52px;border-bottom:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0}
+.d-top-left{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);letter-spacing:-.003em}
+.d-top-crumb{color:var(--ink);font-weight:500}
+.d-top-right{display:flex;gap:10px;align-items:center}
+.d-pulse{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--warning);padding:4px 11px;background:var(--warning-bg);border:1px solid rgba(212,184,122,.4);border-radius:20px;font-weight:500;letter-spacing:-.003em}
+.d-pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--warning);box-shadow:0 0 0 3px rgba(139,105,20,.14)}
+.d-icon-btn{width:32px;height:32px;border-radius:8px;color:var(--sub);display:grid;place-items:center;position:relative;cursor:pointer}
+.d-icon-btn:hover{background:var(--indent);color:var(--ink)}
+.d-avatar{width:28px;height:28px;border-radius:50%;background:var(--indent);display:grid;place-items:center;font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:.02em}
+
+.d-content{flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:48px 32px 32px}
+.d-hero{max-width:720px;width:100%;text-align:center;margin-bottom:28px}
+.d-hero-eyebrow{font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;margin-bottom:12px;text-transform:uppercase;font-weight:500}
+.d-hero-title{font-size:34px;font-weight:400;letter-spacing:-.028em;color:var(--ink);line-height:1.08;margin-bottom:12px}
+.d-hero-sub{font-size:15px;color:var(--sub);line-height:1.55;max-width:560px;margin:0 auto;letter-spacing:-.005em}
+
+/* Big composer */
+.d-composer{width:100%;max-width:720px;background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:12px;margin-bottom:20px;box-shadow:0 1px 2px rgba(0,0,0,.02),0 4px 14px rgba(0,0,0,.03)}
+.d-composer:hover{border-color:#D6D1CB;box-shadow:0 2px 4px rgba(0,0,0,.03),0 6px 18px rgba(0,0,0,.04)}
+.d-composer-chips{display:flex;gap:5px;flex-wrap:wrap}
+.d-composer-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;background:var(--indent);border:1px solid transparent;border-radius:6px;font-size:11px;font-weight:500;color:var(--sub)}
+.d-composer-chip i{color:var(--muted)}
+.d-composer-input{font-size:15px;color:#9B978F;min-height:42px;line-height:1.5;display:flex;align-items:flex-start;letter-spacing:-.005em}
+.d-composer-input .caret{display:inline-block;width:1.5px;height:18px;background:var(--ink);margin-left:2px;animation:blink 1s steps(1) infinite;vertical-align:middle}
+.d-composer-actions{display:flex;justify-content:space-between;align-items:center;margin-top:-2px}
+.d-composer-left{display:flex;gap:1px}
+.d-composer-btn{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
+.d-composer-btn:hover{background:var(--indent);color:var(--sub)}
+.d-composer-right{display:flex;gap:6px;align-items:center}
+.d-composer-voice{width:34px;height:34px;border-radius:9px;background:var(--surface);border:1px solid var(--hair);display:grid;place-items:center;color:var(--sub)}
+.d-composer-voice:hover{background:var(--indent);border-color:#D6D1CB}
+.d-composer-send{width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--base);display:grid;place-items:center}
+.d-composer-send:hover{opacity:.88}
+
+/* Prompt cards */
+.d-prompts{width:100%;max-width:720px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:20px}
+.d-prompt{background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:12px 14px;cursor:pointer;display:flex;align-items:flex-start;gap:10px}
+.d-prompt:hover{border-color:#D6D1CB;background:#FDFCFA;transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.03)}
+.d-prompt-icon{width:28px;height:28px;border-radius:7px;background:var(--indent);color:var(--sub);display:grid;place-items:center;flex-shrink:0}
+.d-prompt:hover .d-prompt-icon{background:#EDEAE5;color:var(--ink)}
+.d-prompt-body{flex:1;min-width:0}
+.d-prompt-title{font-size:13px;font-weight:500;color:var(--ink);line-height:1.35;margin-bottom:2px;letter-spacing:-.003em}
+.d-prompt-sub{font-size:11px;color:var(--muted);line-height:1.45}
+
+/* Signal feed (as chat entry) */
+.d-signals{width:100%;max-width:720px;margin-bottom:22px}
+.d-signals-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dis);margin-bottom:12px;display:flex;justify-content:space-between}
+.d-signal{background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:12px 14px;margin-bottom:6px;display:flex;gap:11px;align-items:flex-start;cursor:pointer}
+.d-signal:hover{border-color:#D6D1CB;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.d-signal.alert{border-color:var(--error-br);background:linear-gradient(180deg,rgba(240,226,224,0.18),var(--surface) 80%)}
+.d-signal.alert:hover{border-color:var(--error);box-shadow:0 1px 3px rgba(169,63,63,.08)}
+.d-signal-dot{width:30px;height:30px;border-radius:7px;background:var(--indent);display:grid;place-items:center;flex-shrink:0;color:var(--sub)}
+.d-signal-dot.warn{background:var(--warning-bg);color:var(--warning)}
+.d-signal-dot.err{background:var(--error-bg);color:var(--error)}
+.d-signal-body{flex:1;min-width:0}
+.d-signal-src{font-size:10px;color:var(--muted);margin-bottom:4px;display:flex;gap:6px;align-items:center;letter-spacing:.005em}
+.d-signal-src .src-tag{background:var(--indent);padding:2px 7px;border-radius:9px;font-size:9.5px;color:var(--sub);font-weight:500;letter-spacing:.02em}
+.d-signal-src code{background:var(--indent);padding:1px 5px;border-radius:3px;font-size:9.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+.d-signal-title{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px;line-height:1.4;letter-spacing:-.003em}
+.d-signal-sub{font-size:11.5px;color:var(--sub);line-height:1.5;margin-bottom:8px}
+.d-signal-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 9px;background:var(--indent);border:1px solid transparent;border-radius:16px;font-size:11px;color:var(--ink);font-weight:500;cursor:pointer}
+.d-signal-chip:hover{background:var(--ink);color:var(--base)}
+.d-signal-chip i{opacity:.7}
+
+.d-threads{width:100%;max-width:720px}
+
+/* ===== MOBILE SHELL · CHAT-APP ===== */
+.m-shell{width:390px;height:844px;display:flex;flex-direction:column;background:var(--ink);border-radius:40px;padding:14px;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.m-inner{flex:1;display:flex;flex-direction:column;background:var(--base);border-radius:26px;overflow:hidden}
+.m-status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:14px;font-weight:600;color:var(--ink);flex-shrink:0}
+.m-status-sig{display:flex;gap:6px;align-items:center;font-size:11px}
+.m-status-batt{width:22px;height:11px;border:1.2px solid var(--ink);border-radius:2px;position:relative;display:inline-block}
+.m-status-batt::after{content:'';position:absolute;inset:1px 4px 1px 1px;background:var(--ink);border-radius:1px}
+.m-top{height:52px;display:flex;align-items:center;padding:0 12px;justify-content:space-between;border-bottom:1px solid var(--hair);flex-shrink:0}
+.m-top-title{font-size:15px;font-weight:500;letter-spacing:-.005em}
+.m-top-right{display:flex;align-items:center;gap:6px}
+.m-icon-btn{width:34px;height:34px;border-radius:6px;display:grid;place-items:center;color:var(--ink)}
+.m-avatar{width:28px;height:28px;border-radius:50%;background:var(--indent);display:grid;place-items:center;font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:.02em}
+.m-pulse{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:var(--warning);padding:3px 9px;background:var(--warning-bg);border:1px solid rgba(212,184,122,.35);border-radius:16px;font-weight:500;letter-spacing:-.003em}
+.m-pulse-dot{width:5px;height:5px;border-radius:50%;background:var(--warning);box-shadow:0 0 0 2px rgba(139,105,20,.15)}
+
+.m-content{flex:1;overflow-y:auto;padding:16px 14px 10px}
+.m-hero{margin-bottom:16px}
+.m-hero-eyebrow{font-size:10px;color:var(--muted);font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;margin-bottom:4px;text-transform:uppercase;font-weight:500}
+.m-hero-title{font-size:24px;font-weight:400;letter-spacing:-.022em;color:var(--ink);line-height:1.12;margin-bottom:6px}
+.m-hero-sub{font-size:12.5px;color:var(--sub);line-height:1.5;letter-spacing:-.002em}
+
+.m-sec-title{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dis);margin:18px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.m-sec-title-sub{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:10.5px}
+
+.m-prompts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.m-prompt{background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.m-prompt:hover{border-color:#D6D1CB;background:#FDFCFA}
+.m-prompt-icon{width:20px;height:20px;color:var(--muted)}
+.m-prompt-title{font-size:12px;font-weight:500;color:var(--ink);line-height:1.35;letter-spacing:-.003em}
+
+.m-signal{background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:11px 12px;margin-bottom:6px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.m-signal:hover{border-color:#D6D1CB}
+.m-signal.alert{border-color:var(--error-br);background:linear-gradient(180deg,rgba(240,226,224,0.22),var(--surface) 75%)}
+.m-signal-dot{width:26px;height:26px;border-radius:7px;background:var(--indent);display:grid;place-items:center;flex-shrink:0;color:var(--sub)}
+.m-signal-dot.warn{background:var(--warning-bg);color:var(--warning)}
+.m-signal-dot.err{background:var(--error-bg);color:var(--error)}
+.m-signal-body{flex:1;min-width:0}
+.m-signal-src{font-size:10px;color:var(--muted);margin-bottom:3px;letter-spacing:.005em}
+.m-signal-title{font-size:12.5px;font-weight:500;color:var(--ink);line-height:1.35;margin-bottom:3px;letter-spacing:-.003em}
+.m-signal-sub{font-size:11px;color:var(--sub);line-height:1.45}
+
+.m-convo{background:var(--warning-bg);border:1px solid var(--warning-br);border-radius:12px;padding:14px;margin-bottom:12px}
+.m-convo-eyebrow{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--warning);margin-bottom:6px}
+.m-convo-body{font-size:13px;color:var(--ink);line-height:1.5}
+.m-convo-attr{font-size:10px;color:var(--sub);margin-top:8px;font-style:italic}
+
+.m-tutor-hero{background:var(--ink);color:var(--base);border-radius:14px;padding:14px;margin-bottom:14px}
+.m-tutor-eyebrow{font-size:10px;opacity:.65;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:6px}
+.m-tutor-title{font-size:15px;font-weight:400;line-height:1.35;margin-bottom:10px}
+.m-tutor-actions{display:flex;gap:6px}
+.m-tutor-btn{padding:6px 12px;border-radius:6px;font-size:12px;font-weight:500}
+.m-tutor-btn.pri{background:var(--base);color:var(--ink)}
+.m-tutor-btn.gh{background:rgba(250,248,245,.15);color:var(--base)}
+
+/* Docked composer (mobile) */
+.m-dock{padding:8px 10px 10px;border-top:1px solid var(--hair);background:var(--base);flex-shrink:0}
+.m-dock-inner{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;box-shadow:0 1px 3px rgba(0,0,0,.025)}
+.m-dock-chips{display:flex;gap:4px;flex-wrap:wrap}
+.m-dock-chip{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;background:var(--indent);border-radius:5px;font-size:10px;font-weight:500;color:var(--sub)}
+.m-dock-chip i{color:var(--muted)}
+.m-dock-input{font-size:14px;color:#9B978F;min-height:22px;line-height:1.4;letter-spacing:-.003em}
+.m-dock-row{display:flex;justify-content:space-between;align-items:center;margin-top:-2px}
+.m-dock-left{display:flex;gap:1px}
+.m-dock-btn{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:var(--muted)}
+.m-dock-btn:hover{background:var(--indent);color:var(--sub)}
+.m-dock-right{display:flex;gap:5px}
+.m-dock-voice{width:30px;height:30px;border-radius:8px;background:var(--indent);display:grid;place-items:center;color:var(--sub)}
+.m-dock-send{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--base);display:grid;place-items:center}
+.m-dock-send:hover{opacity:.88}
+
+/* Bottom tabs */
+.m-tabs{height:62px;border-top:1px solid var(--hair);display:grid;padding:6px 0 10px;background:var(--base);flex-shrink:0}
+.m-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);cursor:pointer}
+.m-tab.active{color:var(--ink)}
+.m-tab:not(.active):hover{color:var(--sub)}
+.m-tab-label{font-size:10px;font-weight:500;letter-spacing:.01em}
+.m-home-indicator{height:6px;display:grid;place-items:center;flex-shrink:0}
+.m-home-indicator>div{width:134px;height:5px;border-radius:3px;background:var(--ink);opacity:.9}
+
+/* Mini KPI strip (for Transport / Admin) */
+.d-strip{width:100%;max-width:720px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:20px}
+.d-strip-item{background:var(--surface);border:1px solid var(--hair);border-radius:8px;padding:8px 10px}
+.d-strip-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:3px}
+.d-strip-val{font-size:14px;font-weight:500;color:var(--ink)}
+
+/* Route card (Transport mobile) */
+.rt-compact{background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:10px 12px;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.rt-compact.alert{border-color:var(--error-br)}
+.rt-num{background:var(--ink);color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:500;font-family:monospace;flex-shrink:0}
+.rt-num.err{background:var(--error)}
+.rt-body{flex:1;min-width:0}
+.rt-title{font-size:12px;font-weight:500;color:var(--ink)}
+.rt-meta{font-size:10px;color:var(--sub);margin-top:2px}
+.rt-stat{font-size:11px;font-weight:500;flex-shrink:0;text-align:right}
+.rt-stat.ok{color:var(--success)}
+.rt-stat.warn{color:var(--warning)}
+.rt-stat.err{color:var(--error)}
+
+/* Gap map (Student mobile) */
+.gap-section{margin-bottom:10px}
+.gap-label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.gap-label-l{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+.gap-label-l.ok{color:var(--success)}
+.gap-label-l.warn{color:var(--warning)}
+.gap-label-l.miss{color:var(--dis)}
+.gap-count{font-size:10px;color:var(--muted);font-family:monospace}
+.gap-chip{display:inline-flex;padding:4px 8px;border-radius:5px;font-size:10px;margin:2px 3px 2px 0}
+.gap-chip.ok{background:var(--success-bg);color:var(--success)}
+.gap-chip.warn{background:var(--warning-bg);color:var(--warning)}
+.gap-chip.miss{background:var(--indent);color:var(--dis);border:1px dashed var(--hair)}
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="tb-left">
+    <button class="tb-back" onclick="location.href='index.html'"><i data-lucide="arrow-left" style="width:14px;height:14px"></i> All personas</button>
+    <span class="tb-sep">|</span>
+    <span class="tb-title">Mintrix</span>
+    <span class="tb-sub">Persona home · chat-first · Perplexity / Claude pattern</span>
+  </div>
+  <div class="tb-right">
+    <span style="color:#8A8784;font-size:11px">Drag to pan · scroll / pinch to zoom</span>
+    <button class="zoom-btn" id="zoom-out"><i data-lucide="minus" style="width:12px;height:12px"></i></button>
+    <span class="zoom-pct" id="zoom-pct">35%</span>
+    <button class="zoom-btn" id="zoom-in"><i data-lucide="plus" style="width:12px;height:12px"></i></button>
+    <button class="zoom-btn" id="zoom-fit" title="Fit"><i data-lucide="maximize-2" style="width:12px;height:12px"></i></button>
+  </div>
+</header>
+
+<div class="viewport" id="viewport">
+  <div class="world" id="world">
+
+    <!-- ===================================================== -->
+    <!-- DESKTOP HOMES                                         -->
+    <!-- ===================================================== -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-title">Desktop homes · chat-first</div>
+        <div class="section-sub">Every persona's home is a chat application. Left sidebar = thread history. Centre = hero greeting + big composer (Perplexity/Claude pattern) + persona-specific prompt cards + signals surfaced as conversational entry points. The dashboard doesn't <em>show</em> data — it <em>starts</em> conversations.</div>
+      </div>
+
+      <div class="artboard-row">
+
+        <!-- ================= PRINCIPAL (desktop chat) ================= -->
+        <div class="artboard">
+          <div class="ab-label">
+            <span class="ab-label-badge desktop">desktop</span>
+            <span>Principal · Home</span>
+            <span class="ab-label-sub">ask about your school · signals as prompts</span>
+          </div>
+          <div class="ab d-shell">
+            <!-- Sidebar -->
+            <aside class="d-sidebar">
+              <div class="d-sb-top">
+                <span class="d-sb-word">Mintrix</span>
+                <span class="d-sb-persona">Principal</span>
+              </div>
+              <button class="d-sb-new"><i data-lucide="edit" style="width:14px;height:14px"></i>New chat</button>
+              <div class="d-sb-search"><i data-lucide="search" style="width:13px;height:13px"></i><span>Search threads…</span></div>
+              <div class="d-sb-list">
+                <div class="d-sb-group">Pinned</div>
+                <div class="d-th">
+                  <div class="d-th-dot" style="background:var(--success)"></div>
+                  <div class="d-th-body">
+                    <div class="d-th-title">📌 Daily briefing</div>
+                    <div class="d-th-meta">auto · today 9:15</div>
+                  </div>
+                </div>
+                <div class="d-sb-group">Today</div>
+                <div class="d-th active">
+                  <div class="d-th-dot"></div>
+                  <div class="d-th-body">
+                    <div class="d-th-title">Home</div>
+                    <div class="d-th-meta">3 unread signals</div>
+                  </div>
+                </div>
+                <div class="d-th">
+                  <div class="d-th-dot" style="background:var(--error)"></div>
+                  <div class="d-th-body">
+                    <div class="d-th-title">Grade 9-B attendance review</div>
+                    <div class="d-th-meta">Attendance Agent · 14 min ago</div>
+                  </div>
+                </div>
+                <div class="d-th">
+                  <div class="d-th-dot" style="background:var(--warning)"></div>
+                  <div class="d-th-body">
+                    <div class="d-th-title">Fee Agent · L1 → L2 proposal</div>
+                    <div class="d-th-meta">awaiting approval · 1h ago</div>
+                  </div>
+                </div>
+                <div class="d-th">
+                  <div class="d-th-dot" style="background:var(--muted)"></div>
+                  <div class="d-th-body">
+                    <div class="d-th-title">HOD onboarding nudge · Math</div>
+                    <div class="d-th-meta">draft WhatsApp · 2h ago</div>
+                  </div>
+                </div>
+                <div class="d-sb-group">Yesterday</div>
+                <div class="d-th">
+                  <div class="d-th-dot" style="background:var(--muted)"></div>
+                  <div class="d-th-body">
+                    <div class="d-th-title">PTA prep · April meeting</div>
+                    <div class="d-th-meta">3 messages</div>
+                  </div>
+                </div>
+                <div class="d-th">
+                  <div class="d-th-dot" style="background:var(--muted)"></div>
+                  <div class="d-th-body">
+                    <div class="d-th-title">10-A physics quiz review</div>
+                    <div class="d-th-meta">Dr. Nair · collaborative</div>
+                  </div>
+                </div>
+                <div class="d-sb-group">Earlier this week</div>
+                <div class="d-th">
+                  <div class="d-th-dot" style="background:var(--muted)"></div>
+                  <div class="d-th-body">
+                    <div class="d-th-title">Compliance review · fire cert</div>
+                    <div class="d-th-meta">Apr 15</div>
+                  </div>
+                </div>
+                <div class="d-th">
+                  <div class="d-th-dot" style="background:var(--muted)"></div>
+                  <div class="d-th-body">
+                    <div class="d-th-title">Staff onboarding kickoff</div>
+                    <div class="d-th-meta">Apr 14 · go-live</div>
+                  </div>
+                </div>
+              </div>
+              <div class="d-sb-foot">
+                <div class="d-sb-foot-avatar">AK</div>
+                <div style="flex:1;min-width:0">
+                  <div class="d-sb-foot-name">Ananya Krishnan</div>
+                  <div class="d-sb-foot-role">Principal · Greenfield High</div>
+                </div>
+                <i data-lucide="settings" style="width:14px;height:14px;color:var(--sub)"></i>
+              </div>
+            </aside>
+
+            <!-- Main chat -->
+            <main class="d-main">
+              <div class="d-top">
+                <div class="d-top-left">
+                  <span>Greenfield High</span>
+                  <i data-lucide="chevron-right" style="width:11px;height:11px;color:var(--dis)"></i>
+                  <span class="d-top-crumb">Home</span>
+                </div>
+                <div class="d-top-right">
+                  <div class="d-pulse"><span class="d-pulse-dot"></span>Calibrating · Day 3 of 14</div>
+                  <div class="d-icon-btn"><i data-lucide="bell" style="width:16px;height:16px"></i></div>
+                </div>
+              </div>
+              <div class="d-content">
+                <div class="d-hero">
+                  <div class="d-hero-eyebrow">Mon 19 Apr · morning</div>
+                  <div class="d-hero-title">Good morning, Ananya.</div>
+                  <div class="d-hero-sub">Three things need you today. Everything else can wait. Ask anything — I'll pull from attendance, fees, staff, agents, reports.</div>
+                </div>
+
+                <!-- Composer -->
+                <div class="d-composer">
+                  <div class="d-composer-chips">
+                    <span class="d-composer-chip"><i data-lucide="school" style="width:11px;height:11px"></i>Greenfield High</span>
+                    <span class="d-composer-chip"><i data-lucide="bot" style="width:11px;height:11px"></i>All agents</span>
+                    <span class="d-composer-chip"><i data-lucide="calendar" style="width:11px;height:11px"></i>This week</span>
+                  </div>
+                  <div class="d-composer-input">Ask about attendance, fees, staff, signals…<span class="caret"></span></div>
+                  <div class="d-composer-actions">
+                    <div class="d-composer-left">
+                      <div class="d-composer-btn"><i data-lucide="paperclip" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-btn"><i data-lucide="at-sign" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-btn"><i data-lucide="image" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-btn"><i data-lucide="bot" style="width:16px;height:16px"></i></div>
+                    </div>
+                    <div class="d-composer-right">
+                      <div class="d-composer-voice"><i data-lucide="mic" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-send"><i data-lucide="arrow-up" style="width:16px;height:16px"></i></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Financial Health panel (NEW — system-driven) -->
+                <div style="width:100%;max-width:720px;background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:14px 16px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.02),0 4px 14px rgba(0,0,0,.03)">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                    <div style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dis)">
+                      <i data-lucide="activity" style="width:13px;height:13px"></i>
+                      Financial health · April MTD
+                    </div>
+                    <span style="font-size:11px;color:var(--sub);font-weight:500;display:inline-flex;align-items:center;gap:4px">Full P&amp;L <i data-lucide="arrow-up-right" style="width:11px;height:11px"></i></span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px">
+                    <div style="padding:8px 10px;background:var(--indent);border-radius:8px">
+                      <div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin-bottom:3px">Cash</div>
+                      <div style="font-size:17px;font-weight:500;letter-spacing:-.015em;line-height:1">₹17.2L</div>
+                      <div style="font-size:10px;color:var(--error);margin-top:3px;display:flex;align-items:center;gap:3px"><i data-lucide="trending-down" style="width:10px;height:10px"></i>runway 1.4mo</div>
+                    </div>
+                    <div style="padding:8px 10px;background:var(--indent);border-radius:8px">
+                      <div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin-bottom:3px">Receivables</div>
+                      <div style="font-size:17px;font-weight:500;letter-spacing:-.015em;line-height:1">₹2.7L</div>
+                      <div style="font-size:10px;color:var(--warning);margin-top:3px">overdue ₹1.01L</div>
+                    </div>
+                    <div style="padding:8px 10px;background:var(--indent);border-radius:8px">
+                      <div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin-bottom:3px">Payroll due</div>
+                      <div style="font-size:17px;font-weight:500;letter-spacing:-.015em;line-height:1">₹23.0L</div>
+                      <div style="font-size:10px;color:var(--sub);margin-top:3px">run in 11 days</div>
+                    </div>
+                    <div style="padding:8px 10px;background:var(--indent);border-radius:8px">
+                      <div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin-bottom:3px">Net margin</div>
+                      <div style="font-size:17px;font-weight:500;letter-spacing:-.015em;line-height:1;color:var(--error)">−4.2%</div>
+                      <div style="font-size:10px;color:var(--muted);margin-top:3px">target +6%</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:10px;padding:10px 12px;background:linear-gradient(180deg,rgba(242,234,216,.55),var(--warning-bg));border:1px solid var(--warning-br);border-radius:10px;align-items:flex-start">
+                    <i data-lucide="sparkles" style="width:14px;height:14px;color:var(--warning);flex-shrink:0;margin-top:2px"></i>
+                    <div style="flex:1;font-size:12px;color:var(--sub);line-height:1.5">
+                      <strong style="color:var(--ink);font-weight:500">Cash runway 1.4 months.</strong> Forecasting Agent recommends: (a) accelerate Tier-2 reminders on 6 high-balance accounts (₹3.8L ready to collect), (b) defer 3 non-statutory vendor payments by 14 days, (c) 2% early-term-fee discount to 62 families likely to pay early. Projects runway extension to <strong style="color:var(--ink);font-weight:500">3.1 months</strong>.
+                      <div style="display:flex;gap:6px;margin-top:8px">
+                        <span style="padding:3px 10px;background:var(--ink);color:var(--base);border-radius:12px;font-size:11px;font-weight:500">Apply recommendations</span>
+                        <span style="padding:3px 10px;background:var(--surface);color:var(--sub);border:1px solid var(--hair);border-radius:12px;font-size:11px;font-weight:500">Discuss alternatives</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Prompt cards -->
+                <div class="d-prompts">
+                  <div class="d-prompt">
+                    <div class="d-prompt-icon"><i data-lucide="layout-list" style="width:14px;height:14px"></i></div>
+                    <div class="d-prompt-body">
+                      <div class="d-prompt-title">Summarise today's 3 priorities</div>
+                      <div class="d-prompt-sub">auto from morning briefing</div>
+                    </div>
+                  </div>
+                  <div class="d-prompt">
+                    <div class="d-prompt-icon"><i data-lucide="message-square" style="width:14px;height:14px"></i></div>
+                    <div class="d-prompt-body">
+                      <div class="d-prompt-title">Draft response to 9-B attendance</div>
+                      <div class="d-prompt-sub">WhatsApp to 4 parents + Ms. Joshi</div>
+                    </div>
+                  </div>
+                  <div class="d-prompt">
+                    <div class="d-prompt-icon"><i data-lucide="trending-up" style="width:14px;height:14px"></i></div>
+                    <div class="d-prompt-body">
+                      <div class="d-prompt-title">Why are profits low this term?</div>
+                      <div class="d-prompt-sub">causal decomposition · revenue vs expense</div>
+                    </div>
+                  </div>
+                  <div class="d-prompt">
+                    <div class="d-prompt-icon"><i data-lucide="bus" style="width:14px;height:14px"></i></div>
+                    <div class="d-prompt-body">
+                      <div class="d-prompt-title">Transport P&amp;L by route</div>
+                      <div class="d-prompt-sub">R12 negative margin · merge proposal ready</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Signals surfaced — academic + financial interleaved -->
+                <div class="d-signals">
+                  <div class="d-signals-label"><span>Today's signals · from your agents</span><span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">6 new · 2 financial</span></div>
+                  <div class="d-signal alert">
+                    <div class="d-signal-dot err"><i data-lucide="alert-triangle" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Attendance Agent</span><span>signal · <code>attendance_risk</code></span><span>·</span><span>14 min ago</span></div>
+                      <div class="d-signal-title">Grade 9-B attendance dropped to 78% week-over-week</div>
+                      <div class="d-signal-sub">Below 85% threshold for 3 consecutive days. Ms. Joshi notified. 4 students share consecutive-absence markers.</div>
+                      <span class="d-signal-chip"><i data-lucide="sparkles" style="width:11px;height:11px"></i>Explore with Mintrix →</span>
+                    </div>
+                  </div>
+                  <div class="d-signal alert">
+                    <div class="d-signal-dot err"><i data-lucide="bus" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Transport Finance Agent</span><span>signal · <code>route_negative_margin</code></span></div>
+                      <div class="d-signal-title">Route 12 running at −₹14,200/month · 3rd consecutive month</div>
+                      <div class="d-signal-sub">Revenue ₹42k · cost ₹56.2k. Options: (1) merge with R8 (projected net +₹4.2k), (2) reprice ₹180 → ₹250/mo, (3) retire at term end. Decision memo drafted.</div>
+                      <span class="d-signal-chip"><i data-lucide="file-text" style="width:11px;height:11px"></i>Review memo →</span>
+                    </div>
+                  </div>
+                  <div class="d-signal">
+                    <div class="d-signal-dot warn"><i data-lucide="calendar" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Event Finance Agent</span><span>signal · <code>event_budget_overrun</code></span></div>
+                      <div class="d-signal-title">Annual Day tracking 21% over budget · ₹1.45L vs ₹1.20L</div>
+                      <div class="d-signal-sub">Ticket sales at 54% of projection (day -12). Recommendation: raise walk-in ₹50→₹75, launch final 48h campaign. Projected gap closes to 4%.</div>
+                      <span class="d-signal-chip"><i data-lucide="bar-chart-3" style="width:11px;height:11px"></i>See P&amp;L projection</span>
+                    </div>
+                  </div>
+                  <div class="d-signal">
+                    <div class="d-signal-dot warn"><i data-lucide="bot" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Fee Agent</span><span>autonomy proposal · L1 → L2</span></div>
+                      <div class="d-signal-title">Auto-send routine Tier-1 fee reminders</div>
+                      <div class="d-signal-sub">14 drafts ready. Agent accuracy 96% across Days 1–3. Destructive escalations stay manual.</div>
+                      <span class="d-signal-chip"><i data-lucide="check" style="width:11px;height:11px"></i>Approve upgrade</span>
+                    </div>
+                  </div>
+                  <div class="d-signal">
+                    <div class="d-signal-dot warn"><i data-lucide="users" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Payroll Agent</span><span>signal · <code>payroll_anomaly</code></span></div>
+                      <div class="d-signal-title">Apr payroll draft flagged · 2 staff with &gt;10% variance</div>
+                      <div class="d-signal-sub">Mr Suresh Nair: 5 LOP days (vs typical 0-1). Ms D. Sharma: CTC changed mid-month, proration applied. Both need confirmation before period approval.</div>
+                      <span class="d-signal-chip"><i data-lucide="eye" style="width:11px;height:11px"></i>Review payroll</span>
+                    </div>
+                  </div>
+                  <div class="d-signal">
+                    <div class="d-signal-dot"><i data-lucide="clock" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Onboarding</span><span>calibration-era</span></div>
+                      <div class="d-signal-title">Maths &amp; English still awaiting HOD activation</div>
+                      <div class="d-signal-sub">Invites sent 3 days ago. Autonomy defaults fall back to you until those HODs finish first-run.</div>
+                      <span class="d-signal-chip"><i data-lucide="send" style="width:11px;height:11px"></i>Draft reminder</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+        </div>
+
+        <!-- ================= HOD (desktop chat) ================= -->
+        <div class="artboard">
+          <div class="ab-label">
+            <span class="ab-label-badge desktop">desktop</span>
+            <span>HOD · Science</span>
+            <span class="ab-label-sub">parity + teacher support via chat</span>
+          </div>
+          <div class="ab d-shell">
+            <aside class="d-sidebar">
+              <div class="d-sb-top">
+                <span class="d-sb-word">Mintrix</span>
+                <span class="d-sb-persona">HOD Science</span>
+              </div>
+              <button class="d-sb-new"><i data-lucide="edit" style="width:14px;height:14px"></i>New chat</button>
+              <div class="d-sb-search"><i data-lucide="search" style="width:13px;height:13px"></i><span>Search threads…</span></div>
+              <div class="d-sb-list">
+                <div class="d-sb-group">Pinned</div>
+                <div class="d-th">
+                  <div class="d-th-dot" style="background:var(--success)"></div>
+                  <div class="d-th-body">
+                    <div class="d-th-title">📌 Parity tracker · live</div>
+                    <div class="d-th-meta">Grade 9 · 3 sections</div>
+                  </div>
+                </div>
+                <div class="d-sb-group">Today</div>
+                <div class="d-th active"><div class="d-th-dot"></div><div class="d-th-body"><div class="d-th-title">Home</div><div class="d-th-meta">3 items</div></div></div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--error)"></div><div class="d-th-body"><div class="d-th-title">9-B Momentum re-teach plan</div><div class="d-th-meta">drafting · 20 min</div></div></div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--warning)"></div><div class="d-th-body"><div class="d-th-title">Ms. Joshi support note</div><div class="d-th-meta">draft ready</div></div></div>
+                <div class="d-sb-group">This week</div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--muted)"></div><div class="d-th-body"><div class="d-th-title">11-A Physics pacing check</div><div class="d-th-meta">Apr 17 · escalated</div></div></div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--muted)"></div><div class="d-th-body"><div class="d-th-title">Half-term lab practical prep</div><div class="d-th-meta">Apr 16</div></div></div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--muted)"></div><div class="d-th-body"><div class="d-th-title">Textbook upload · Ch 5</div><div class="d-th-meta">Apr 15 · for Tutor Agent</div></div></div>
+                <div class="d-sb-group">Earlier</div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--muted)"></div><div class="d-th-body"><div class="d-th-title">Dept first-run complete</div><div class="d-th-meta">Apr 14 · go-live</div></div></div>
+              </div>
+              <div class="d-sb-foot">
+                <div class="d-sb-foot-avatar">KN</div>
+                <div style="flex:1;min-width:0"><div class="d-sb-foot-name">Dr. Kavita Nair</div><div class="d-sb-foot-role">HOD Science · 5 teachers · 218 students</div></div>
+                <i data-lucide="settings" style="width:14px;height:14px;color:var(--sub)"></i>
+              </div>
+            </aside>
+            <main class="d-main">
+              <div class="d-top">
+                <div class="d-top-left"><span>Science Dept</span><i data-lucide="chevron-right" style="width:11px;height:11px;color:var(--dis)"></i><span class="d-top-crumb">Home</span></div>
+                <div class="d-top-right">
+                  <div class="d-pulse"><span class="d-pulse-dot"></span>Calibrating · Day 3</div>
+                  <div class="d-icon-btn"><i data-lucide="bell" style="width:16px;height:16px"></i></div>
+                </div>
+              </div>
+              <div class="d-content">
+                <div class="d-hero">
+                  <div class="d-hero-eyebrow">Mon 19 Apr · science dept</div>
+                  <div class="d-hero-title">Parity check on 9-B.</div>
+                  <div class="d-hero-sub">One section lag, two teachers need support. Ask me to draft, compare sections, plan a re-teach — or pull any data from your department.</div>
+                </div>
+                <div class="d-composer">
+                  <div class="d-composer-chips">
+                    <span class="d-composer-chip"><i data-lucide="layers" style="width:11px;height:11px"></i>Science · G8–12</span>
+                    <span class="d-composer-chip"><i data-lucide="users" style="width:11px;height:11px"></i>5 teachers</span>
+                    <span class="d-composer-chip"><i data-lucide="book-open" style="width:11px;height:11px"></i>Chapter 4 · Momentum</span>
+                  </div>
+                  <div class="d-composer-input">Compare, draft, plan — or ask for data…<span class="caret"></span></div>
+                  <div class="d-composer-actions">
+                    <div class="d-composer-left">
+                      <div class="d-composer-btn"><i data-lucide="paperclip" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-btn"><i data-lucide="at-sign" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-btn"><i data-lucide="image" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-btn"><i data-lucide="bot" style="width:16px;height:16px"></i></div>
+                    </div>
+                    <div class="d-composer-right">
+                      <div class="d-composer-voice"><i data-lucide="mic" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-send"><i data-lucide="arrow-up" style="width:16px;height:16px"></i></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-prompts">
+                  <div class="d-prompt"><div class="d-prompt-icon"><i data-lucide="git-compare-arrows" style="width:14px;height:14px"></i></div><div class="d-prompt-body"><div class="d-prompt-title">Compare 9-A/B/C Physics pacing</div><div class="d-prompt-sub">visual parity + chapter-level</div></div></div>
+                  <div class="d-prompt"><div class="d-prompt-icon"><i data-lucide="edit" style="width:14px;height:14px"></i></div><div class="d-prompt-body"><div class="d-prompt-title">Draft re-teach for 9-B Momentum</div><div class="d-prompt-sub">15-min plan · 6 students · multi-step</div></div></div>
+                  <div class="d-prompt"><div class="d-prompt-icon"><i data-lucide="user" style="width:14px;height:14px"></i></div><div class="d-prompt-body"><div class="d-prompt-title">Teachers needing support</div><div class="d-prompt-sub">2 flagged · draft a support note</div></div></div>
+                  <div class="d-prompt"><div class="d-prompt-icon"><i data-lucide="arrow-up-right" style="width:14px;height:14px"></i></div><div class="d-prompt-body"><div class="d-prompt-title">Escalate to Principal</div><div class="d-prompt-sub">Rohit K attendance · 9-B Momentum</div></div></div>
+                </div>
+                <div class="d-signals">
+                  <div class="d-signals-label"><span>Department signals</span><span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">3 items</span></div>
+                  <div class="d-signal alert">
+                    <div class="d-signal-dot err"><i data-lucide="alert-triangle" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Curriculum Agent</span><span>signal · <code>mastery_gap</code></span></div>
+                      <div class="d-signal-title">9-B Momentum at 54% mastery</div>
+                      <div class="d-signal-sub">6 students under 50. Common failure: multi-step problems with unit-tracking errors on Q6–Q9.</div>
+                      <span class="d-signal-chip"><i data-lucide="sparkles" style="width:11px;height:11px"></i>Plan re-teach</span>
+                    </div>
+                  </div>
+                  <div class="d-signal">
+                    <div class="d-signal-dot warn"><i data-lucide="user" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Support Agent</span><span>teacher flag</span></div>
+                      <div class="d-signal-title">Ms. Priya Joshi · 9-B · 1 chapter behind peer sections</div>
+                      <div class="d-signal-sub">Suggestion: pair with Mr. Kumar (9-A) for a joint re-teach session next week.</div>
+                      <span class="d-signal-chip"><i data-lucide="message-square" style="width:11px;height:11px"></i>Draft support note</span>
+                    </div>
+                  </div>
+                  <div class="d-signal">
+                    <div class="d-signal-dot"><i data-lucide="clock" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Onboarding</span><span>staff activation</span></div>
+                      <div class="d-signal-title">Mr. Suresh Nair · 9-C &amp; 10-A · not yet activated</div>
+                      <div class="d-signal-sub">Invited 3 days ago. 2 classes running on pre-onboarding defaults until he completes first-run.</div>
+                      <span class="d-signal-chip"><i data-lucide="send" style="width:11px;height:11px"></i>Draft nudge</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+        </div>
+
+        <!-- ================= CHAIN OWNER (desktop chat) ================= -->
+        <div class="artboard">
+          <div class="ab-label">
+            <span class="ab-label-badge desktop">desktop</span>
+            <span>Chain Owner · Portfolio</span>
+            <span class="ab-label-sub">cross-campus · anomaly chat · narrative</span>
+          </div>
+          <div class="ab d-shell">
+            <aside class="d-sidebar">
+              <div class="d-sb-top"><span class="d-sb-word">Mintrix</span><span class="d-sb-persona">Chain</span></div>
+              <button class="d-sb-new"><i data-lucide="edit" style="width:14px;height:14px"></i>New chat</button>
+              <div class="d-sb-search"><i data-lucide="search" style="width:13px;height:13px"></i><span>Search threads…</span></div>
+              <div class="d-sb-list">
+                <div class="d-sb-group">Pinned</div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--success)"></div><div class="d-th-body"><div class="d-th-title">📌 April chain narrative</div><div class="d-th-meta">draft · auto-updated</div></div></div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--success)"></div><div class="d-th-body"><div class="d-th-title">📌 Portfolio KPIs · live</div><div class="d-th-meta">4 campuses</div></div></div>
+                <div class="d-sb-group">Today</div>
+                <div class="d-th active"><div class="d-th-dot"></div><div class="d-th-body"><div class="d-th-title">Home</div><div class="d-th-meta">1 anomaly</div></div></div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--error)"></div><div class="d-th-body"><div class="d-th-title">Riverside attendance decline</div><div class="d-th-meta">3-cohort anomaly · drilling</div></div></div>
+                <div class="d-sb-group">This week</div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--warning)"></div><div class="d-th-body"><div class="d-th-title">Meadowbrook fire-cert prep</div><div class="d-th-meta">expires Apr 30</div></div></div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--muted)"></div><div class="d-th-body"><div class="d-th-title">Greenfield Junior onboarding</div><div class="d-th-meta">Apr 17 · 4%</div></div></div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--muted)"></div><div class="d-th-body"><div class="d-th-title">Q1 fees · cross-campus view</div><div class="d-th-meta">Apr 16</div></div></div>
+                <div class="d-sb-group">March</div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--muted)"></div><div class="d-th-body"><div class="d-th-title">March chain narrative</div><div class="d-th-meta">distributed</div></div></div>
+              </div>
+              <div class="d-sb-foot">
+                <div class="d-sb-foot-avatar">RV</div>
+                <div style="flex:1;min-width:0"><div class="d-sb-foot-name">Ravi Venkatesan</div><div class="d-sb-foot-role">Trustee · Founder · 4 campuses</div></div>
+                <i data-lucide="settings" style="width:14px;height:14px;color:var(--sub)"></i>
+              </div>
+            </aside>
+            <main class="d-main">
+              <div class="d-top">
+                <div class="d-top-left"><span>Greenfield Education Trust</span><i data-lucide="chevron-right" style="width:11px;height:11px;color:var(--dis)"></i><span class="d-top-crumb">Portfolio home</span></div>
+                <div class="d-top-right">
+                  <span style="background:var(--indent);padding:3px 8px;border-radius:5px;font-size:11px;color:var(--sub)">April 2026 ▾</span>
+                  <div class="d-icon-btn"><i data-lucide="bell" style="width:16px;height:16px"></i></div>
+                </div>
+              </div>
+              <div class="d-content">
+                <div class="d-hero">
+                  <div class="d-hero-eyebrow">Month of April · 4 campuses · 2,946 students</div>
+                  <div class="d-hero-title">Portfolio in calibration.</div>
+                  <div class="d-hero-sub">Three campuses stable. Riverside needs your attention. Ask for anything — I can compare campuses, drill into a decline, or help you write this month's narrative.</div>
+                </div>
+                <div class="d-composer">
+                  <div class="d-composer-chips">
+                    <span class="d-composer-chip"><i data-lucide="building-2" style="width:11px;height:11px"></i>4 campuses</span>
+                    <span class="d-composer-chip"><i data-lucide="calendar" style="width:11px;height:11px"></i>April 2026</span>
+                    <span class="d-composer-chip"><i data-lucide="shield" style="width:11px;height:11px"></i>Compliance watch</span>
+                  </div>
+                  <div class="d-composer-input">Compare campuses, investigate, narrate…<span class="caret"></span></div>
+                  <div class="d-composer-actions">
+                    <div class="d-composer-left">
+                      <div class="d-composer-btn"><i data-lucide="paperclip" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-btn"><i data-lucide="at-sign" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-btn"><i data-lucide="image" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-btn"><i data-lucide="bot" style="width:16px;height:16px"></i></div>
+                    </div>
+                    <div class="d-composer-right">
+                      <div class="d-composer-voice"><i data-lucide="mic" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-send"><i data-lucide="arrow-up" style="width:16px;height:16px"></i></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-prompts">
+                  <div class="d-prompt"><div class="d-prompt-icon"><i data-lucide="alert-triangle" style="width:14px;height:14px"></i></div><div class="d-prompt-body"><div class="d-prompt-title">Why is Riverside declining?</div><div class="d-prompt-sub">cross-factor root-cause dive</div></div></div>
+                  <div class="d-prompt"><div class="d-prompt-icon"><i data-lucide="book-open" style="width:14px;height:14px"></i></div><div class="d-prompt-body"><div class="d-prompt-title">Draft April chain narrative</div><div class="d-prompt-sub">monthly exec briefing · 4 campuses</div></div></div>
+                  <div class="d-prompt"><div class="d-prompt-icon"><i data-lucide="indian-rupee" style="width:14px;height:14px"></i></div><div class="d-prompt-body"><div class="d-prompt-title">Q1 fees across campuses</div><div class="d-prompt-sub">ahead of historical · break down</div></div></div>
+                  <div class="d-prompt"><div class="d-prompt-icon"><i data-lucide="shield" style="width:14px;height:14px"></i></div><div class="d-prompt-body"><div class="d-prompt-title">Compliance deadlines · next 60 days</div><div class="d-prompt-sub">fire cert · CBSE re-accred · TC quota</div></div></div>
+                </div>
+                <div class="d-signals">
+                  <div class="d-signals-label"><span>Cross-campus anomalies</span><span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">2 items</span></div>
+                  <div class="d-signal alert">
+                    <div class="d-signal-dot err"><i data-lucide="alert-triangle" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Anomaly Agent</span><span>cross-factor · 3 cohorts</span></div>
+                      <div class="d-signal-title">Riverside Prep · attendance decline in Grades 8, 9, 10</div>
+                      <div class="d-signal-sub">Pattern absent in other 3 campuses. Transport reroute from 1 Apr correlates strongly (r = 0.82). Principal Kapoor notified with packet.</div>
+                      <span class="d-signal-chip"><i data-lucide="sparkles" style="width:11px;height:11px"></i>Drill into Riverside →</span>
+                    </div>
+                  </div>
+                  <div class="d-signal">
+                    <div class="d-signal-dot"><i data-lucide="trending-up" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Finance Agent</span><span>chain-wide · positive</span></div>
+                      <div class="d-signal-title">Q1 fee collection ahead of historical by 10 pts</div>
+                      <div class="d-signal-sub">78% collected by 19 Apr vs. 68% historical. Driver: Fee Agent's auto-reminder L1 approval across 3 of 4 campuses.</div>
+                      <span class="d-signal-chip"><i data-lucide="book" style="width:11px;height:11px"></i>Include in narrative</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+        </div>
+
+        <!-- ================= SCHOOL ADMIN (desktop chat) ================= -->
+        <div class="artboard">
+          <div class="ab-label">
+            <span class="ab-label-badge desktop">desktop</span>
+            <span>School Admin · Home</span>
+            <span class="ab-label-sub">exception-mode · chat triage</span>
+          </div>
+          <div class="ab d-shell">
+            <aside class="d-sidebar">
+              <div class="d-sb-top"><span class="d-sb-word">Mintrix</span><span class="d-sb-persona">Admin</span></div>
+              <button class="d-sb-new"><i data-lucide="edit" style="width:14px;height:14px"></i>New chat</button>
+              <div class="d-sb-search"><i data-lucide="search" style="width:13px;height:13px"></i><span>Search threads…</span></div>
+              <div class="d-sb-list">
+                <div class="d-sb-group">Pinned</div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--success)"></div><div class="d-th-body"><div class="d-th-title">📌 Fee pipeline · live</div><div class="d-th-meta">auto-reminder batches</div></div></div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--success)"></div><div class="d-th-body"><div class="d-th-title">📌 Admissions funnel</div><div class="d-th-meta">April intake · 24 leads</div></div></div>
+                <div class="d-sb-group">Today</div>
+                <div class="d-th active"><div class="d-th-dot"></div><div class="d-th-body"><div class="d-th-title">Home</div><div class="d-th-meta">6 exceptions</div></div></div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--warning)"></div><div class="d-th-body"><div class="d-th-title">Tier-3 fee approvals · 14</div><div class="d-th-meta">drafts ready</div></div></div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--warning)"></div><div class="d-th-body"><div class="d-th-title">4 admissions · missing TC</div><div class="d-th-meta">needs decision</div></div></div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--muted)"></div><div class="d-th-body"><div class="d-th-title">Visitor · Mrs. Shah · 11am</div><div class="d-th-meta">non-enrolled · TC query</div></div></div>
+                <div class="d-sb-group">Yesterday</div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--muted)"></div><div class="d-th-body"><div class="d-th-title">Bank reconciliation Apr 18</div><div class="d-th-meta">closed</div></div></div>
+                <div class="d-th"><div class="d-th-dot" style="background:var(--muted)"></div><div class="d-th-body"><div class="d-th-title">Staff attendance approvals</div><div class="d-th-meta">3 approved</div></div></div>
+              </div>
+              <div class="d-sb-foot">
+                <div class="d-sb-foot-avatar">MK</div>
+                <div style="flex:1;min-width:0"><div class="d-sb-foot-name">Meena Krishnan</div><div class="d-sb-foot-role">School Admin · Greenfield High</div></div>
+                <i data-lucide="settings" style="width:14px;height:14px;color:var(--sub)"></i>
+              </div>
+            </aside>
+            <main class="d-main">
+              <div class="d-top">
+                <div class="d-top-left"><span>Greenfield High</span><i data-lucide="chevron-right" style="width:11px;height:11px;color:var(--dis)"></i><span class="d-top-crumb">Admin home</span></div>
+                <div class="d-top-right">
+                  <div class="d-pulse"><span class="d-pulse-dot"></span>Calibrating · Day 3</div>
+                  <div class="d-icon-btn"><i data-lucide="bell" style="width:16px;height:16px"></i></div>
+                </div>
+              </div>
+              <div class="d-content">
+                <div class="d-hero">
+                  <div class="d-hero-eyebrow">Mon 19 Apr · exception mode</div>
+                  <div class="d-hero-title">Six judgment calls today.</div>
+                  <div class="d-hero-sub">Everything routine is handled. Ask me to draft a reminder, review an exception, or pull any admin data — fees, admissions, compliance.</div>
+                </div>
+
+                <!-- Financial Operations strip (expanded from just fee KPIs) -->
+                <div style="width:100%;max-width:720px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px">
+                  <div style="padding:10px 12px;background:var(--surface);border:1px solid var(--hair);border-radius:8px">
+                    <div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:4px"><i data-lucide="indian-rupee" style="width:10px;height:10px"></i>Receivables</div>
+                    <div style="font-size:15px;font-weight:500;letter-spacing:-.015em;line-height:1">₹2.7L</div>
+                    <div style="font-size:10px;color:var(--warning);margin-top:3px">overdue ₹1.01L</div>
+                  </div>
+                  <div style="padding:10px 12px;background:var(--surface);border:1px solid var(--hair);border-radius:8px">
+                    <div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:4px"><i data-lucide="users" style="width:10px;height:10px"></i>Payroll · Apr</div>
+                    <div style="font-size:15px;font-weight:500;letter-spacing:-.015em;line-height:1">₹23.0L</div>
+                    <div style="font-size:10px;color:var(--sub);margin-top:3px">draft · 2 flagged</div>
+                  </div>
+                  <div style="padding:10px 12px;background:var(--surface);border:1px solid var(--hair);border-radius:8px">
+                    <div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:4px"><i data-lucide="receipt" style="width:10px;height:10px"></i>Vendor bills</div>
+                    <div style="font-size:15px;font-weight:500;letter-spacing:-.015em;line-height:1">₹1.84L</div>
+                    <div style="font-size:10px;color:var(--sub);margin-top:3px">11 due · 3 approved</div>
+                  </div>
+                  <div style="padding:10px 12px;background:var(--surface);border:1px solid var(--hair);border-radius:8px">
+                    <div style="font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:4px"><i data-lucide="trending-up" style="width:10px;height:10px"></i>Today in</div>
+                    <div style="font-size:15px;font-weight:500;letter-spacing:-.015em;line-height:1;color:var(--success)">₹78.4k</div>
+                    <div style="font-size:10px;color:var(--sub);margin-top:3px">12 payments</div>
+                  </div>
+                </div>
+
+                <!-- Event P&L strip (NEW) -->
+                <div style="width:100%;max-width:720px;background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:12px 14px;margin-bottom:14px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dis);display:flex;align-items:center;gap:6px"><i data-lucide="calendar" style="width:12px;height:12px"></i>Active events · live P&amp;L</div>
+                    <span style="font-size:11px;color:var(--sub)">3 open · 1 at risk</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px">
+                    <div style="display:grid;grid-template-columns:1.6fr 90px 90px 90px;gap:10px;padding:7px 0;font-size:11.5px;border-bottom:1px solid var(--div);align-items:center">
+                      <div>
+                        <div style="font-weight:500;color:var(--ink)">Annual Day · May 3</div>
+                        <div style="font-size:10px;color:var(--muted)">type: ceremony · consent+paid</div>
+                      </div>
+                      <div style="text-align:right;font-variant-numeric:tabular-nums">₹78k rev</div>
+                      <div style="text-align:right;font-variant-numeric:tabular-nums">₹1.45L exp</div>
+                      <div style="text-align:right;font-variant-numeric:tabular-nums;color:var(--error);font-weight:500">−₹67k</div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1.6fr 90px 90px 90px;gap:10px;padding:7px 0;font-size:11.5px;border-bottom:1px solid var(--div);align-items:center">
+                      <div>
+                        <div style="font-weight:500;color:var(--ink)">Grade 7 Nature Trip · Apr 28</div>
+                        <div style="font-size:10px;color:var(--muted)">type: trip · consent+paid+insurance</div>
+                      </div>
+                      <div style="text-align:right;font-variant-numeric:tabular-nums">₹2.52L rev</div>
+                      <div style="text-align:right;font-variant-numeric:tabular-nums">₹2.18L exp</div>
+                      <div style="text-align:right;font-variant-numeric:tabular-nums;color:var(--success);font-weight:500">+₹34k</div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1.6fr 90px 90px 90px;gap:10px;padding:7px 0 0;font-size:11.5px;align-items:center">
+                      <div>
+                        <div style="font-weight:500;color:var(--ink)">NSO Olympiad · May 12</div>
+                        <div style="font-size:10px;color:var(--muted)">type: olympiad · 62 consented · 41 paid</div>
+                      </div>
+                      <div style="text-align:right;font-variant-numeric:tabular-nums">₹41k rev</div>
+                      <div style="text-align:right;font-variant-numeric:tabular-nums">₹24k exp</div>
+                      <div style="text-align:right;font-variant-numeric:tabular-nums;color:var(--success);font-weight:500">+₹17k</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-composer">
+                  <div class="d-composer-chips">
+                    <span class="d-composer-chip"><i data-lucide="school" style="width:11px;height:11px"></i>Greenfield High</span>
+                    <span class="d-composer-chip"><i data-lucide="indian-rupee" style="width:11px;height:11px"></i>Fees · Q1</span>
+                    <span class="d-composer-chip"><i data-lucide="user-plus" style="width:11px;height:11px"></i>April intake</span>
+                  </div>
+                  <div class="d-composer-input">Ask about fees, admissions, exceptions, compliance…<span class="caret"></span></div>
+                  <div class="d-composer-actions">
+                    <div class="d-composer-left">
+                      <div class="d-composer-btn"><i data-lucide="paperclip" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-btn"><i data-lucide="at-sign" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-btn"><i data-lucide="image" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-btn"><i data-lucide="bot" style="width:16px;height:16px"></i></div>
+                    </div>
+                    <div class="d-composer-right">
+                      <div class="d-composer-voice"><i data-lucide="mic" style="width:16px;height:16px"></i></div>
+                      <div class="d-composer-send"><i data-lucide="arrow-up" style="width:16px;height:16px"></i></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-prompts">
+                  <div class="d-prompt"><div class="d-prompt-icon"><i data-lucide="check" style="width:14px;height:14px"></i></div><div class="d-prompt-body"><div class="d-prompt-title">Approve 14 Tier-3 reminders</div><div class="d-prompt-sub">batch · Fee Agent draft</div></div></div>
+                  <div class="d-prompt"><div class="d-prompt-icon"><i data-lucide="users" style="width:14px;height:14px"></i></div><div class="d-prompt-body"><div class="d-prompt-title">Review Apr payroll draft</div><div class="d-prompt-sub">2 anomalies · 62 staff · ₹23L</div></div></div>
+                  <div class="d-prompt"><div class="d-prompt-icon"><i data-lucide="receipt" style="width:14px;height:14px"></i></div><div class="d-prompt-body"><div class="d-prompt-title">Approve vendor payments</div><div class="d-prompt-sub">11 bills · ₹1.84L · 3 overdue</div></div></div>
+                  <div class="d-prompt"><div class="d-prompt-icon"><i data-lucide="bar-chart-3" style="width:14px;height:14px"></i></div><div class="d-prompt-body"><div class="d-prompt-title">Reconcile today's collections</div><div class="d-prompt-sub">bank sync · 12 payments</div></div></div>
+                </div>
+                <div class="d-signals">
+                  <div class="d-signals-label"><span>Exceptions &amp; financial actions · needing you</span><span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">9 items</span></div>
+                  <div class="d-signal alert">
+                    <div class="d-signal-dot err"><i data-lucide="users" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Payroll Agent</span><span>signal · <code>payroll_anomaly</code></span><span>·</span><span>period Apr 2026</span></div>
+                      <div class="d-signal-title">Apr payroll draft ready · 2 anomalies flagged</div>
+                      <div class="d-signal-sub">Mr Suresh Nair: 5 LOP days (typical 0-1) — ₹10,738 deduction. Ms D. Sharma: CTC revised mid-month (₹68k → ₹74k), 12-day proration applied. Both need confirmation before period can move to approved.</div>
+                      <span class="d-signal-chip"><i data-lucide="eye" style="width:11px;height:11px"></i>Open payroll review →</span>
+                    </div>
+                  </div>
+                  <div class="d-signal">
+                    <div class="d-signal-dot err"><i data-lucide="indian-rupee" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Fee Agent</span><span>Tier-3 escalation</span></div>
+                      <div class="d-signal-title">3 accounts past Day 14 · ₹1.01L total</div>
+                      <div class="d-signal-sub">Mehta (₹42k) · Patel (₹28k, offered split plan) · Rao (₹31k, no response — suggest call-first). Reminder-3 messages drafted in neutral tone. Legal-notice next step Day 21.</div>
+                      <span class="d-signal-chip"><i data-lucide="eye" style="width:11px;height:11px"></i>Review case-by-case</span>
+                    </div>
+                  </div>
+                  <div class="d-signal">
+                    <div class="d-signal-dot warn"><i data-lucide="receipt" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Expense Agent</span><span>signal · <code>vendor_bills_due</code></span></div>
+                      <div class="d-signal-title">3 vendor bills overdue · ₹47.2k</div>
+                      <div class="d-signal-sub">Mehta Stationery ₹18.4k (net-30, day 34). Greenfield Catering ₹22.6k (net-15, day 19). Ray Lab Supplies ₹6.2k (net-30, day 31). Payment schedule drafted; 1 dispute flagged on Ray invoice (qty mismatch).</div>
+                      <span class="d-signal-chip"><i data-lucide="check" style="width:11px;height:11px"></i>Review &amp; schedule</span>
+                    </div>
+                  </div>
+                  <div class="d-signal">
+                    <div class="d-signal-dot warn"><i data-lucide="calendar" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Event Finance Agent</span><span>signal · <code>event_registration_low</code></span></div>
+                      <div class="d-signal-title">Annual Day ticket sales 54% of projection at T-12 days</div>
+                      <div class="d-signal-sub">At current rate, revenue finishes at ₹78k vs ₹1.2L target. Recommendations: (1) raise walk-in ₹50→₹75, (2) launch 48h final push, (3) extend sales to alumni. Pick one or more.</div>
+                      <span class="d-signal-chip"><i data-lucide="bar-chart-3" style="width:11px;height:11px"></i>Open event P&amp;L</span>
+                    </div>
+                  </div>
+                  <div class="d-signal">
+                    <div class="d-signal-dot warn"><i data-lucide="file-warning" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Admissions Agent</span><span>documentation gap</span></div>
+                      <div class="d-signal-title">4 applicants without Transfer Certificate</div>
+                      <div class="d-signal-sub">Policy: normally hard-gate. One family (Rodrigues) cites valid hardship. Others are follow-up delays. Want a per-applicant recommendation?</div>
+                      <span class="d-signal-chip"><i data-lucide="sparkles" style="width:11px;height:11px"></i>Break down case-by-case</span>
+                    </div>
+                  </div>
+                  <div class="d-signal">
+                    <div class="d-signal-dot"><i data-lucide="user" style="width:14px;height:14px"></i></div>
+                    <div class="d-signal-body">
+                      <div class="d-signal-src"><span class="src-tag">Front office</span><span>non-enrolled visitor</span></div>
+                      <div class="d-signal-title">Mrs. Shah arriving 11:00 · TC-transfer query</div>
+                      <div class="d-signal-sub">Not on roll. Son was enrolled Class 7 (2022). I've pulled the old file. Prep sheet ready.</div>
+                      <span class="d-signal-chip"><i data-lucide="folder-open" style="width:11px;height:11px"></i>Open prep packet</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MOBILE HOMES                                          -->
+    <!-- ===================================================== -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-title">Mobile homes · chat-first</div>
+        <div class="section-sub">Phone pattern: greeting · signals-as-prompts feed · docked composer at bottom. The composer is always reachable — thumb-first. Bottom tabs sit below the composer. Transport Manager runs the same pattern but in a field-ops register (live-data first, short ask bar for incidents).</div>
+      </div>
+
+      <div class="artboard-row">
+
+        <!-- ================= TEACHER (mobile chat) ================= -->
+        <div class="artboard">
+          <div class="ab-label">
+            <span class="ab-label-badge mobile">mobile</span>
+            <span>Teacher · Home</span>
+            <span class="ab-label-sub">3-item brief · docked composer</span>
+          </div>
+          <div class="ab m-shell">
+            <div class="m-inner">
+              <div class="m-status"><span>9:41</span><div class="m-status-sig"><span>●●●●</span><span style="letter-spacing:1px">5G</span><span class="m-status-batt"></span></div></div>
+              <div class="m-top">
+                <button class="m-icon-btn"><i data-lucide="menu" style="width:20px;height:20px"></i></button>
+                <div class="m-pulse"><span class="m-pulse-dot"></span>Day 3 of 14</div>
+                <div class="m-top-right">
+                  <button class="m-icon-btn"><i data-lucide="edit" style="width:18px;height:18px"></i></button>
+                  <div class="m-avatar">PJ</div>
+                </div>
+              </div>
+              <div class="m-content">
+                <div class="m-hero">
+                  <div class="m-hero-eyebrow">Mon 19 Apr · good morning</div>
+                  <div class="m-hero-title">Three things today.</div>
+                  <div class="m-hero-sub">Ask me to draft, plan, or pull data. Everything routine has been handled.</div>
+                </div>
+
+                <div class="m-prompts">
+                  <div class="m-prompt"><i data-lucide="message-square" class="m-prompt-icon"></i><div class="m-prompt-title">Draft WhatsApp to Rohit K's parents</div></div>
+                  <div class="m-prompt"><i data-lucide="sparkles" class="m-prompt-icon"></i><div class="m-prompt-title">Plan 15-min re-teach for 9-B</div></div>
+                  <div class="m-prompt"><i data-lucide="book-open" class="m-prompt-icon"></i><div class="m-prompt-title">Review Monday 10-A lesson</div></div>
+                  <div class="m-prompt"><i data-lucide="user" class="m-prompt-icon"></i><div class="m-prompt-title">Who needs attention today?</div></div>
+                </div>
+
+                <div class="m-sec-title"><span>Today's signals</span><span class="m-sec-title-sub">tap any to start</span></div>
+
+                <div class="m-signal alert">
+                  <div class="m-signal-dot err"><i data-lucide="alert-triangle" style="width:13px;height:13px"></i></div>
+                  <div class="m-signal-body">
+                    <div class="m-signal-src">Attendance Agent · 14 min ago</div>
+                    <div class="m-signal-title">Rohit K · 3rd absence this week, no parent note</div>
+                    <div class="m-signal-sub">I've drafted a warm, non-accusatory WhatsApp. Tap to review &amp; send.</div>
+                  </div>
+                </div>
+                <div class="m-signal">
+                  <div class="m-signal-dot warn"><i data-lucide="clipboard-check" style="width:13px;height:13px"></i></div>
+                  <div class="m-signal-body">
+                    <div class="m-signal-src">Curriculum Agent · 9-B quiz</div>
+                    <div class="m-signal-title">6 students under 60% · Momentum multi-step</div>
+                    <div class="m-signal-sub">Re-teach plan drafted · 15 min · small group format.</div>
+                  </div>
+                </div>
+                <div class="m-signal">
+                  <div class="m-signal-dot"><i data-lucide="book-open" style="width:13px;height:13px"></i></div>
+                  <div class="m-signal-body">
+                    <div class="m-signal-src">Lesson Agent · 10-A Monday</div>
+                    <div class="m-signal-title">Energy · Chapter 5 · plan ready</div>
+                    <div class="m-signal-sub">Warmup + 2 activities + exit ticket. Review when you're free.</div>
+                  </div>
+                </div>
+
+                <div class="m-sec-title"><span>Recent threads</span></div>
+                <div class="m-signal">
+                  <div class="m-signal-dot"><i data-lucide="message-circle" style="width:13px;height:13px"></i></div>
+                  <div class="m-signal-body">
+                    <div class="m-signal-src">Yesterday · 8 replies</div>
+                    <div class="m-signal-title">Mrs. Sharma · Priya's Chapter 4 question</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Docked composer -->
+              <div class="m-dock">
+                <div class="m-dock-inner">
+                  <div class="m-dock-chips">
+                    <span class="m-dock-chip"><i data-lucide="users" style="width:10px;height:10px"></i>9-B · 9-A · 10-C</span>
+                    <span class="m-dock-chip"><i data-lucide="book" style="width:10px;height:10px"></i>Physics Ch 4</span>
+                  </div>
+                  <div class="m-dock-input">Ask about your classes…</div>
+                  <div class="m-dock-row">
+                    <div class="m-dock-left">
+                      <div class="m-dock-btn"><i data-lucide="paperclip" style="width:14px;height:14px"></i></div>
+                      <div class="m-dock-btn"><i data-lucide="camera" style="width:14px;height:14px"></i></div>
+                      <div class="m-dock-btn"><i data-lucide="at-sign" style="width:14px;height:14px"></i></div>
+                    </div>
+                    <div class="m-dock-right">
+                      <div class="m-dock-voice"><i data-lucide="mic" style="width:14px;height:14px"></i></div>
+                      <div class="m-dock-send"><i data-lucide="arrow-up" style="width:14px;height:14px"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="m-tabs" style="grid-template-columns:repeat(4,1fr)">
+                <div class="m-tab active"><i data-lucide="home" style="width:22px;height:22px"></i><span class="m-tab-label">Home</span></div>
+                <div class="m-tab"><i data-lucide="book-open" style="width:22px;height:22px"></i><span class="m-tab-label">Library</span></div>
+                <div class="m-tab"><i data-lucide="inbox" style="width:22px;height:22px"></i><span class="m-tab-label">Inbox</span></div>
+                <div class="m-tab"><i data-lucide="bar-chart-2" style="width:22px;height:22px"></i><span class="m-tab-label">Reports</span></div>
+              </div>
+              <div class="m-home-indicator"><div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PARENT (mobile chat) ================= -->
+        <div class="artboard">
+          <div class="ab-label">
+            <span class="ab-label-badge mobile">mobile</span>
+            <span>Parent · Home</span>
+            <span class="ab-label-sub">conversation prompt · chat about Aarav</span>
+          </div>
+          <div class="ab m-shell">
+            <div class="m-inner">
+              <div class="m-status"><span>9:41</span><div class="m-status-sig"><span>●●●●</span><span style="letter-spacing:1px">5G</span><span class="m-status-batt"></span></div></div>
+              <div class="m-top">
+                <button class="m-icon-btn"><i data-lucide="menu" style="width:20px;height:20px"></i></button>
+                <div class="m-top-title">Aarav · Grade 9</div>
+                <div class="m-top-right">
+                  <button class="m-icon-btn"><i data-lucide="bell" style="width:18px;height:18px"></i></button>
+                  <div class="m-avatar">RS</div>
+                </div>
+              </div>
+              <div class="m-content">
+                <div class="m-hero">
+                  <div class="m-hero-eyebrow">Mon 19 Apr · evening</div>
+                  <div class="m-hero-title">Aarav had a good day.</div>
+                  <div class="m-hero-sub">Present, engaged in Physics lab. Here's what to talk about tonight.</div>
+                </div>
+
+                <div class="m-convo">
+                  <div class="m-convo-eyebrow">Conversation prompt</div>
+                  <div class="m-convo-body">Ask Aarav about his Physics lab today — the momentum experiment with a ramp and ball. If he stumbles on multi-step math, that's a known gap this week. Gentle encouragement, not pressure.</div>
+                  <div class="m-convo-attr">Tutor Agent · specific to today's class</div>
+                </div>
+
+                <div class="m-sec-title"><span>Quick asks</span></div>
+                <div class="m-prompts">
+                  <div class="m-prompt"><i data-lucide="trending-up" class="m-prompt-icon"></i><div class="m-prompt-title">How's Aarav in Physics?</div></div>
+                  <div class="m-prompt"><i data-lucide="book-open" class="m-prompt-icon"></i><div class="m-prompt-title">This week's homework</div></div>
+                  <div class="m-prompt"><i data-lucide="message-circle" class="m-prompt-icon"></i><div class="m-prompt-title">Message Ms. Joshi</div></div>
+                  <div class="m-prompt"><i data-lucide="indian-rupee" class="m-prompt-icon"></i><div class="m-prompt-title">Fees · Q1 status</div></div>
+                </div>
+
+                <div class="m-sec-title"><span>This week's curriculum</span><span class="m-sec-title-sub">Apr 15–19</span></div>
+
+                <div class="m-signal">
+                  <div class="m-signal-dot"><i data-lucide="atom" style="width:13px;height:13px"></i></div>
+                  <div class="m-signal-body">
+                    <div class="m-signal-src">Physics · Ms. Joshi</div>
+                    <div class="m-signal-title">Chapter 4 · Momentum &amp; Collisions</div>
+                    <div class="m-signal-sub">Quiz Friday. Aarav at 74% mastery.</div>
+                  </div>
+                </div>
+                <div class="m-signal">
+                  <div class="m-signal-dot"><i data-lucide="calculator" style="width:13px;height:13px"></i></div>
+                  <div class="m-signal-body">
+                    <div class="m-signal-src">Maths · Mr. Ramesh</div>
+                    <div class="m-signal-title">Quadratic equations · factorisation</div>
+                    <div class="m-signal-sub">Homework due Wednesday. At 82% mastery.</div>
+                  </div>
+                </div>
+                <div class="m-signal">
+                  <div class="m-signal-dot"><i data-lucide="pen-tool" style="width:13px;height:13px"></i></div>
+                  <div class="m-signal-body">
+                    <div class="m-signal-src">English · Ms. Rao</div>
+                    <div class="m-signal-title">"The Road Not Taken" · analysis essay</div>
+                    <div class="m-signal-sub">Due Friday.</div>
+                  </div>
+                </div>
+
+                <div class="m-sec-title"><span>Actions needed</span><span class="m-sec-title-sub">2 pending</span></div>
+
+                <!-- Event · consent + payment (NEW — from Event Pipeline) -->
+                <div class="m-signal alert" style="border-left:3px solid var(--warning)">
+                  <div class="m-signal-dot warn"><i data-lucide="mountain" style="width:13px;height:13px"></i></div>
+                  <div class="m-signal-body">
+                    <div class="m-signal-src">Grade 9 Nature Trip · Apr 28 · trip</div>
+                    <div class="m-signal-title">Consent + ₹1,200 fee due</div>
+                    <div class="m-signal-sub">1-day trip to Panchgani. Includes transport, food, insurance. Deadline <strong style="color:var(--ink);font-weight:500">Apr 22</strong>.</div>
+                    <div style="display:flex;gap:5px;margin-top:8px">
+                      <span style="padding:4px 10px;background:var(--ink);color:var(--base);border-radius:12px;font-size:11px;font-weight:500">Give consent · pay</span>
+                      <span style="padding:4px 10px;background:var(--indent);color:var(--sub);border-radius:12px;font-size:11px;font-weight:500">Decline</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Event · consent only -->
+                <div class="m-signal">
+                  <div class="m-signal-dot warn"><i data-lucide="stethoscope" style="width:13px;height:13px"></i></div>
+                  <div class="m-signal-body">
+                    <div class="m-signal-src">Medical check-up · Apr 25 · consent only</div>
+                    <div class="m-signal-title">Dental &amp; eye screening · consent needed</div>
+                    <div class="m-signal-sub">In-school. No cost. Dr Khanna's team. Please tick Aarav's allergies if any.</div>
+                    <div style="display:flex;gap:5px;margin-top:8px">
+                      <span style="padding:4px 10px;background:var(--ink);color:var(--base);border-radius:12px;font-size:11px;font-weight:500">Open consent form</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="m-sec-title"><span>Fees · Q1 itemized</span><span class="m-sec-title-sub">due Apr 30</span></div>
+                <div class="m-signal">
+                  <div class="m-signal-dot"><i data-lucide="indian-rupee" style="width:13px;height:13px"></i></div>
+                  <div class="m-signal-body">
+                    <div style="font-size:12.5px;color:var(--ink);line-height:1.5">
+                      Tuition · <span style="float:right;font-variant-numeric:tabular-nums">₹18,000</span><br>
+                      Transport R8 · <span style="float:right;font-variant-numeric:tabular-nums">₹4,500</span><br>
+                      Meals · <span style="float:right;font-variant-numeric:tabular-nums">₹2,000</span><br>
+                      <strong style="color:var(--ink)">Total · <span style="float:right;font-variant-numeric:tabular-nums">₹24,500</span></strong>
+                    </div>
+                    <div style="display:flex;gap:5px;margin-top:8px">
+                      <span style="padding:4px 10px;background:var(--ink);color:var(--base);border-radius:12px;font-size:11px;font-weight:500">Pay now</span>
+                      <span style="padding:4px 10px;background:var(--indent);color:var(--sub);border-radius:12px;font-size:11px">Split into 2</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="m-dock">
+                <div class="m-dock-inner">
+                  <div class="m-dock-chips">
+                    <span class="m-dock-chip"><i data-lucide="user" style="width:10px;height:10px"></i>Aarav · G9</span>
+                    <span class="m-dock-chip"><i data-lucide="heart" style="width:10px;height:10px"></i>private</span>
+                  </div>
+                  <div class="m-dock-input">Ask anything about Aarav…</div>
+                  <div class="m-dock-row">
+                    <div class="m-dock-left">
+                      <div class="m-dock-btn"><i data-lucide="paperclip" style="width:14px;height:14px"></i></div>
+                      <div class="m-dock-btn"><i data-lucide="camera" style="width:14px;height:14px"></i></div>
+                    </div>
+                    <div class="m-dock-right">
+                      <div class="m-dock-voice"><i data-lucide="mic" style="width:14px;height:14px"></i></div>
+                      <div class="m-dock-send"><i data-lucide="arrow-up" style="width:14px;height:14px"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="m-tabs" style="grid-template-columns:repeat(4,1fr)">
+                <div class="m-tab active"><i data-lucide="home" style="width:22px;height:22px"></i><span class="m-tab-label">Home</span></div>
+                <div class="m-tab"><i data-lucide="message-circle" style="width:22px;height:22px"></i><span class="m-tab-label">Chat</span></div>
+                <div class="m-tab"><i data-lucide="inbox" style="width:22px;height:22px"></i><span class="m-tab-label">Inbox</span></div>
+                <div class="m-tab"><i data-lucide="bar-chart-2" style="width:22px;height:22px"></i><span class="m-tab-label">Reports</span></div>
+              </div>
+              <div class="m-home-indicator"><div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= STUDENT (mobile chat · Tutor) ================= -->
+        <div class="artboard">
+          <div class="ab-label">
+            <span class="ab-label-badge mobile">mobile</span>
+            <span>Student · Home</span>
+            <span class="ab-label-sub">private tutor chat · Gap Map</span>
+          </div>
+          <div class="ab m-shell">
+            <div class="m-inner">
+              <div class="m-status"><span>9:41</span><div class="m-status-sig"><span>●●●●</span><span style="letter-spacing:1px">5G</span><span class="m-status-batt"></span></div></div>
+              <div class="m-top">
+                <button class="m-icon-btn"><i data-lucide="menu" style="width:20px;height:20px"></i></button>
+                <div class="m-top-title">Your tutor</div>
+                <div class="m-top-right">
+                  <button class="m-icon-btn"><i data-lucide="edit" style="width:18px;height:18px"></i></button>
+                  <div class="m-avatar" style="background:linear-gradient(135deg,#8B9DC3,#C38BAF);color:#fff">A</div>
+                </div>
+              </div>
+              <div class="m-content">
+                <div class="m-hero">
+                  <div class="m-hero-eyebrow">Safe space · just between us</div>
+                  <div class="m-hero-title">Hi Aarav.</div>
+                  <div class="m-hero-sub">No grades recorded here — just practice. Ask me anything, or pick a topic below.</div>
+                </div>
+
+                <div class="m-tutor-hero">
+                  <div class="m-tutor-eyebrow">From earlier today</div>
+                  <div class="m-tutor-title">You got Chapter 4 Momentum Q6 wrong on the last quiz. Want me to walk through it with you?</div>
+                  <div class="m-tutor-actions">
+                    <div class="m-tutor-btn pri">Yes, explain</div>
+                    <div class="m-tutor-btn gh">Later</div>
+                  </div>
+                </div>
+
+                <div class="m-sec-title"><span>Ask me to…</span></div>
+                <div class="m-prompts">
+                  <div class="m-prompt"><i data-lucide="sparkles" class="m-prompt-icon"></i><div class="m-prompt-title">Quiz me on Momentum</div></div>
+                  <div class="m-prompt"><i data-lucide="help-circle" class="m-prompt-icon"></i><div class="m-prompt-title">Explain Q6 again</div></div>
+                  <div class="m-prompt"><i data-lucide="book-open" class="m-prompt-icon"></i><div class="m-prompt-title">Help with homework</div></div>
+                  <div class="m-prompt"><i data-lucide="calendar" class="m-prompt-icon"></i><div class="m-prompt-title">What's next class?</div></div>
+                </div>
+
+                <div class="m-sec-title"><span>Gap Map · Physics G9</span><span class="m-sec-title-sub">updated after your quiz</span></div>
+                <div class="gap-section">
+                  <div class="gap-label"><div class="gap-label-l ok">● Mastered</div><div class="gap-count">05 / 08</div></div>
+                  <div><span class="gap-chip ok">Types of motion</span><span class="gap-chip ok">Distance &amp; displacement</span><span class="gap-chip ok">Newton's 1st</span><span class="gap-chip ok">Newton's 2nd</span><span class="gap-chip ok">Friction</span></div>
+                </div>
+                <div class="gap-section">
+                  <div class="gap-label"><div class="gap-label-l warn">◐ Shaky</div><div class="gap-count">02 / 08</div></div>
+                  <div><span class="gap-chip warn">Multi-step problems</span><span class="gap-chip warn">Momentum Q6 type</span></div>
+                </div>
+                <div class="gap-section">
+                  <div class="gap-label"><div class="gap-label-l miss">○ Not yet</div><div class="gap-count">01 / 08</div></div>
+                  <div><span class="gap-chip miss">Angular momentum</span></div>
+                </div>
+              </div>
+              <div class="m-dock">
+                <div class="m-dock-inner">
+                  <div class="m-dock-chips">
+                    <span class="m-dock-chip"><i data-lucide="atom" style="width:10px;height:10px"></i>Physics · Ch 4</span>
+                    <span class="m-dock-chip"><i data-lucide="shield" style="width:10px;height:10px"></i>private</span>
+                  </div>
+                  <div class="m-dock-input">Ask me anything…</div>
+                  <div class="m-dock-row">
+                    <div class="m-dock-left">
+                      <div class="m-dock-btn"><i data-lucide="camera" style="width:14px;height:14px"></i></div>
+                      <div class="m-dock-btn"><i data-lucide="image" style="width:14px;height:14px"></i></div>
+                    </div>
+                    <div class="m-dock-right">
+                      <div class="m-dock-voice"><i data-lucide="mic" style="width:14px;height:14px"></i></div>
+                      <div class="m-dock-send"><i data-lucide="arrow-up" style="width:14px;height:14px"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="m-tabs" style="grid-template-columns:repeat(4,1fr)">
+                <div class="m-tab active"><i data-lucide="home" style="width:22px;height:22px"></i><span class="m-tab-label">Home</span></div>
+                <div class="m-tab"><i data-lucide="book-open" style="width:22px;height:22px"></i><span class="m-tab-label">Library</span></div>
+                <div class="m-tab"><i data-lucide="target" style="width:22px;height:22px"></i><span class="m-tab-label">Gap Map</span></div>
+                <div class="m-tab"><i data-lucide="sparkles" style="width:22px;height:22px"></i><span class="m-tab-label">Ask</span></div>
+              </div>
+              <div class="m-home-indicator"><div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TRANSPORT MANAGER (mobile chat · field ops) ================= -->
+        <div class="artboard">
+          <div class="ab-label">
+            <span class="ab-label-badge mobile">mobile</span>
+            <span>Transport · Home</span>
+            <span class="ab-label-sub">live ops + report via chat</span>
+          </div>
+          <div class="ab m-shell">
+            <div class="m-inner">
+              <div class="m-status"><span>7:42</span><div class="m-status-sig"><span>●●●●</span><span style="letter-spacing:1px">5G</span><span class="m-status-batt"></span></div></div>
+              <div class="m-top">
+                <button class="m-icon-btn"><i data-lucide="menu" style="width:20px;height:20px"></i></button>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <div class="m-top-title">Morning run</div>
+                  <span style="font-size:10px;color:var(--success);background:var(--success-bg);padding:2px 6px;border-radius:4px;font-weight:600">LIVE</span>
+                </div>
+                <div class="m-top-right"><div class="m-avatar">ST</div></div>
+              </div>
+              <div class="m-content">
+                <div class="m-hero">
+                  <div class="m-hero-eyebrow">Mon 19 Apr · 3 of 5 routes complete</div>
+                  <div class="m-hero-title">One delay on R12.</div>
+                  <div class="m-hero-sub">Parents auto-notified. Report incident, ask about a route, or tap the delay to handle it.</div>
+                </div>
+
+                <div class="m-signal alert" style="border-left:3px solid var(--error)">
+                  <div class="m-signal-dot err"><i data-lucide="alert-triangle" style="width:13px;height:13px"></i></div>
+                  <div class="m-signal-body">
+                    <div class="m-signal-src">Route 12 · Bus 9 · Sector 14</div>
+                    <div class="m-signal-title">Delayed 18 min · NH-4 traffic</div>
+                    <div class="m-signal-sub"><strong style="color:var(--ink)">24 parents auto-notified</strong> · Principal alert in 12 min if unresolved.</div>
+                  </div>
+                </div>
+
+                <div class="m-sec-title"><span>Quick actions</span></div>
+                <div class="m-prompts">
+                  <div class="m-prompt"><i data-lucide="alert-circle" class="m-prompt-icon"></i><div class="m-prompt-title">Report incident</div></div>
+                  <div class="m-prompt"><i data-lucide="phone" class="m-prompt-icon"></i><div class="m-prompt-title">Call driver · R12</div></div>
+                  <div class="m-prompt"><i data-lucide="message-square" class="m-prompt-icon"></i><div class="m-prompt-title">Message parents</div></div>
+                  <div class="m-prompt"><i data-lucide="shield" class="m-prompt-icon"></i><div class="m-prompt-title">Compliance status</div></div>
+                </div>
+
+                <div class="m-sec-title"><span>Live routes</span><span class="m-sec-title-sub">5 active</span></div>
+
+                <div class="rt-compact">
+                  <span class="rt-num">R04</span>
+                  <div class="rt-body"><div class="rt-title">Bus 14 · Kothrud</div><div class="rt-meta">Suresh M. · ETA 8:10</div></div>
+                  <div class="rt-stat ok">32/32<br><span style="font-weight:400;font-size:9px">Stop 7</span></div>
+                </div>
+                <div class="rt-compact">
+                  <span class="rt-num">R07</span>
+                  <div class="rt-body"><div class="rt-title">Bus 21 · Aundh</div><div class="rt-meta">Ramesh J. · ETA 8:18 · Priya S. absent</div></div>
+                  <div class="rt-stat warn">28/29<br><span style="font-weight:400;font-size:9px">Stop 3</span></div>
+                </div>
+                <div class="rt-compact alert">
+                  <span class="rt-num err">R12</span>
+                  <div class="rt-body"><div class="rt-title">Bus 9 · Sector 14</div><div class="rt-meta">Arun P. · ETA 9:03 · delayed</div></div>
+                  <div class="rt-stat err">24/26<br><span style="font-weight:400;font-size:9px">Stop 2</span></div>
+                </div>
+
+                <div class="m-sec-title"><span>Compliance</span></div>
+                <div class="m-signal">
+                  <div class="m-signal-dot warn"><i data-lucide="file-warning" style="width:13px;height:13px"></i></div>
+                  <div class="m-signal-body">
+                    <div class="m-signal-src">Bus 9 · Fitness certificate</div>
+                    <div class="m-signal-title">Expires in 8 days</div>
+                    <div class="m-signal-sub">Renewal filed with RTO 12 days ago. I'll remind you again 5 days before expiry.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="m-dock">
+                <div class="m-dock-inner">
+                  <div class="m-dock-chips">
+                    <span class="m-dock-chip"><i data-lucide="alert-circle" style="width:10px;height:10px"></i>Report incident</span>
+                  </div>
+                  <div class="m-dock-input">Ask or report…</div>
+                  <div class="m-dock-row">
+                    <div class="m-dock-left">
+                      <div class="m-dock-btn"><i data-lucide="camera" style="width:14px;height:14px"></i></div>
+                      <div class="m-dock-btn"><i data-lucide="map-pin" style="width:14px;height:14px"></i></div>
+                    </div>
+                    <div class="m-dock-right">
+                      <div class="m-dock-voice"><i data-lucide="mic" style="width:14px;height:14px"></i></div>
+                      <div class="m-dock-send"><i data-lucide="arrow-up" style="width:14px;height:14px"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="m-tabs" style="grid-template-columns:repeat(3,1fr)">
+                <div class="m-tab active"><i data-lucide="home" style="width:22px;height:22px"></i><span class="m-tab-label">Home</span></div>
+                <div class="m-tab"><i data-lucide="map" style="width:22px;height:22px"></i><span class="m-tab-label">Routes</span></div>
+                <div class="m-tab"><i data-lucide="alert-triangle" style="width:22px;height:22px"></i><span class="m-tab-label">Alerts</span></div>
+              </div>
+              <div class="m-home-indicator"><div></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+lucide.createIcons();
+
+// ============ Pan / Zoom ============
+(function(){
+  const vp = document.getElementById('viewport');
+  const world = document.getElementById('world');
+  const pct = document.getElementById('zoom-pct');
+  const tf = { x:30, y:20, scale:0.35 };
+  const MIN = 0.1, MAX = 3;
+
+  function apply(){
+    world.style.transform = `translate3d(${tf.x}px,${tf.y}px,0) scale(${tf.scale})`;
+    pct.textContent = Math.round(tf.scale * 100) + '%';
+  }
+  function zoomAt(cx, cy, factor){
+    const r = vp.getBoundingClientRect();
+    const px = cx - r.left, py = cy - r.top;
+    const next = Math.min(MAX, Math.max(MIN, tf.scale * factor));
+    const k = next / tf.scale;
+    tf.x = px - (px - tf.x) * k;
+    tf.y = py - (py - tf.y) * k;
+    tf.scale = next;
+    apply();
+  }
+  const isMouseWheel = (e) =>
+    e.deltaMode !== 0 ||
+    (e.deltaX === 0 && Number.isInteger(e.deltaY) && Math.abs(e.deltaY) >= 40);
+
+  vp.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (e.ctrlKey) zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.01));
+    else if (isMouseWheel(e)) zoomAt(e.clientX, e.clientY, Math.exp(-Math.sign(e.deltaY) * 0.18));
+    else { tf.x -= e.deltaX; tf.y -= e.deltaY; apply(); }
+  }, { passive:false });
+
+  let drag = null;
+  vp.addEventListener('pointerdown', (e) => {
+    const onBg = e.target === vp || e.target === world;
+    if (!(e.button === 1 || (e.button === 0 && onBg))) return;
+    e.preventDefault();
+    vp.setPointerCapture(e.pointerId);
+    drag = { id:e.pointerId, lx:e.clientX, ly:e.clientY };
+    vp.classList.add('dragging');
+  });
+  vp.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    tf.x += e.clientX - drag.lx;
+    tf.y += e.clientY - drag.ly;
+    drag.lx = e.clientX; drag.ly = e.clientY;
+    apply();
+  });
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    vp.releasePointerCapture(e.pointerId);
+    drag = null;
+    vp.classList.remove('dragging');
+  };
+  vp.addEventListener('pointerup', endDrag);
+  vp.addEventListener('pointercancel', endDrag);
+
+  document.getElementById('zoom-in').onclick  = () => zoomAt(vp.clientWidth/2, vp.clientHeight/2, 1.2);
+  document.getElementById('zoom-out').onclick = () => zoomAt(vp.clientWidth/2, vp.clientHeight/2, 1/1.2);
+  document.getElementById('zoom-fit').onclick = () => { tf.scale = 0.35; tf.x = 30; tf.y = 20; apply(); };
+
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher First-Run — Mintrix Onboarding</title>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations');font-weight:100 700;font-style:normal;font-display:swap}
+:root{
+  --base:#FAF8F5;--indent:#F2EFEC;--s2:#F4F4F4;--white:#FFFFFF;
+  --ink:#333333;--sub:#4D4D4D;--dis:#A6A6A6;--hair:#E5E1DC;--div:#EDEAE5;
+  --success:#3F7A4A;--success-bg:#E8EFE6;--error:#A93F3F;--error-bg:#F0E2E0;--warning:#8B6914;--warning-bg:#F2EAD8;
+  --r-rg:8px;--r-md:12px;--r-lx:16px;
+  --font:'IBM Plex Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--base);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+
+/* PAGE TOP BAR */
+.page-topbar{height:48px;border-bottom:1px solid var(--hair);display:flex;align-items:center;padding:0 24px;gap:12px;background:var(--base);flex-shrink:0}
+.page-topbar a{font-size:13px;color:var(--sub);text-decoration:none;display:flex;align-items:center;gap:4px}
+.page-topbar a:hover{color:var(--ink)}
+.page-topbar .sep{color:var(--dis);font-size:13px}
+.page-topbar .wordmark{font-size:13px;font-weight:600}
+.page-topbar .persona-label{font-size:13px;color:var(--sub)}
+
+/* STAGE */
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;padding:32px 24px 48px;gap:16px}
+
+/* PHONE META */
+.phone-meta{display:flex;align-items:center;gap:16px}
+.phone-meta-label{font-size:12px;color:var(--sub);font-weight:500;letter-spacing:.03em}
+.screen-counter{font-size:12px;color:var(--sub)}
+
+/* NAV WRAPPER */
+.nav-wrapper{display:flex;align-items:center;gap:20px}
+.nav-arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--hair);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);transition:background .15s;flex-shrink:0}
+.nav-arrow:hover{background:var(--indent)}
+.nav-arrow:disabled{opacity:.3;cursor:not-allowed}
+
+/* PHONE FRAME */
+.phone{width:390px;height:844px;border:1.5px solid var(--hair);border-radius:36px;box-shadow:0 8px 40px rgba(28,27,31,.12);background:var(--white);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;position:relative}
+
+/* STATUS BAR */
+.status-bar{height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--white)}
+.status-time{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.status-icons{font-size:12px;letter-spacing:.05em;color:var(--ink)}
+
+/* APP BAR */
+.app-bar{height:48px;border-bottom:1px solid var(--hair);display:flex;align-items:center;padding:0 16px;flex-shrink:0;background:var(--white);gap:8px}
+.app-bar-back{width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:var(--r-rg);flex-shrink:0;color:var(--ink)}
+.app-bar-title{flex:1;text-align:center;font-size:16px;font-weight:500}
+.app-bar-action{width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:var(--r-rg);flex-shrink:0;color:var(--ink)}
+.app-bar-action.pill{width:auto;padding:0 12px;background:var(--indent);border-radius:var(--r-lx);font-size:13px;font-weight:500}
+
+/* SCREEN CONTENT */
+.screen-content{flex:1;overflow-y:auto;padding:16px;background:var(--base)}
+.screen-content::-webkit-scrollbar{display:none}
+
+/* BOTTOM TAB BAR */
+.tab-bar{height:56px;border-top:1px solid var(--hair);display:flex;align-items:center;background:var(--white);flex-shrink:0}
+.tab-item{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--dis)}
+.tab-item.active{color:var(--ink)}
+.tab-item span{font-size:10px;font-weight:500}
+
+/* SCREEN VISIBILITY */
+.screen{display:none}
+.screen.active{display:flex;flex-direction:column;height:100%}
+
+/* ---- MOBILE COMPONENT STYLES ---- */
+
+/* Profile avatar */
+.profile-avatar{width:64px;height:64px;border-radius:50%;background:var(--indent);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:var(--sub);margin:0 auto 16px}
+
+/* Headings */
+.mob-h2{font-size:22px;font-weight:400;line-height:1.28;letter-spacing:-.01em;margin-bottom:6px}
+.mob-body{font-size:14px;color:var(--sub);line-height:1.5;margin-bottom:24px}
+.mob-sub{font-size:13px;color:var(--sub);line-height:1.5}
+
+/* Field */
+.mob-field{margin-bottom:14px}
+.mob-field label{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.mob-input{width:100%;height:48px;border:1px solid var(--hair);border-radius:var(--r-rg);background:var(--white);font-family:var(--font);font-size:15px;color:var(--ink);padding:0 14px;outline:none}
+.mob-input:focus{border-color:#999}
+
+/* Segmented control */
+.seg-ctrl{display:flex;border:1px solid var(--hair);border-radius:var(--r-rg);overflow:hidden;height:44px}
+.seg-btn{flex:1;border:none;background:none;font-family:var(--font);font-size:14px;color:var(--sub);cursor:pointer;border-right:1px solid var(--hair)}
+.seg-btn:last-child{border-right:none}
+.seg-btn.active{background:var(--ink);color:#fff;font-weight:500}
+
+/* Section cards */
+.section-card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.section-card-left h4{font-size:14px;font-weight:500}
+.section-card-left p{font-size:12px;color:var(--sub);margin-top:2px}
+.check-badge{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--success-bg);color:var(--success);flex-shrink:0}
+
+/* Timetable preview */
+.tt-card{background:var(--indent);border-radius:var(--r-rg);padding:14px 16px;margin-top:16px}
+.tt-label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.tt-title{font-size:14px;font-weight:500;line-height:1.4}
+.tt-meta{font-size:12px;color:var(--sub);margin-top:2px}
+
+/* Ghost link */
+.ghost-link{font-size:13px;color:var(--sub);background:none;border:none;font-family:var(--font);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px;display:inline-block}
+.ghost-link:hover{color:var(--ink)}
+
+/* Primary button */
+.btn-primary{width:100%;height:52px;background:var(--ink);color:#fff;border:none;border-radius:var(--r-md);font-family:var(--font);font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:hover{opacity:.88}
+
+/* CTA area */
+.cta-area{padding:12px 16px 16px;background:var(--white);border-top:1px solid var(--div);flex-shrink:0}
+
+/* Morning briefing */
+.morning-card{background:var(--indent);border-radius:var(--r-rg);padding:16px;margin-bottom:12px}
+.morning-label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin-bottom:4px}
+.morning-greeting{font-size:18px;font-weight:500;margin-bottom:2px}
+.morning-date{font-size:12px;color:var(--dis);margin-bottom:10px}
+.morning-body{font-size:14px;color:var(--ink);line-height:1.5;margin-bottom:10px}
+.morning-class{font-size:13px;font-weight:500;color:var(--ink)}
+.btn-primary-sm{height:48px;background:var(--ink);color:#fff;border:none;border-radius:var(--r-md);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px}
+
+/* Warning card */
+.warning-card{background:var(--warning-bg);border-radius:var(--r-rg);padding:14px 16px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start}
+.warning-card-text h4{font-size:14px;font-weight:500;color:var(--warning);margin-bottom:4px}
+.warning-card-text p{font-size:13px;color:var(--sub);line-height:1.4}
+
+/* Period chips row */
+.chips-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-flex;align-items:center;padding:6px 12px;background:var(--indent);border-radius:var(--r-lx);font-size:13px;color:var(--ink);white-space:nowrap}
+.chip.success{background:var(--success-bg);color:var(--success)}
+.chip.warning{background:var(--warning-bg);color:var(--warning)}
+
+/* Section title */
+.section-title{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:16px 0 10px}
+
+/* Copilot card */
+.copilot-card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px;margin-bottom:12px}
+.copilot-header{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--sub);margin-bottom:4px}
+.copilot-title{font-size:15px;font-weight:500;margin-bottom:6px}
+.copilot-body{font-size:13px;color:var(--sub);line-height:1.4;margin-bottom:12px}
+.btn-row{display:flex;gap:8px}
+.btn-outline{flex:1;height:40px;background:none;border:1px solid var(--hair);border-radius:var(--r-md);font-family:var(--font);font-size:13px;font-weight:500;color:var(--ink);cursor:pointer}
+.btn-fill{flex:1;height:40px;background:var(--ink);border:none;border-radius:var(--r-md);font-family:var(--font);font-size:13px;font-weight:500;color:#fff;cursor:pointer}
+
+/* Attendance flag */
+.flag-note{background:var(--warning-bg);border-radius:6px;padding:8px 12px;font-size:13px;color:var(--warning);margin:6px 0 10px;display:flex;align-items:center;gap:6px}
+
+/* Home top bar special */
+.app-bar-home-left{font-size:15px;font-weight:600}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE TOP BAR -->
+<header class="page-topbar">
+  <a href="index.html"><i data-lucide="arrow-left" style="width:14px;height:14px"></i> All personas</a>
+  <span class="sep">|</span>
+  <span class="wordmark">Mintrix</span>
+  <span class="sep">|</span>
+  <span class="persona-label">Teacher</span>
+</header>
+
+<!-- STAGE -->
+<div class="stage">
+  <div class="phone-meta">
+    <span class="phone-meta-label">Mobile · 4 screens</span>
+    <span class="screen-counter" id="counter">Screen 1 of 4</span>
+  </div>
+
+  <div class="nav-wrapper">
+    <!-- LEFT ARROW -->
+    <button class="nav-arrow" id="btn-prev" onclick="navigate(-1)" disabled>
+      <i data-lucide="chevron-left" style="width:20px;height:20px"></i>
+    </button>
+
+    <!-- PHONE FRAME -->
+    <div class="phone">
+
+      <!-- STATUS BAR -->
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <span class="status-icons">●●● ▌▌▌ 🔋</span>
+      </div>
+
+      <!-- ==================== SCREEN 0: PROFILE CONFIRM ==================== -->
+      <div class="screen active" id="screen-0">
+        <div class="app-bar">
+          <div class="app-bar-back" onclick="navigate(-1)"><i data-lucide="arrow-left" style="width:20px;height:20px"></i></div>
+          <div class="app-bar-title">Your profile</div>
+          <div style="width:36px"></div>
+        </div>
+        <div class="screen-content">
+          <div class="profile-avatar">PS</div>
+          <h2 class="mob-h2">Confirm your details.</h2>
+          <p class="mob-body">Pre-filled from the staff import — takes about 2 minutes.</p>
+
+          <div class="mob-field">
+            <label>Full name</label>
+            <input class="mob-input" type="text" value="Priya Saxena">
+          </div>
+          <div class="mob-field">
+            <label>Phone number</label>
+            <input class="mob-input" type="tel" value="+91 98765 43210">
+          </div>
+          <div class="mob-field">
+            <label>Language</label>
+            <div class="seg-ctrl">
+              <button class="seg-btn active">English</button>
+              <button class="seg-btn">हिंदी</button>
+              <button class="seg-btn">Hinglish</button>
+            </div>
+          </div>
+
+          <p class="mob-sub" style="margin-top:16px">Your account was set up by <strong>Ananya Krishnan</strong>.</p>
+        </div>
+        <div class="cta-area">
+          <button class="btn-primary" onclick="navigate(1)">Looks right — continue <i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </div>
+      </div>
+
+      <!-- ==================== SCREEN 1: ROLE CONFIRM ==================== -->
+      <div class="screen" id="screen-1">
+        <div class="app-bar">
+          <div class="app-bar-back" onclick="navigate(-1)"><i data-lucide="arrow-left" style="width:20px;height:20px"></i></div>
+          <div class="app-bar-title">Your assignment</div>
+          <div style="width:36px"></div>
+        </div>
+        <div class="screen-content">
+          <h2 class="mob-h2">You teach Math to three sections.</h2>
+          <p class="mob-body">Check your assignment. Tap a section to flag a mismatch.</p>
+
+          <div class="section-card">
+            <div class="section-card-left">
+              <h4>Grade 7 · Section A</h4>
+              <p>34 students</p>
+            </div>
+            <div class="check-badge"><i data-lucide="check" style="width:14px;height:14px"></i></div>
+          </div>
+          <div class="section-card">
+            <div class="section-card-left">
+              <h4>Grade 7 · Section B</h4>
+              <p>32 students</p>
+            </div>
+            <div class="check-badge"><i data-lucide="check" style="width:14px;height:14px"></i></div>
+          </div>
+          <div class="section-card">
+            <div class="section-card-left">
+              <h4>Grade 8 · Section A</h4>
+              <p>30 students</p>
+            </div>
+            <div class="check-badge"><i data-lucide="check" style="width:14px;height:14px"></i></div>
+          </div>
+
+          <button class="ghost-link" style="margin-top:8px">Not your section? Flag it →</button>
+
+          <div class="tt-card">
+            <div class="tt-label">Your first class</div>
+            <div class="tt-title">Monday 8:45 AM · Grade 7A · Math</div>
+            <div class="tt-meta">Room 204</div>
+          </div>
+        </div>
+        <div class="cta-area">
+          <button class="btn-primary" onclick="navigate(1)">Confirm &amp; continue <i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </div>
+      </div>
+
+      <!-- ==================== SCREEN 2: COPILOT WARMING UP ==================== -->
+      <div class="screen" id="screen-2">
+        <div class="app-bar">
+          <div class="app-bar-back" onclick="navigate(-1)"><i data-lucide="arrow-left" style="width:20px;height:20px"></i></div>
+          <div class="app-bar-title">Teacher Home</div>
+          <div style="width:36px"></div>
+        </div>
+        <div class="screen-content">
+          <!-- Morning Briefing -->
+          <div class="morning-card">
+            <div class="morning-label">Morning Briefing</div>
+            <div class="morning-greeting">Good morning, Priya.</div>
+            <div class="morning-date">Monday, 18 April</div>
+            <div class="morning-body">You have 3 classes today. First period starts at 8:45 AM.</div>
+            <div class="morning-class">Grade 7A · Math · Room 204</div>
+            <button class="btn-primary-sm"><i data-lucide="check-square" style="width:16px;height:16px"></i> Mark attendance</button>
+          </div>
+
+          <!-- Copilot warming up -->
+          <div class="warning-card">
+            <div style="color:var(--warning);flex-shrink:0;padding-top:2px"><i data-lucide="clock" style="width:18px;height:18px"></i></div>
+            <div class="warning-card-text">
+              <h4>Copilot is warming up.</h4>
+              <p>Mintrix is indexing the Math textbooks for Grade 7 and 8. Your AI assist usually appears within a day.</p>
+            </div>
+          </div>
+
+          <!-- Today's plan -->
+          <div class="section-title">Today's plan</div>
+          <div class="chips-row">
+            <span class="chip">8:45 Grade 7A Math</span>
+            <span class="chip">10:30 Grade 8A Math</span>
+            <span class="chip">1:15 Grade 7B Math</span>
+          </div>
+        </div>
+
+        <!-- Tab bar -->
+        <div class="tab-bar">
+          <div class="tab-item active">
+            <i data-lucide="home" style="width:20px;height:20px"></i>
+            <span>Home</span>
+          </div>
+          <div class="tab-item">
+            <i data-lucide="book-open" style="width:20px;height:20px"></i>
+            <span>Library</span>
+          </div>
+          <div class="tab-item">
+            <i data-lucide="inbox" style="width:20px;height:20px"></i>
+            <span>Inbox</span>
+          </div>
+          <div class="tab-item">
+            <i data-lucide="bar-chart-2" style="width:20px;height:20px"></i>
+            <span>Reports</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SCREEN 3: TEACHER HOME (COPILOT READY) ==================== -->
+      <div class="screen" id="screen-3">
+        <div class="app-bar">
+          <div class="app-bar-home-left" style="flex:1;padding-left:4px">Good morning, Priya</div>
+          <div class="app-bar-action pill"><i data-lucide="sparkles" style="width:13px;height:13px"></i> Ask AI</div>
+        </div>
+        <div class="screen-content">
+          <!-- Morning Briefing -->
+          <div class="morning-card">
+            <div class="morning-label">Morning Briefing</div>
+            <div class="morning-body" style="margin-bottom:6px">3 classes today.</div>
+            <div class="flag-note"><i data-lucide="alert-triangle" style="width:14px;height:14px"></i> 1 attendance flag: Rohan Mehta has been absent 3 days.</div>
+            <button class="btn-primary-sm" style="margin-top:0"><i data-lucide="eye" style="width:16px;height:16px"></i> View briefing</button>
+          </div>
+
+          <!-- Copilot active -->
+          <div class="copilot-card">
+            <div class="copilot-header">Classroom Copilot</div>
+            <div class="copilot-title">Grade 7A Math</div>
+            <div class="copilot-body">Chapter 4: Fractions. I've prepared a 10-min warm-up activity and 3 practice problems.</div>
+            <div class="btn-row">
+              <button class="btn-outline">Open lesson plan</button>
+              <button class="btn-fill">Ask Copilot</button>
+            </div>
+          </div>
+
+          <!-- Quick actions -->
+          <div class="section-title">Quick actions</div>
+          <div class="chips-row">
+            <span class="chip">Take attendance</span>
+            <span class="chip">Lesson plan</span>
+            <span class="chip">Parent note</span>
+          </div>
+        </div>
+
+        <!-- Tab bar -->
+        <div class="tab-bar">
+          <div class="tab-item active">
+            <i data-lucide="home" style="width:20px;height:20px"></i>
+            <span>Home</span>
+          </div>
+          <div class="tab-item">
+            <i data-lucide="book-open" style="width:20px;height:20px"></i>
+            <span>Library</span>
+          </div>
+          <div class="tab-item">
+            <i data-lucide="inbox" style="width:20px;height:20px"></i>
+            <span>Inbox</span>
+          </div>
+          <div class="tab-item">
+            <i data-lucide="bar-chart-2" style="width:20px;height:20px"></i>
+            <span>Reports</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /phone -->
+
+    <!-- RIGHT ARROW -->
+    <button class="nav-arrow" id="btn-next" onclick="navigate(1)">
+      <i data-lucide="chevron-right" style="width:20px;height:20px"></i>
+    </button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 4;
+let current = 0;
+function navigate(dir) {
+  const next = current + dir;
+  if (next < 0 || next >= TOTAL) return;
+  document.getElementById('screen-' + current).classList.remove('active');
+  current = next;
+  document.getElementById('screen-' + current).classList.add('active');
+  document.getElementById('counter').textContent = 'Screen ' + (current + 1) + ' of ' + TOTAL;
+  document.getElementById('btn-prev').disabled = current === 0;
+  document.getElementById('btn-next').disabled = current === TOTAL - 1;
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('btn-prev').disabled = true;
+  lucide.createIcons();
+});
+</script>
+</body>
+</html>

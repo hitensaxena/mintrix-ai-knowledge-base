@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pulse Indicator</title>
+<style>
+@font-face { font-family: 'IBM Plex Sans'; src: url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations'); font-weight: 100 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('../fonts/IBMPlexSans-Italic-VariableFont_wdth_wght.ttf') format('truetype-variations'); font-weight: 100 700; font-style: italic; font-display: swap; }
+:root {
+  --mx-base-surface:#FAF8F5; --mx-on-surface-indented:#F2EFEC; --mx-hairline:#E5E1DC;
+  --mx-primary:#333333; --mx-sub-text:#4D4D4D;
+  --mx-pulse-calibration:#8B6914;
+  --mx-pulse-exam:#3F7A4A;
+  --mx-pulse-alert:#A93F3F;
+  --mx-font-family:'IBM Plex Sans', system-ui, sans-serif;
+}
+html,body { font-family:var(--mx-font-family); color:var(--mx-primary); background:var(--mx-base-surface); margin:0; padding:24px; }
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; max-width:640px; }
+.state { background:#fff; border-radius:8px; padding:18px 20px; display:flex; align-items:center; gap:12px; border:1px solid var(--mx-hairline); }
+.dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.dot--hidden { width:10px; height:10px; border-radius:50%; border:1.5px solid var(--mx-hairline); flex-shrink:0; }
+.label { font-size:14px; font-weight:500; color:#333; }
+.desc { font-size:12px; color:#4D4D4D; margin-top:3px; }
+.section-label { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:#4D4D4D; margin-bottom:8px; }
+.bar { background:#FAF8F5; border-bottom:1px solid var(--mx-hairline); height:48px; display:flex; align-items:center; padding:0 16px; gap:8px; border-radius:8px; }
+.bar-school { font-size:14px; font-weight:500; flex:1; text-align:center; }
+.bar-pulse { display:inline-flex; align-items:center; gap:6px; font-size:11px; color:#4D4D4D; }
+</style></head>
+<body>
+
+<div class="section-label">Pulse Indicator — 4 states (confirmed DESIGN.md §5.3.1)</div>
+<div class="grid">
+  <div class="state">
+    <span class="dot--hidden"></span>
+    <div><div class="label">Normal</div><div class="desc">Dot hidden. No label. Steady state.</div></div>
+  </div>
+  <div class="state">
+    <span class="dot" style="background:#8B6914"></span>
+    <div><div class="label" style="color:#8B6914">Calibration</div><div class="desc">#8B6914 · "Calibrating · Day N of 14"</div></div>
+  </div>
+  <div class="state">
+    <span class="dot" style="background:#3F7A4A"></span>
+    <div><div class="label" style="color:#3F7A4A">Exam Mode</div><div class="desc">#3F7A4A · "Exam Mode · {exam name}"</div></div>
+  </div>
+  <div class="state">
+    <span class="dot" style="background:#A93F3F"></span>
+    <div><div class="label" style="color:#A93F3F">Alert</div><div class="desc">#A93F3F · "Alert · {brief reason}"</div></div>
+  </div>
+</div>
+
+<div class="section-label" style="margin-top:24px;">In context — mobile top bar</div>
+<div style="display:flex;flex-direction:column;gap:8px;max-width:390px;">
+  <div class="bar"><div class="bar-school">Greenfield High</div><div class="bar-pulse"><span class="dot--hidden"></span></div></div>
+  <div class="bar"><div class="bar-school">Greenfield High</div><div class="bar-pulse"><span class="dot" style="background:#8B6914"></span>Calibrating · Day 3 of 14</div></div>
+  <div class="bar"><div class="bar-school">Greenfield High</div><div class="bar-pulse"><span class="dot" style="background:#3F7A4A"></span>Exam Mode · Term 2</div></div>
+  <div class="bar"><div class="bar-school">Greenfield High</div><div class="bar-pulse"><span class="dot" style="background:#A93F3F"></span>Alert · Fee system</div></div>
+</div>
+
+</body></html>

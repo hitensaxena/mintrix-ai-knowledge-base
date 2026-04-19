@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transport Manager First-Run — Mintrix Onboarding</title>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations');font-weight:100 700;font-style:normal;font-display:swap}
+:root{
+  --base:#FAF8F5;--indent:#F2EFEC;--s2:#F4F4F4;--white:#FFFFFF;
+  --ink:#333333;--sub:#4D4D4D;--dis:#A6A6A6;--hair:#E5E1DC;--div:#EDEAE5;
+  --success:#3F7A4A;--success-bg:#E8EFE6;--error:#A93F3F;--error-bg:#F0E2E0;--warning:#8B6914;--warning-bg:#F2EAD8;
+  --r-rg:8px;--r-md:12px;--r-lx:16px;
+  --font:'IBM Plex Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--base);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+
+/* PAGE TOP BAR */
+.page-topbar{height:48px;border-bottom:1px solid var(--hair);display:flex;align-items:center;padding:0 24px;gap:12px;background:var(--base);flex-shrink:0}
+.page-topbar a{font-size:13px;color:var(--sub);text-decoration:none;display:flex;align-items:center;gap:4px}
+.page-topbar a:hover{color:var(--ink)}
+.page-topbar .sep{color:var(--dis);font-size:13px}
+.page-topbar .wordmark{font-size:13px;font-weight:600}
+.page-topbar .persona-label{font-size:13px;color:var(--sub)}
+
+/* STAGE */
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;padding:32px 24px 48px;gap:16px}
+.phone-meta{display:flex;align-items:center;gap:16px}
+.phone-meta-label{font-size:12px;color:var(--sub);font-weight:500;letter-spacing:.03em}
+.screen-counter{font-size:12px;color:var(--sub)}
+.nav-wrapper{display:flex;align-items:center;gap:20px}
+.nav-arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--hair);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);transition:background .15s;flex-shrink:0}
+.nav-arrow:hover{background:var(--indent)}
+.nav-arrow:disabled{opacity:.3;cursor:not-allowed}
+
+/* PHONE FRAME */
+.phone{width:390px;height:844px;border:1.5px solid var(--hair);border-radius:36px;box-shadow:0 8px 40px rgba(28,27,31,.12);background:var(--white);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0}
+.status-bar{height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--white)}
+.status-time{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.status-icons{font-size:12px;letter-spacing:.05em;color:var(--ink)}
+.app-bar{height:48px;border-bottom:1px solid var(--hair);display:flex;align-items:center;padding:0 16px;flex-shrink:0;background:var(--white);gap:8px}
+.app-bar-back{width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:var(--r-rg);flex-shrink:0;color:var(--ink)}
+.app-bar-title{flex:1;text-align:center;font-size:16px;font-weight:500}
+.app-bar-action{width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:var(--r-rg);flex-shrink:0;color:var(--ink)}
+.screen-content{flex:1;overflow-y:auto;padding:16px;background:var(--base)}
+.screen-content::-webkit-scrollbar{display:none}
+.tab-bar{height:56px;border-top:1px solid var(--hair);display:flex;align-items:center;background:var(--white);flex-shrink:0}
+.tab-item{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--dis)}
+.tab-item.active{color:var(--ink)}
+.tab-item span{font-size:10px;font-weight:500}
+.screen{display:none}
+.screen.active{display:flex;flex-direction:column;height:100%}
+
+/* ---- COMPONENT STYLES ---- */
+.mob-h2{font-size:22px;font-weight:400;line-height:1.28;letter-spacing:-.01em;margin-bottom:6px}
+.mob-body{font-size:14px;color:var(--sub);line-height:1.5;margin-bottom:20px}
+.mob-sub{font-size:13px;color:var(--sub);line-height:1.5}
+.btn-primary{width:100%;height:52px;background:var(--ink);color:#fff;border:none;border-radius:var(--r-md);font-family:var(--font);font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:hover{opacity:.88}
+.cta-area{padding:12px 16px 16px;background:var(--white);border-top:1px solid var(--div);flex-shrink:0}
+.ghost-link{font-size:13px;color:var(--sub);background:none;border:none;font-family:var(--font);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px;display:inline-block}
+.ghost-link:hover{color:var(--ink)}
+.section-title{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:16px 0 10px}
+.chips-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-flex;align-items:center;padding:6px 12px;background:var(--indent);border-radius:var(--r-lx);font-size:13px;color:var(--ink);white-space:nowrap}
+
+/* Form fields */
+.mob-field{margin-bottom:14px}
+.mob-field label{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.mob-input{width:100%;height:48px;border:1px solid var(--hair);border-radius:var(--r-rg);background:var(--white);font-family:var(--font);font-size:15px;color:var(--ink);padding:0 14px;outline:none}
+.mob-input:focus{border-color:#999}
+.locked-field{width:100%;height:48px;border:1px solid var(--div);border-radius:var(--r-rg);background:var(--indent);font-family:var(--font);font-size:15px;color:var(--sub);padding:0 14px;display:flex;align-items:center}
+
+/* Segmented control */
+.seg-ctrl{display:flex;border:1px solid var(--hair);border-radius:var(--r-rg);overflow:hidden;height:44px}
+.seg-btn{flex:1;border:none;background:none;font-family:var(--font);font-size:14px;color:var(--sub);cursor:pointer;border-right:1px solid var(--hair)}
+.seg-btn:last-child{border-right:none}
+.seg-btn.active{background:var(--ink);color:#fff;font-weight:500}
+
+/* Route card */
+.route-card{background:var(--indent);border-radius:var(--r-rg);padding:14px 16px;margin-bottom:10px}
+.route-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.route-card-title{font-size:14px;font-weight:500}
+.route-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.route-field{font-size:12px;color:var(--sub)}
+.route-field span{display:block;font-size:13px;color:var(--ink);font-weight:500;margin-top:1px}
+.ghost-add{width:100%;height:48px;border:1.5px dashed var(--hair);border-radius:var(--r-rg);background:transparent;font-family:var(--font);font-size:14px;color:var(--sub);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;margin-bottom:10px}
+.ghost-add:hover{background:var(--indent)}
+
+/* Vehicle rows */
+.vehicle-card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:14px 16px;margin-bottom:10px}
+.vehicle-card-header{display:flex;align-items:flex-start;justify-content:space-between}
+.vehicle-title{font-size:14px;font-weight:500;margin-bottom:2px}
+.vehicle-meta{font-size:12px;color:var(--sub)}
+.btn-secondary{width:100%;height:48px;background:none;border:1px solid var(--hair);border-radius:var(--r-md);font-family:var(--font);font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
+.btn-secondary:hover{background:var(--indent)}
+
+/* Transport home */
+.status-card{background:var(--success-bg);border-radius:var(--r-rg);padding:14px 16px;margin-bottom:12px}
+.status-card h4{font-size:15px;font-weight:600;color:var(--success);margin-bottom:2px}
+.status-card p{font-size:13px;color:var(--success)}
+.bus-card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:14px 16px;margin-bottom:10px}
+.bus-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.bus-card-title{font-size:14px;font-weight:500}
+.bus-card-sub{font-size:12px;color:var(--sub)}
+.bus-boarding{font-size:14px;color:var(--ink);margin-bottom:8px}
+.progress-bar{height:6px;background:var(--indent);border-radius:3px;overflow:hidden;margin-bottom:4px}
+.progress-fill{height:100%;border-radius:3px;background:var(--success)}
+.progress-fill.empty{background:var(--dis)}
+.bus-eta{font-size:12px;color:var(--sub)}
+.bus-card.muted{opacity:.65}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--success);display:inline-block;margin-right:4px}
+.app-bar-home-left{font-size:15px;font-weight:600;flex:1;padding-left:4px;display:flex;align-items:center;gap:6px}
+</style>
+</head>
+<body>
+
+<header class="page-topbar">
+  <a href="index.html"><i data-lucide="arrow-left" style="width:14px;height:14px"></i> All personas</a>
+  <span class="sep">|</span>
+  <span class="wordmark">Mintrix</span>
+  <span class="sep">|</span>
+  <span class="persona-label">Operational Staff (Transport Manager)</span>
+</header>
+
+<div class="stage">
+  <div class="phone-meta">
+    <span class="phone-meta-label">Mobile · 4 screens</span>
+    <span class="screen-counter" id="counter">Screen 1 of 4</span>
+  </div>
+
+  <div class="nav-wrapper">
+    <button class="nav-arrow" id="btn-prev" onclick="navigate(-1)" disabled>
+      <i data-lucide="chevron-left" style="width:20px;height:20px"></i>
+    </button>
+
+    <div class="phone">
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <span class="status-icons">●●● ▌▌▌ 🔋</span>
+      </div>
+
+      <!-- ==================== SCREEN 0: PROFILE CONFIRM ==================== -->
+      <div class="screen active" id="screen-0">
+        <div class="app-bar">
+          <div class="app-bar-back" onclick="navigate(-1)"><i data-lucide="arrow-left" style="width:20px;height:20px"></i></div>
+          <div class="app-bar-title">Your profile</div>
+          <div style="width:36px"></div>
+        </div>
+        <div class="screen-content">
+          <h2 class="mob-h2">Set up your transport role.</h2>
+          <p class="mob-body">Pre-filled from the staff import. Takes about 3 minutes.</p>
+
+          <div class="mob-field">
+            <label>Full name</label>
+            <input class="mob-input" type="text" value="Ravi Kumar">
+          </div>
+          <div class="mob-field">
+            <label>Phone</label>
+            <input class="mob-input" type="tel" value="+91 99001 23456">
+          </div>
+          <div class="mob-field">
+            <label>Language</label>
+            <div class="seg-ctrl">
+              <button class="seg-btn active">English</button>
+              <button class="seg-btn">हिंदी</button>
+              <button class="seg-btn">Hinglish</button>
+            </div>
+          </div>
+          <div class="mob-field">
+            <label>Role</label>
+            <div class="locked-field"><i data-lucide="lock" style="width:14px;height:14px;margin-right:8px;opacity:.5"></i>Transport Manager</div>
+          </div>
+
+          <p class="mob-sub" style="margin-top:16px">Account created by <strong>Ananya Krishnan</strong> (Admin).</p>
+        </div>
+        <div class="cta-area">
+          <button class="btn-primary" onclick="navigate(1)">Confirm &amp; continue <i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </div>
+      </div>
+
+      <!-- ==================== SCREEN 1: ROUTE SETUP ==================== -->
+      <div class="screen" id="screen-1">
+        <div class="app-bar">
+          <div class="app-bar-back" onclick="navigate(-1)"><i data-lucide="arrow-left" style="width:20px;height:20px"></i></div>
+          <div class="app-bar-title">Route setup</div>
+          <div style="width:36px"></div>
+        </div>
+        <div class="screen-content">
+          <h2 class="mob-h2">Add your routes.</h2>
+          <p class="mob-body">At least one route is required to go live. You can add more later.</p>
+
+          <!-- Pre-filled route -->
+          <div class="route-card">
+            <div class="route-card-header">
+              <div class="route-card-title">Route A — Koramangala</div>
+              <button class="ghost-link">Edit</button>
+            </div>
+            <div class="route-card-grid">
+              <div class="route-field">Vehicle<span>KA-01-AB-1234</span></div>
+              <div class="route-field">Driver<span>Suresh Kumar</span></div>
+              <div class="route-field">Stops<span>12</span></div>
+            </div>
+          </div>
+
+          <!-- Add another -->
+          <button class="ghost-add"><i data-lucide="plus" style="width:16px;height:16px"></i> Add another route</button>
+
+          <button class="ghost-link">Skip for now — routes can be added from Transport Settings</button>
+        </div>
+        <div class="cta-area">
+          <button class="btn-primary" onclick="navigate(1)">Save &amp; continue <i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </div>
+      </div>
+
+      <!-- ==================== SCREEN 2: VEHICLE ROSTER ==================== -->
+      <div class="screen" id="screen-2">
+        <div class="app-bar">
+          <div class="app-bar-back" onclick="navigate(-1)"><i data-lucide="arrow-left" style="width:20px;height:20px"></i></div>
+          <div class="app-bar-title">Vehicles &amp; drivers</div>
+          <div style="width:36px"></div>
+        </div>
+        <div class="screen-content">
+          <h2 class="mob-h2">Your vehicles.</h2>
+          <p class="mob-body">Add the vehicles and drivers for your routes.</p>
+
+          <div class="vehicle-card">
+            <div class="vehicle-card-header">
+              <div>
+                <div class="vehicle-title">KA-01-AB-1234 · Tata Starbus 52-seater</div>
+                <div class="vehicle-meta">Driver: Suresh Kumar · Route A</div>
+              </div>
+              <button class="ghost-link" style="flex-shrink:0;margin-left:8px">Edit</button>
+            </div>
+          </div>
+
+          <div class="vehicle-card">
+            <div class="vehicle-card-header">
+              <div>
+                <div class="vehicle-title">KA-02-XY-5678 · Ashok Leyland 40-seater</div>
+                <div class="vehicle-meta">Driver: Mohan Singh · Route B</div>
+              </div>
+              <button class="ghost-link" style="flex-shrink:0;margin-left:8px">Edit</button>
+            </div>
+          </div>
+
+          <button class="btn-secondary"><i data-lucide="plus" style="width:16px;height:16px"></i> Add vehicle</button>
+        </div>
+        <div class="cta-area">
+          <button class="btn-primary" onclick="navigate(1)">Save &amp; continue <i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </div>
+      </div>
+
+      <!-- ==================== SCREEN 3: TRANSPORT HOME ==================== -->
+      <div class="screen" id="screen-3">
+        <div class="app-bar">
+          <div class="app-bar-home-left"><span class="live-dot"></span>Transport · Live</div>
+          <div style="width:36px"></div>
+        </div>
+        <div class="screen-content">
+          <!-- Status card -->
+          <div class="status-card">
+            <h4>2 routes active today.</h4>
+            <p>All buses departed on time.</p>
+          </div>
+
+          <!-- Route A -->
+          <div class="bus-card">
+            <div class="bus-card-header">
+              <div>
+                <div class="bus-card-title">Route A — Koramangala · Bus KA-01</div>
+              </div>
+            </div>
+            <div class="bus-boarding">32 of 40 students boarded</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+            <div class="bus-eta">ETA school: 8:20 AM</div>
+          </div>
+
+          <!-- Route B -->
+          <div class="bus-card muted">
+            <div class="bus-card-header">
+              <div>
+                <div class="bus-card-title">Route B — Whitefield · Bus KA-02</div>
+              </div>
+            </div>
+            <div class="bus-card-sub" style="margin-bottom:8px">Departure: 7:30 AM — not yet started</div>
+            <div class="progress-bar"><div class="progress-fill empty" style="width:0%"></div></div>
+          </div>
+
+          <!-- Quick actions -->
+          <div class="section-title">Quick actions</div>
+          <div class="chips-row">
+            <span class="chip">Mark attendance</span>
+            <span class="chip">Report issue</span>
+          </div>
+        </div>
+
+        <div class="tab-bar">
+          <div class="tab-item active">
+            <i data-lucide="home" style="width:20px;height:20px"></i>
+            <span>Home</span>
+          </div>
+          <div class="tab-item">
+            <i data-lucide="map-pin" style="width:20px;height:20px"></i>
+            <span>Routes</span>
+          </div>
+          <div class="tab-item">
+            <i data-lucide="inbox" style="width:20px;height:20px"></i>
+            <span>Inbox</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /phone -->
+
+    <button class="nav-arrow" id="btn-next" onclick="navigate(1)">
+      <i data-lucide="chevron-right" style="width:20px;height:20px"></i>
+    </button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 4;
+let current = 0;
+function navigate(dir) {
+  const next = current + dir;
+  if (next < 0 || next >= TOTAL) return;
+  document.getElementById('screen-' + current).classList.remove('active');
+  current = next;
+  document.getElementById('screen-' + current).classList.add('active');
+  document.getElementById('counter').textContent = 'Screen ' + (current + 1) + ' of ' + TOTAL;
+  document.getElementById('btn-prev').disabled = current === 0;
+  document.getElementById('btn-next').disabled = current === TOTAL - 1;
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('btn-prev').disabled = true;
+  lucide.createIcons();
+});
+</script>
+</body>
+</html>

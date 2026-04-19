@@ -1,0 +1,2167 @@
+
+--- mintrix_onboarding_architecture-3.pdf ---
+MINTRIX AI  |  Onboarding Architecture   |   INTERNAL DOCUMENT 
+© 2025 Mintrix AI OPC Private Limited — Confidential Page 1 
+ 
+MINTRIX AI 
+School Operating System 
+ 
+  ONBOARDING ARCHITECTURE   
+Hierarchical Setup Pipeline — Roles, Responsibilities & Delegation Framework 
+ 
+Version 1.0  |  April 2025 
+Mintrix AI OPC Private Limited  |  Confidential — Internal Use Only 
+  
+
+--- mintrix_onboarding_architecture-3.pdf ---
+MINTRIX AI  |  Onboarding Architecture   |   INTERNAL DOCUMENT 
+© 2025 Mintrix AI OPC Private Limited — Confidential Page 2 
+1. Overview 
+The Core Principle Behind the Design 
+ 
+Mintrix AI's onboarding is not a single-actor setup process. It is a hierarchical delegation pipeline 
+where each actor sets up only what falls within their authority — and then hands off to the next 
+level. 
+ 
+The Chain Owner is a tenant governor, not a system administrator. Asking him to configure 
+departments and users across every school defeats the purpose of a multi-school SaaS 
+platform. 
+ 
+This document defines the complete setup pipeline — who does what, in what order, with what pre-
+conditions, and what gets unlocked as a result. 
+ 
+ 
+2. The Core Design Principle 
+Authority Follows Hierarchy 
+ 
+Every actor in the Mintrix hierarchy is granted setup authority proportional to their operational 
+scope. Nobody configures something outside their domain of ownership. Nobody waits for someone 
+above them to do something they could do themselves. 
+ 
+Three Rules That Drive the Design 
+ 
+• Rule 1 — Scope Bound: Each wizard is scoped to the actor's authority. A School Admin 
+cannot touch another school. A Dept Head cannot modify academic structure. 
+• Rule 2 — Trigger-Based Handoff: Completing a setup stage triggers an invite to the next 
+actor. The handoff is automatic, not manual. 
+• Rule 3 — Progress Visibility Flows Upward: Higher actors see completion progress 
+dashboards but do not participate in lower-level setup. 
+ 
+ 
+3. The Full Delegation Chain 
+Who Sets Up What & Hands Off To Whom 
+
+--- mintrix_onboarding_architecture-3.pdf ---
+MINTRIX AI  |  Onboarding Architecture   |   INTERNAL DOCUMENT 
+© 2025 Mintrix AI OPC Private Limited — Confidential Page 3 
+ 
+Actor Sets Up Hands Off To Approx Time 
+Chain Owner Chain profile, school 
+instances, Admin assignment 
+School Admin ~30 mins 
+School Admin School profile, academic 
+structure, departments, Dept 
+Head assignment 
+Department Heads 2–4 hours 
+Department 
+Head 
+Department scope, staff 
+invitations 
+Staff Members ~30 mins each 
+Staff Member Personal profile, role 
+confirmation 
+— ~5 mins each 
+ 
+The total onboarding investment for a Chain Owner across a 3-school chain is 
+approximately 30 minutes. Everything below that is distributed across Admins, Dept Heads, 
+and Staff — who collectively spend far less time than a single-actor setup would demand. 
+ 
+ 
+4. Why NOT a Single-Actor Setup 
+The Case Against Centralizing Onboarding 
+ 
+If Chain Owner Sets Up Everything If Setup is Delegated by Hierarchy 
+Single point of failure across all schools Distributed ownership — each actor owns their 
+domain 
+Chain Owner doesn't know ground-level staff Admin knows their school's people and structure 
+Onboarding becomes a multi-day project Chain Owner done in ~30 minutes 
+Any staff change requires Chain Owner action Admin handles changes autonomously 
+Does not scale beyond 2 schools Scales infinitely with the hierarchy 
+Wizard design becomes overwhelming Each wizard is scoped, simple, role-appropriate 
+ 
+ 
+5. Actor-by-Actor Setup Pipeline 
+Detailed Flows for Each Role 
+ 
+
+--- mintrix_onboarding_architecture-3.pdf ---
+MINTRIX AI  |  Onboarding Architecture   |   INTERNAL DOCUMENT 
+© 2025 Mintrix AI OPC Private Limited — Confidential Page 4 
+5.1  Chain Owner 
+ 
+The Chain Owner is the first actor in the system. Their setup is minimal by design — they configure 
+governance-level settings and delegate everything operational. 
+ 
+Steps in the Chain Owner Wizard 
+ 
+1 Chain Profile 
+Organization name, logo, billing plan, board affiliation(s), global policy settings. 
+ 
+2 
+Create Schools 
+Add each school instance: name, UDISE code, address, academic session year, board 
+type, medium of instruction. 
+ 
+3 
+Invite School Admin(s) 
+Assign at least one School Admin per school. Invite triggers immediately. Chain Owner's 
+work ends here. 
+ 
+4 
+Monitor Progress Dashboard 
+Passive view: see setup completion % per school. No action required from Chain Owner 
+unless escalated. 
+ 
+Once a School Admin accepts their invite, they own their school's setup pipeline entirely. 
+The Chain Owner does not touch anything below this point unless there is an 
+administrative exception. 
+ 
+ 
+5.2  School Admin 
+ 
+The School Admin is the most critical onboarding actor. They define the school's academic and 
+operational structure — the foundation everything else runs on. 
+ 
+Steps in the School Admin Wizard 
+ 
+1 School Profile 
+
+--- mintrix_onboarding_architecture-3.pdf ---
+MINTRIX AI  |  Onboarding Architecture   |   INTERNAL DOCUMENT 
+© 2025 Mintrix AI OPC Private Limited — Confidential Page 5 
+Confirm school name, logo, UDISE, session year, board, medium, working shifts 
+(single/double), school timings. 
+ 
+2 
+Academic Structure 
+Define Classes (e.g., Grade 1–12), Sections per class (A, B, C), Subjects per class-
+section combination. This forms the academic spine. 
+ 
+3 
+Departments 
+Create departments relevant to the school: Academic, Administration, Finance, Library, 
+Transport, etc. 
+ 
+4 
+Invite Department Heads 
+Assign a Department Head to each department. Invite triggers automatically per 
+department. Setup responsibility shifts immediately on acceptance. 
+ 
+5 
+Review & Mark Ready 
+Final review of structure. System validates completeness (minimum required fields per 
+module). School flips to 'Setup In Progress' state. 
+ 
+ 
+5.3  Department Head 
+ 
+Department Heads have a narrow, focused setup scope. They know their team and their domain. 
+This is where ground-level operational reality gets entered into the system. 
+ 
+Steps in the Department Head Wizard 
+ 
+1 
+Review Department Scope 
+System shows: department name, assigned modules, and which classes/subjects (for 
+Academic Dept Head) or functional area they own. 
+ 
+2 
+Confirm or Flag Mismatch 
+Dept Head confirms their scope or flags incorrect assignment to School Admin for 
+correction before proceeding. 
+ 
+3 Invite Staff Members 
+
+--- mintrix_onboarding_architecture-3.pdf ---
+MINTRIX AI  |  Onboarding Architecture   |   INTERNAL DOCUMENT 
+© 2025 Mintrix AI OPC Private Limited — Confidential Page 6 
+Add staff under the department — name, designation, contact. Invite link sent. For 
+Academic Dept: assign Class Teacher and Subject Teachers per class-section. 
+ 
+4 
+Done 
+Department marked 'Setup Complete'. Staff onboarding begins asynchronously across 
+all invited members. 
+ 
+ 
+5.4  Staff Member 
+ 
+Staff onboarding is intentionally minimal. The system already knows who they are and what they do 
+— they only need to confirm and personalize. 
+ 
+Steps in the Staff Onboarding Wizard 
+ 
+1 
+Profile Setup 
+Name, photo, phone number, emergency contact, preferred language. Quick 2-minute 
+form. 
+ 
+2 
+Role Confirmation 
+System displays: 'You are assigned as Class Teacher – Grade 8, Section A.' Staff 
+confirms or flags a mismatch. 
+ 
+3 
+Scope Preview 
+A brief walkthrough of what they will manage in Mintrix — their classes, subjects, or 
+functional module. Not a training flow, just an orientation screen. 
+ 
+4 
+Done — Dashboard Unlocks 
+Staff member is now active. Their personal dashboard is live. They can begin using 
+assigned modules immediately. 
+ 
+ 
+6. Data Dependency Map 
+What Must Exist Before Each Stage Can Begin 
+
+--- mintrix_onboarding_architecture-3.pdf ---
+MINTRIX AI  |  Onboarding Architecture   |   INTERNAL DOCUMENT 
+© 2025 Mintrix AI OPC Private Limited — Confidential Page 7 
+ 
+Every setup stage has hard pre-conditions. The system enforces these automatically — no actor 
+can proceed to the next stage without the required data being present. 
+ 
+Setup Stage Requires (Pre-conditions) Unlocks 
+Chain Creation Founder/Owner registration, Billing 
+plan activation 
+Ability to create Schools, Assign 
+School Admins 
+School Creation Active Chain, School name + board 
++ session year 
+School Admin invite, Academic 
+structure setup 
+Academic Structure School created, Board type 
+selected 
+Class/Section/Subject creation, 
+Dept creation 
+Department Setup Academic structure defined, School 
+Admin active 
+Department Head invite, Staff role 
+mapping 
+Staff Onboarding Department created, Dept Head 
+active, Roles defined 
+Attendance, Fee, Academic 
+modules unlock 
+Operational Mode Critical staff threshold met 
+(configurable) 
+Full platform access, Reporting, AI 
+features 
+ 
+ 
+7. Operational Mode 
+What Gets Unlocked When the School Goes Live 
+ 
+Once the system detects that a critical staff threshold has been met (configurable by School Admin 
+— e.g., all class teachers assigned, finance staff active), the school automatically transitions from 
+Setup Mode to Operational Mode. 
+ 
+Module Description 
+Attendance Marking Teachers mark daily attendance per class/section; automated 
+reports generated 
+Fee Collection Finance staff manage invoicing, payment tracking, and receipt 
+generation 
+Academic Workflows Lesson planning, homework assignment, exam scheduling, result 
+processing 
+Communication Tools Announcements, parent notifications, circular management 
+Reporting & Analytics Real-time dashboards for Admin, Dept Heads, and Chain Owner 
+AI Features AI-powered insights, anomaly detection, and academic 
+recommendations 
+
+--- mintrix_onboarding_architecture-3.pdf ---
+MINTRIX AI  |  Onboarding Architecture   |   INTERNAL DOCUMENT 
+© 2025 Mintrix AI OPC Private Limited — Confidential Page 8 
+ 
+Setup Mode and Operational Mode are not binary. Modules unlock progressively as their 
+minimum required staff and structure come online. A school does not need to be 100% 
+configured to begin using attendance, for example. 
+ 
+ 
+8. Time Investment Summary 
+What Each Actor Commits To 
+ 
+The following is an estimated time investment per actor for a typical school with 5–8 departments 
+and 50–80 staff members. 
+ 
+Actor Estimated Time Key Effort 
+Chain Owner ~30 minutes School creation, Admin assignment 
+School Admin 2 – 4 hours Academic structure, Departments, 
+Dept Head invites 
+Each Department Head ~30 minutes Staff invite, Scope confirmation 
+Each Staff Member ~5 minutes Profile, Role confirmation 
+Total (School of 70 staff) ~1 working day Distributed across all actors 
+ 
+ 
+9. Design Implications for Product 
+How This Architecture Shapes UX & Engineering 
+ 
+UX Implications 
+ 
+• Each actor gets their own onboarding wizard — no shared screens across roles. 
+• Wizards are progressive: the next step only appears when the current step is complete. 
+• Every wizard ends with a handoff action — an invite sent, a confirmation triggered. 
+• Progress dashboards are read-only for actors above the active setup stage. 
+• Role-specific scope previews are built into the onboarding wizard, not a separate training 
+module. 
+ 
+
+--- mintrix_onboarding_architecture-3.pdf ---
+MINTRIX AI  |  Onboarding Architecture   |   INTERNAL DOCUMENT 
+© 2025 Mintrix AI OPC Private Limited — Confidential Page 9 
+Engineering Implications 
+ 
+• Setup completion state must be tracked per actor per school at the database level. 
+• Invite tokens are scoped to role + school + department — not generic magic links. 
+• Module unlock logic must be event-driven — triggered by staff activation thresholds, not 
+manual Admin action. 
+• Mismatch flagging (role confirmation step) requires an async resolution workflow between 
+Staff and their Dept Head. 
+• Chain Owner progress dashboard requires aggregated view across multiple school setup 
+states. 
+ 
+ 
+10. Summary 
+The Architecture in One Paragraph 
+ 
+Mintrix AI's onboarding is a top-down delegation chain where the Chain Owner creates schools and 
+assigns Admins, the School Admin builds the academic and operational structure and assigns Dept 
+Heads, each Dept Head invites and scopes their staff, and each Staff member completes a minimal 
+personal setup. No one actor does more than their role demands. Every stage has hard data pre-
+conditions, every handoff is trigger-based, and the system unlocks progressively as each layer 
+comes online. The result is a school that goes live in approximately one working day — distributed 
+across everyone who has a stake in getting it right. 
+ 
+— End of Document — 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 1 
+ 
+MINTRIX AI 
+School Operating System 
+ 
+  ONBOARDING ARCHITECTURE   
+Complete Team Direction Document — UI/UX + Backend 
+ 
+Covers: Entity Model · Role System · Department System · Setup Modes · Chain Office · Delegation Pipeline · 
+Screen-by-Screen UX · Backend Data Model · API Design 
+ 
+Version 1.0  |  April 2025  |  For: Hiten (Design), Suryadev (Backend), Vishwam (Product) 
+Authored by: Raman Srivastava (Lala) — Founder & CEO, Mintrix AI 
+  
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 2 
+ 
+ 
+  
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 3 
+PART 1 — Context & Core Design Decisions 
+What we decided and why — the reasoning your team needs to understand 
+ 
+1. Why This Document Exists 
+This document consolidates every design and architectural decision made about Mintrix AI's 
+onboarding system. It was developed through a combination of first-principles reasoning, research 
+across Indian school management systems, and team discussion (including the Discord thread in 
+#design-mintrix between Hiten, Suryadev, and Raman). 
+ 
+Every engineer and designer on this team must read and internalize this document before writing a 
+single line of code or designing a single screen. The decisions here are final until explicitly revised 
+by Raman. 
+ 
+⚠  The onboarding system is the first thing every client experiences. If it's confusing, we 
+lose the school. If it's too rigid, we can't serve diverse school types. If it's too flexible, 
+nobody knows where to start. This document defines the exact balance. 
+ 
+2. The Core Design Decisions — Final 
+These decisions came out of the team discussion. They are not proposals — they are resolved. 
+ 
+# Decision What It Means Who It Affects 
+1 Chain Owner does 
+NOT set up 
+departments or staff 
+His job is: chain profile, add 
+schools, invite one School Admin 
+per school. That's it. 
+Design (wizard scope), 
+Backend (permission 
+boundary) 
+2 The Chain Owner 
+DOES set up his 
+own Chain Office 
+Chain-level central departments 
+(Finance HQ, HR, Compliance etc.) 
+are configured at Org level, not 
+school level. 
+Design (separate chain office 
+setup screen), Backend (Org-
+level dept model) 
+3 School Admin owns 
+everything below the 
+chain owner 
+Departments, wings, staff, roles — 
+all of it. The School Admin is the 
+primary setup actor. 
+Design (School Admin wizard), 
+Backend (Institution Admin 
+permissions) 
+4 Departments are 
+optional, not 
+mandatory 
+A flat school with no departments is 
+fully valid. All staff report directly to 
+the principal/admin. 
+Design (skip logic), Backend 
+(nullable dept_id on users) 
+5 Three setup modes: 
+Express, Guided, 
+Enterprise 
+System auto-detects which mode to 
+use based on 3 config questions 
+upfront. 
+Design (branching wizard), 
+Backend (setup_mode flag on 
+Institution) 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 4 
+# Decision What It Means Who It Affects 
+6 Roles are three-
+layered: System → 
+Functional → 
+Custom 
+Schools can rename roles freely. 
+Permissions are inherited from the 
+system layer. 
+Backend (RBAC architecture), 
+Design (role assignment UI) 
+7 Modules auto-
+activate based on 
+configuration 
+No manual toggling of modules by 
+anyone. Config answers drive 
+activation. 
+Backend (feature flag system), 
+Design (no manual module 
+config screen) 
+8 Invitation IS the 
+delegation 
+mechanism 
+The only way to delegate is to send 
+an invite. No bulk-invite in Chain 
+Owner's flow — only School Admin 
+invite. 
+Design (invite flow UI), 
+Backend (scoped invite tokens) 
+9 Setup progress 
+flows upward, not 
+downward 
+Chain Owner sees school setup 
+progress but never touches it. 
+School Admin sees dept progress 
+but not staff profiles. 
+Design (dashboard views), 
+Backend (aggregated progress 
+events) 
+10 No step permanently 
+gates the next 
+Setup is encouraged, never fully 
+blocked. Incomplete sections show 
+banners, not locks. 
+Design (progress UX), 
+Backend (soft vs hard 
+validation) 
+ 
+ 
+PART 2 — The Entity Model 
+The foundational data architecture everything else sits on 
+ 
+3. Universal Entity Tree 
+India's private K-12 market is not a monolith. A 120-student primary school run by its founder-
+principal in Varanasi, a 3-school trust chain in Lucknow, a 12-school franchise network in Delhi, and 
+a 2,000-student residential school in Dehradun are four completely different organizational realities. 
+A rigid fixed hierarchy fails all of them. 
+ 
+Mintrix uses a flexible entity tree with configurable depth. The system discovers the school's actual 
+structure and adapts — it does not force the school to conform to a pre-designed structure. 
+ 
+3.1  Entity Types 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 5 
+Entity What It Is Optional? Key Constraint 
+Organization The top-level owner. 
+Chain, Trust, Franchise 
+HQ, or sole owner. 
+No Always exists. 1 per tenant. 
+Chain Office 
+Department 
+Central departments 
+serving all schools 
+(Finance HQ, HR, IT, 
+Compliance). 
+Yes Belongs to Org, not to any school. 
+Institution 
+(School) 
+A single school / campus. 
+Always belongs to an Org. 
+No Must belong to exactly 1 Org. 
+Wing Sub-division within a 
+school (Primary, 
+Secondary, Senior). 
+Yes Parent: Institution. Child: Dept. 
+Department Functional or academic 
+grouping within a school 
+or wing. 
+Yes dept_id is nullable on users. 
+Section / Sub-
+dept 
+A subset within a 
+department. 
+Yes Rare. Used in very large schools. 
+Role A named function 
+assigned to a user. 
+No Mapped to a System Role for 
+permissions. 
+User A person in the system. No Always belongs to ≥ 1 Institution. 
+Student A learner enrolled in a 
+class-section. 
+No Separate from User model. 
+Parent / 
+Guardian 
+Linked to ≥ 1 student. No Read-only portal access by default. 
+ 
+3.2  How the Tree Adapts by School Type 
+School Profile Active Layers Inactive (Hidden) 
+Sole Owner Micro 
+School 
+Org → Institution → User Wing, Dept, Section — all 
+off 
+Single Medium Day 
+School 
+Org → Institution → Dept → User Wing, Section — off 
+School with Wings Org → Institution → Wing → Dept → User Section — off 
+Multi-School Chain Org → [Chain Office Depts] → Institution → 
+Dept → User 
+Wing (unless needed) 
+Franchise Network Org (HQ) → Org (Franchisee) → Institution 
+→ Dept → User 
+Nested Org layer (special) 
+Large Residential 
+School 
+Org → Institution → Wing → Dept → 
+Section → User 
+All layers active 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 6 
+ 
+ 
+PART 3 — The Role System 
+Three-layer RBAC that covers any school's vocabulary 
+ 
+4. Three-Layer Role Architecture 
+Every school in India has its own vocabulary. One calls the finance head 'Munim', another 'Bursar', 
+another 'Accounts Officer'. The role system must accommodate every vocabulary without breaking 
+the underlying permission structure. 
+ 
+ℹ  Layer 1 — System Roles (Hardcoded, Internal): Define the permission boundary. Never 
+visible to schools. Hardcoded in the backend. 
+ 
+◆  Layer 2 — Functional Roles (Pre-defined, Renameable): Common Indian school roles 
+pre-mapped to System Roles. Schools pick from this list. They can rename the label. 
+ 
+✓  Layer 3 — Custom Roles (School-created): The school creates any role name, maps it 
+to a Functional Role (inherits its permissions), uses their title in the UI. 
+ 
+4.1  System Roles (Backend — Never Exposed to UI) 
+System Role Permission Scope Who Gets This 
+SUPER_ADMIN Full platform, all tenants. Mintrix 
+internal only. 
+Mintrix engineering / support 
+ORG_ADMIN Full access across all schools in 
+their Org. 
+Chain Owner, Trust Chairman, 
+Franchise HQ 
+CHAIN_DEPT_ADMIN Manage one Chain Office 
+Department. 
+Chain Finance Head, Chain HR 
+Head 
+INSTITUTION_ADMIN Full access to one school. Principal, School Admin 
+WING_ADMIN Manage one wing within a school. Wing Principal, Vice Principal 
+(wing-scoped) 
+DEPT_ADMIN Manage one department. HOD, Department Head, 
+Coordinator 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 7 
+System Role Permission Scope Who Gets This 
+STAFF_FULL Full read+write on assigned 
+modules. 
+Teachers, Senior Finance Staff 
+STAFF_LIMITED Read+write on specific assigned 
+functions only. 
+Clerks, Lab Assistants 
+STAFF_READONLY View only. No data entry. Auditors, Parent Liaison 
+PARENT Child's data only. Scoped to their 
+enrolled student(s). 
+All parents 
+STUDENT Own academic data only. Students Class 6+ 
+ 
+4.2  Functional Roles Library (17 Pre-defined, All Renameable) 
+Functional Role Default 
+Label 
+System Role Dept 
+Context 
+Custom Name 
+Examples 
+PRINCIPAL Principal / 
+Head of 
+School 
+INSTITUTION_ADMI
+N 
+All Director, 
+Headmistress, 
+Sanchaalak 
+VICE_PRINCIPAL Vice 
+Principal 
+INSTITUTION_ADMI
+N 
+All Deputy Head, 
+Upa-
+Pradhanacharya 
+ACADEMIC_COORD Academic 
+Coordinator 
+DEPT_ADMIN Academic HOD, Academic 
+Director, Shiksha 
+Nirdesak 
+CLASS_TEACHER Class 
+Teacher 
+STAFF_FULL Academic Form Teacher, 
+Kaksha 
+Adhyapak 
+SUBJECT_TEACHER Subject 
+Teacher 
+STAFF_FULL Academic Lecturer, Visiting 
+Faculty 
+FINANCE_HEAD Finance 
+Head 
+DEPT_ADMIN Finance Accountant, 
+Bursar, Munim, 
+CFO 
+FEE_COLLECTOR Fee 
+Collector 
+STAFF_FULL Finance Cashier, Fee 
+Clerk, 
+Sangrahakarta 
+ADMISSIONS_OFFICER Admissions 
+Officer 
+STAFF_FULL Admission
+s 
+Counselor, 
+Enrollment 
+Manager 
+LIBRARIAN Librarian STAFF_FULL Library Pustakadhyaksh
+a 
+SPORTS_TEACHER PTI / Sports 
+Teacher 
+STAFF_FULL Sports Coach, Krida 
+Adhyapak, NCC 
+Officer 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 8 
+Functional Role Default 
+Label 
+System Role Dept 
+Context 
+Custom Name 
+Examples 
+TRANSPORT_MANAGE
+R 
+Transport 
+Incharge 
+DEPT_ADMIN Transport Fleet Manager 
+HOSTEL_WARDEN Hostel 
+Warden 
+DEPT_ADMIN Hostel Matron, House 
+Parent, 
+Housemaster 
+MEDICAL_OFFICER Medical 
+Officer 
+STAFF_FULL Medical School Doctor, 
+Nurse, Infirmary 
+Head 
+LAB_ASSISTANT Lab 
+Assistant 
+STAFF_LIMITED Academic Lab Technician, 
+Prayogshala 
+Sahayak 
+IT_ADMIN IT 
+Administrato
+r 
+STAFF_FULL IT Computer 
+Teacher, Tech 
+Admin 
+RECEPTIONIST Receptionist STAFF_LIMITED Admin Front Office, 
+Swagat 
+Karmachari 
+OFFICE_STAFF Office Staff / 
+Peon 
+STAFF_READONLY Admin Attendant, 
+Karyalay 
+Sahayak 
+ 
+ 
+PART 4 — The Department System 
+Chain Office + School Departments — Two completely separate layers 
+ 
+5. Chain Office Departments (Org Level) 
+⚠  Critical distinction: Chain Office Departments belong to the Organization, not to any 
+school. A Finance Head at the chain office sees consolidated data across all schools. A 
+Finance Head inside a school sees only that school's data. These are different people, 
+different roles, different permission scopes. 
+ 
+The Chain Owner has his own central office team — a HQ layer that sits above all schools and 
+serves all of them. This is set up during the Chain Owner's onboarding wizard, completely 
+separately from any school setup. 
+ 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 9 
+Chain Office 
+Dept 
+Role Examples Data Access Modules 
+Central Academic Chief Academic 
+Officer, Curriculum 
+Head 
+All schools' academic 
+performance, exam 
+results, curriculum 
+compliance 
+Academic Analytics, 
+Curriculum Builder, 
+Board Compliance 
+Central Finance Group CFO, Accounts 
+Manager, Auditor 
+Consolidated fee 
+reports, payroll across 
+all schools, audit logs 
+Group P&L, Fee 
+Consolidation, Payroll, 
+Audit Trail 
+Central HR HR Manager, 
+Recruitment Head 
+Staff records across all 
+schools, ESOP 
+administration, policy 
+enforcement 
+Staff Directory, ESOP 
+Ledger, Hiring Pipeline 
+Central IT / Tech CTO, IT Support Head Platform 
+administration, device 
+inventory, helpdesk 
+Platform Config, Device 
+Mgmt, IT Helpdesk 
+Central 
+Admissions 
+Group Admissions 
+Head 
+Inquiry pipeline, 
+enrollment trends 
+across all schools 
+Group CRM, Lead 
+Analytics, Enrollment 
+Dashboard 
+Compliance & 
+Legal 
+Compliance Officer UDISE+, RTE, board 
+affiliation status for all 
+schools 
+Compliance Checklist, 
+Document Vault, 
+Regulatory Alerts 
+Central Marketing Brand Manager School branding, 
+communications 
+across the chain 
+Brand Asset Library, 
+Communication 
+Templates 
+ 
+6. School-Level Departments (Institution Level) 
+These are created and managed by the School Admin. They are entirely within the school's scope. 
+The Chain Owner never creates or modifies these. 
+ 
+Category Standard 
+Departments 
+Applicable To Modules It Unlocks 
+Academic Teaching, 
+Curriculum, 
+Examination, Special 
+Education 
+All schools Timetable, Attendance, Lesson 
+Plans, Exams, Results 
+Administration General Admin, HR, 
+Admissions, Front 
+Office 
+All schools Staff Records, Admissions, 
+Circulars, HR 
+Finance Accounts, Fee 
+Collection, Payroll 
+All schools Fee Mgmt, Receipts, Ledger, 
+Payroll 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 10 
+Category Standard 
+Departments 
+Applicable To Modules It Unlocks 
+Student 
+Welfare 
+Counseling, 
+Discipline, Co-
+Curricular, Student 
+Council 
+Medium+ schools Behavior Tracking, Events, Clubs 
+Library Library All schools Book Catalog, Issue/Return 
+Sports & 
+Physical 
+Sports, PE, NCC, 
+Scouts 
+Most schools Practice Schedules, Tournament 
+Mgmt 
+Transport Bus Management Day schools with 
+transport 
+Route Mgmt, Vehicle Records, 
+Driver Logs 
+Residential Hostel, Dormitory, 
+House System 
+Boarding schools 
+only 
+Room Allotment, Leave Mgmt, Mess 
+Records 
+Medical Infirmary, Health 
+Centre 
+Boarding + large 
+day schools 
+Health Records, Medication Logs 
+Vocational Skill Development, 
+Vocational Training 
+Some CBSE/state 
+schools 
+Course Mgmt, Certification Tracking 
+ 
+ℹ  Department Rules: (1) Departments are optional — a flat school is fully valid. (2) A dept 
+can exist without a Head — staff in it report to Admin. (3) Staff can belong to multiple 
+departments. (4) All dept names are renameable. (5) Depts can be deactivated, not deleted 
+— data is always retained. 
+ 
+ 
+PART 5 — Setup Modes & Delegation Pipeline 
+The complete flow from Chain Owner to Staff Member going live 
+ 
+7. The Three Setup Modes 
+Three configuration questions at the start of onboarding determine everything. The system routes to 
+the correct mode automatically. 
+ 
+→  Question 1: Is this a single school or part of a chain/network?  |  Question 2: Does the 
+school have formal departments with dedicated heads?  |  Question 3: Does the school 
+have residential/boarding operations? 
+ 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 11 
+MODE A — Express Setup  (Flat / Micro School) 
+For: Sole owner-operator, single school, no departments, <150 students. Done in under 40 minutes. 
+ 
+1 School Profile 
+Name, board, session year, logo, medium, contact details. 
+ 
+2 Academic Structure 
+Classes, Sections. Subjects optional at this stage. 
+ 
+3 Staff Import 
+Bulk CSV import or add manually. All staff report directly to owner/principal. 
+ 
+4 Assign Roles 
+Pick a functional role for each staff member. Done. 
+ 
+5 School is Live 
+Dashboard activates. All core modules ready. 
+ 
+✓  No delegation. No department wizard. No dept head invites. Owner is the only actor. 
+This is intentional — do not force Express Mode users through Guided Mode screens. 
+ 
+MODE B — Guided Setup  (Single School, Functional Structure) 
+For: Single school with 1–6 departments, 20–150 staff, standard day school or day+boarding. 
+ 
+1 School Profile 
+Complete profile with all operational parameters including boarding flag, transport flag. 
+ 
+2 Academic Structure 
+Classes, Sections, Subjects, Streams (if XI–XII). 
+ 
+3 Department Setup 
+Select from dept library. Rename as needed. Create custom depts. This step is skippable. 
+ 
+4 Invite School Admin(s) 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 12 
+If the setup actor IS the admin, this is skipped. Otherwise, invite co-admins. 
+ 
+5 Dept Head Invites 
+Assign a Head per dept. Send invite. If no Head assigned, Admin manages that dept. 
+ 
+6 Staff Setup (Dept Head does this) 
+Each Dept Head logs in → invites staff → assigns roles. 
+ 
+7 Staff Onboarding (Staff does this) 
+Each staff completes profile + confirms role. 5 minutes per person. 
+ 
+8 School is Live 
+Modules activate progressively as staff threshold is met per module. 
+ 
+MODE C — Enterprise Setup  (Chain / Network) 
+For: Multi-school chains, franchise networks, trust-governed multi-campus institutions. 
+ 
+1 Organization Profile 
+Legal entity name, type (Pvt Ltd / Trust / OPC / Franchise HQ), branding, global policies. 
+ 
+2 Chain Office Setup (OPTIONAL but recommended) 
+Create chain-level departments. Invite chain office staff. 
+ 
+3 Add Schools 
+Add each school instance: name, UDISE, city, board, operational model 
+(Day/Boarding/Hybrid). 
+ 
+4 Invite School Admin (1 per school) 
+This is the ONLY invitation the Chain Owner sends. The invite IS the delegation. 
+ 
+5 School Admin takes over (per school) 
+Each School Admin runs Guided Mode setup for their school independently. 
+ 
+6 Chain Dashboard Live 
+Chain Owner sees setup progress per school. Read-only. No intervention needed. 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 13 
+ 
+⚠  The Chain Owner's active involvement ends at Step 4. Everything after that is 
+automated (progress tracking) or delegated (school-level setup). This is the correct design 
+— do not add more steps to the chain owner flow. 
+ 
+8. Complete Delegation Matrix 
+Setup Action Express Mode Guided Mode Enterprise Mode 
+Org / Chain Profile Owner (self) N/A Chain Owner 
+Chain Office 
+Departments 
+N/A N/A Chain Owner (optional) 
+Chain Office Staff N/A N/A Chain Owner 
+School Profile Owner (self) School Admin School Admin (per 
+school) 
+Academic Structure Owner (self) School Admin School Admin (per 
+school) 
+Wing Setup N/A School Admin (if 
+applicable) 
+School Admin (per 
+school) 
+Department Creation N/A (no depts) School Admin School Admin (per 
+school) 
+Dept Head Assignment N/A School Admin School Admin (per 
+school) 
+Staff Invitation Owner (self) Dept Head (or 
+Admin) 
+Dept Head (per dept) 
+Role Assignment Owner (self) Dept Head Dept Head 
+Staff Profile Completion Each staff (self) Each staff (self) Each staff (self) 
+Module Activation System (auto) System (auto) System (auto) 
+Global Policy Config N/A N/A Chain Owner only 
+Compliance Setup Owner (self) School Admin Compliance Dept (chain) 
++ School Admin 
+ 
+ 
+PART 6 — UI/UX Direction (For Hiten) 
+Screen-by-screen design specs, UX principles, and design decisions 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 14 
+ 
+9. UX Principles (Non-Negotiable) 
+P1 — Every wizard is role-scoped 
+A Chain Owner never sees a staff assignment screen. A Dept Head never sees fee structure 
+configuration. A Staff member never sees department creation. Each actor's onboarding wizard is 
+scoped exclusively to their authority. If a screen could confuse an actor, it doesn't exist in their flow. 
+P2 — Progressive disclosure, not feature dumping 
+Advanced options (wings, house systems, compliance fields, custom roles) are hidden behind 
+'Advanced Settings' toggles. The default view shows only what 90% of schools need. The other 
+10% expand advanced options. This must be implemented in Figma with collapsed/expanded 
+states — not two separate screens. 
+P3 — Skip anything, complete later 
+Every optional setup step has a clearly visible 'Skip for now' option. Skipped steps show as 
+incomplete in the dashboard but never block usage of ready modules. The CTA for skipped steps is 
+'Complete Setup' — always accessible from the dashboard, never intrusive. 
+P4 — Import over manual entry 
+Every list (staff, subjects, classes, departments) must offer CSV/Excel import as the primary action. 
+Manual entry is the secondary fallback. Import errors must be shown inline in a review screen 
+before data is saved — never silently skipped. 
+P5 — Progress is visible upward, not downward 
+Chain Owner sees school-level setup progress (X% complete). School Admin sees dept-level setup 
+progress. Dept Heads see staff completion. Staff see only their own profile status. No actor sees 
+data below their level in the hierarchy — only aggregate progress. 
+P6 — Invitation IS the delegation UI 
+The invite screen is not a secondary feature — it IS the handoff mechanism. When the Chain 
+Owner sends a School Admin invite, the UI must make the delegation feel intentional and complete: 
+'You've handed off setup for [School Name] to [Name]. You'll be notified when they're done.' This is 
+a moment, not a form field. 
+P7 — Mismatch resolution, not hard blocking 
+When a staff member flags an incorrect role assignment (wrong class, wrong department), the 
+system creates a resolution task for their Dept Head or Admin — it does not block the staff 
+member's dashboard access. Resolution tasks show in the Admin's task queue. 
+ 
+10. Screen-by-Screen UX Spec 
+10.1  Chain Owner Flow (Enterprise Mode) 
+ 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 15 
+Screen Purpose Key UI Elements Design Notes 
+Chain Owner 
+Login / 
+Register 
+First entry point. If 
+invited by Mintrix, 
+pre-fills some 
+fields. 
+Email, Password, OTP 
+verification 
+Keep it standard. No friction 
+here. 
+Welcome + 
+Mode 
+Detection 
+3 config questions 
+that determine 
+setup mode. 
+3 binary toggle questions 
+(single/chain, depts 
+yes/no, boarding yes/no) 
+Critical screen. Design choices 
+here branch the entire 
+experience. Not a form — 
+make it feel like a 
+conversation. 
+Organization 
+Profile 
+Chain name, legal 
+type, logo, primary 
+board, session 
+year. 
+Text fields, logo upload, 
+dropdown for legal entity 
+type 
+One screen. Max 6 fields. No 
+overwhelming. 
+Chain Office 
+Setup 
+(Optional) 
+Create central 
+departments. 
+Invite chain staff. 
+Dept library card grid, 
+'Add Custom Dept' 
+button, invite field per 
+dept 
+Clearly labeled 'Chain Office 
+— Not a School'. Skippable 
+with one click. 
+Add Schools Add school 
+instances one by 
+one or bulk CSV. 
+School card with: name, 
+UDISE, city, board, 
+operational model toggle 
+Each school card shows as a 
+tile. Operational model 
+(Day/Boarding) is a visible tag 
+on the card. 
+Invite School 
+Admin 
+Per school — 
+assign and send 
+invite to School 
+Admin. 
+Name field, email field, 
+role auto-set to 'School 
+Admin', Send Invite CTA 
+This screen should feel final. 
+'You're handing this school off 
+to [Name].' Add a confirmation 
+state after sending. 
+Chain 
+Dashboard 
+Progress view. 
+Read-only. 
+School cards with setup 
+% bar, status badge (Not 
+Started / In Progress / 
+Active), last activity 
+timestamp 
+This is the Chain Owner's 
+operational home. Setup 
+progress is one section — the 
+rest is live analytics once 
+schools go live. 
+ 
+10.2  School Admin Flow 
+ 
+Screen Purpose Key UI Elements Design Notes 
+Invite 
+Acceptance + 
+Login 
+School Admin accepts 
+invite, sets password, 
+confirms their school. 
+Invite token pre-fills 
+school name and their 
+role. Password set 
+here. 
+Show: 'You've been 
+assigned as School Admin 
+for [School Name] by 
+[Chain Owner Name].' 
+Welcoming, not sterile. 
+School Profile 
+Setup 
+Confirm and complete 
+school details. 
+School name (pre-
+filled), logo, shifts, 
+medium, affiliation 
+year, principal name 
+Pre-fill what the Chain 
+Owner already entered. 
+Admin only fills gaps. 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 16 
+Screen Purpose Key UI Elements Design Notes 
+Academic 
+Structure 
+Define Classes, Sections, 
+Subjects. 
+3-column layout: 
+Classes list → click to 
+expand Sections → 
+click to expand 
+Subjects. Bulk add 
+rows. 
+This is the most complex 
+screen in the entire 
+onboarding. Needs a 
+spreadsheet-like grid view 
+for bulk entry, not a form. 
+CSV import is primary 
+CTA. 
+Wing Setup 
+(Advanced) 
+Optional. Split school into 
+Primary/Secondary/Senior 
+wings. 
+Toggle: 'Does your 
+school have distinct 
+wings?' → if Yes, wing 
+builder appears. 
+Hidden behind Advanced 
+toggle. Wing builder is a 
+simple drag-assign of 
+class ranges to wing 
+names. 
+Department 
+Setup 
+Create and configure 
+departments. 
+Dept library card grid 
+(pre-built options) + 
+'Create Custom Dept'. 
+Each dept card: dept 
+name, head name 
+(optional), modules it 
+unlocks. 
+Use card-based selection, 
+not a form. Schools see: 
+'Select the departments 
+your school operates.' 
+Checkboxes on cards. 
+Selected = configured. 
+Dept Head 
+Assignment 
+Assign a head to each 
+created dept. 
+Per-dept: Name field, 
+Email field, 'Invite as 
+Head' CTA. Skip 
+toggle per dept. 
+If skipped: 'You'll manage 
+this department directly.' 
+— no warning, no friction. 
+Review + Go 
+Live 
+Summary of all setup 
+choices before activation. 
+Checklist: School 
+Profile ✓ / Academic 
+Structure ✓ / 
+Departments (3 of 4 
+configured) / etc. 
+Show completion % per 
+section. Go Live CTA is 
+prominent. Incomplete 
+sections show 'Complete 
+Later' link, not a warning. 
+Setup 
+Progress 
+Dashboard 
+Post-setup home for 
+Admin during onboarding 
+phase. 
+Dept setup completion 
+cards, staff onboarding 
+%, module activation 
+status 
+Once setup is complete, 
+this transitions into the full 
+operational dashboard. 
+ 
+10.3  Department Head Flow 
+ 
+Screen Purpose Key UI Elements Design Notes 
+Invite 
+Acceptance 
+Dept Head 
+accepts invite, 
+sees their dept 
+scope. 
+Pre-filled: Department 
+name, modules assigned, 
+classes/subjects 
+(academic dept) or 
+functional area 
+First screen after login should 
+answer: 'What is my job here?' 
+— show scope clearly. 
+Scope 
+Confirmation / 
+Flag 
+Confirm or flag 
+incorrect 
+assignment. 
+Confirm button + 
+'Something looks wrong' 
+Mismatch form: text field 
+describing the issue, 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 17 
+Screen Purpose Key UI Elements Design Notes 
+link that opens a 
+mismatch form 
+submitted to School Admin as 
+a task. 
+Staff Invitation Add staff to the 
+department. 
+Table: Name | Email | 
+Functional Role 
+dropdown | Invite button. 
+Bulk CSV import CTA at 
+top. 
+Role dropdown shows only 
+roles relevant to this dept. 
+Academic dept: teachers. 
+Finance dept: accountants, 
+cashiers. Etc. 
+Staff 
+Assignment 
+(Academic) 
+Assign Class 
+Teacher and 
+Subject Teachers 
+to classes. 
+Class-Section grid. Drag-
+and-drop teacher 
+assignment. Or 
+dropdown per cell. 
+This is the most important 
+screen for Academic Dept 
+Head. It must be a visual grid 
+— not a list of forms. 
+Dept Setup 
+Complete 
+Confirmation that 
+dept is ready. 
+Completion badge, count 
+of staff invited, pending 
+accepts count, 'Remind 
+All' CTA 
+Shows: 'X of Y staff have 
+accepted their invite.' Remind 
+button sends reminder to 
+pending. 
+ 
+10.4  Staff Onboarding Flow 
+ 
+Screen Purpose Key UI Elements Design Notes 
+Invite 
+Acceptance 
+Staff sees their 
+assigned role and 
+school. 
+Pre-filled: School name, 
+Department, Role title, 
+Who invited them 
+Show: 'You've been invited by 
+[Dept Head Name] to join 
+[School Name] as [Role].' 
+Profile Setup Name, photo, 
+contact, 
+emergency 
+contact, preferred 
+language. 
+Photo upload, 6 fields 
+max 
+Keep this under 2 minutes. No 
+unnecessary fields. 
+Role 
+Confirmation 
+Confirm what the 
+system says they'll 
+do. 
+Show: 'You are assigned 
+as [Class Teacher — 
+Grade 8, Section A]'. Two 
+CTAs: 'This is correct' / 
+'Something's wrong' 
+This screen catches 
+assignment errors before they 
+become operational problems. 
+Scope Preview Brief walkthrough 
+of their dashboard. 
+3–4 animated cards 
+showing what modules 
+they have access to 
+Not a training flow. 30 
+seconds. Makes them feel 
+ready, not overwhelmed. 
+Dashboard 
+Live 
+Their operational 
+home is activated. 
+Full dashboard with their 
+modules 
+No more onboarding screens 
+after this. Done. 
+ 
+11. Setup Progress UX States 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 18 
+State Display Label Color Badge 
+Icon 
+Behavior 
+NOT_STARTED Awaiting Action Gray ⏳ Invite sent but not accepted. 
+Show 'Resend Invite' option. 
+IN_PROGRESS X% Complete Amber ◐ Setup wizard opened. Some 
+steps done. Show % progress 
+bar. 
+MIN_COMPLETE Active Green ✓ Mandatory steps done. Module 
+is operational. Optional steps 
+shown as suggestions. 
+FULLY_COMPLETE Fully 
+Configured 
+Blue ★ All steps including optional ones 
+done. 
+FLAGGED Needs 
+Attention 
+Red ⚠ Mismatch flagged by actor. 
+Shows resolution task link. 
+SKIPPED Setup Pending Light 
+Gray 
+→ Actor chose to skip. Accessible 
+from dashboard anytime. 
+ 
+ 
+PART 7 — Backend Direction (For Suryadev) 
+Data models, API design, permission logic, and system architecture 
+ 
+12. Core Data Models 
+All models are for Django 5.2 LTS with PostgreSQL + Row Level Security. Use UUID primary keys 
+throughout. 
+ 
+12.1  Organization Model 
+class Organization(models.Model): 
+    id            = models.UUIDField(primary_key=True, default=uuid.uuid4) 
+    name          = models.CharField(max_length=255) 
+    legal_type    = models.CharField(choices=LEGAL_TYPES)  # 
+OPC/TRUST/PVT_LTD/SOCIETY/FRANCHISE_HQ 
+    slug          = models.SlugField(unique=True) 
+    logo_url      = models.URLField(null=True, blank=True) 
+    setup_mode    = models.CharField(choices=SETUP_MODES)  # EXPRESS/GUIDED/ENTERPRISE 
+    billing_plan  = models.ForeignKey('BillingPlan', on_delete=models.PROTECT) 
+    global_policies = models.JSONField(default=dict)  # brand_color, 
+curriculum_standards, etc. 
+    created_at    = models.DateTimeField(auto_now_add=True) 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 19 
+    is_active     = models.BooleanField(default=True) 
+ 
+12.2  Institution (School) Model 
+class Institution(models.Model): 
+    id              = models.UUIDField(primary_key=True, default=uuid.uuid4) 
+    org             = models.ForeignKey(Organization, on_delete=models.CASCADE) 
+    name            = models.CharField(max_length=255) 
+    udise_code      = models.CharField(max_length=20, null=True) 
+    board           = models.CharField(choices=BOARD_TYPES)  # 
+CBSE/ICSE/IB/CAMBRIDGE/STATE/NONE 
+    medium          = models.CharField(choices=MEDIUM_TYPES) 
+    operational_model = 
+models.CharField(choices=['DAY','DAY_BOARDING','FULL_RESIDENTIAL','ONLINE','MULTI_SHIFT']
+) 
+    session_start_month = models.IntegerField()  # 4=April, 7=July, 1=January 
+    has_transport   = models.BooleanField(default=False) 
+    has_library     = models.BooleanField(default=False) 
+    has_medical     = models.BooleanField(default=False) 
+    has_house_system = models.BooleanField(default=False) 
+    setup_mode      = models.CharField(choices=SETUP_MODES) 
+    setup_status    = models.CharField(choices=SETUP_STATES, default='NOT_STARTED') 
+    setup_completion_pct = models.IntegerField(default=0) 
+    city            = models.CharField(max_length=100) 
+    state           = models.CharField(max_length=100) 
+    is_active       = models.BooleanField(default=True) 
+ 
+12.3  Department Model 
+class Department(models.Model): 
+    id              = models.UUIDField(primary_key=True, default=uuid.uuid4) 
+    # Scope: belongs to Org (chain office) OR Institution (school dept) 
+    org             = models.ForeignKey(Organization, null=True, blank=True, 
+on_delete=models.CASCADE) 
+    institution     = models.ForeignKey(Institution, null=True, blank=True, 
+on_delete=models.CASCADE) 
+    wing            = models.ForeignKey('Wing', null=True, blank=True, 
+on_delete=models.SET_NULL) 
+    name            = models.CharField(max_length=255)  # School's custom label 
+    dept_type       = models.CharField(choices=DEPT_TYPES)  # 
+ACADEMIC/FINANCE/HOSTEL/etc. 
+    is_chain_office = models.BooleanField(default=False)  # True = Chain Office Dept 
+    head_user       = models.ForeignKey('User', null=True, blank=True, 
+on_delete=models.SET_NULL) 
+    is_active       = models.BooleanField(default=True) 
+ 
+    class Meta: 
+        constraints = [ 
+            # Dept belongs to EITHER org OR institution, not both 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 20 
+            CheckConstraint(check=(Q(org__isnull=False) ^ Q(institution__isnull=False))) 
+        ] 
+ 
+12.4  User & Role Model 
+class User(AbstractBaseUser): 
+    id          = models.UUIDField(primary_key=True, default=uuid.uuid4) 
+    email       = models.EmailField(unique=True) 
+    phone       = models.CharField(max_length=15, null=True) 
+    full_name   = models.CharField(max_length=255) 
+    photo_url   = models.URLField(null=True, blank=True) 
+    is_active   = models.BooleanField(default=True) 
+    created_at  = models.DateTimeField(auto_now_add=True) 
+ 
+class UserInstitutionRole(models.Model): 
+    # A user can have different roles in different institutions 
+    user            = models.ForeignKey(User, on_delete=models.CASCADE) 
+    institution     = models.ForeignKey(Institution, null=True, blank=True, 
+on_delete=models.CASCADE) 
+    org             = models.ForeignKey(Organization, null=True, blank=True, 
+on_delete=models.CASCADE) 
+    department      = models.ForeignKey(Department, null=True, blank=True, 
+on_delete=models.SET_NULL) 
+    system_role     = models.CharField(choices=SYSTEM_ROLES)  # The permission layer 
+    functional_role = models.CharField(choices=FUNCTIONAL_ROLES)  # The display layer 
+    custom_role_label = models.CharField(max_length=100, null=True)  # School's custom 
+name 
+    is_primary      = models.BooleanField(default=False)  # Primary role for this user 
+ 
+12.5  Invite Model 
+class Invite(models.Model): 
+    id              = models.UUIDField(primary_key=True, default=uuid.uuid4) 
+    token           = models.CharField(max_length=64, unique=True)  # cryptographically 
+random 
+    invited_by      = models.ForeignKey(User, on_delete=models.CASCADE) 
+    email           = models.EmailField() 
+    target_org      = models.ForeignKey(Organization, null=True, blank=True, 
+on_delete=models.CASCADE) 
+    target_institution = models.ForeignKey(Institution, null=True, blank=True, 
+on_delete=models.CASCADE) 
+    target_department  = models.ForeignKey(Department, null=True, blank=True, 
+on_delete=models.SET_NULL) 
+    system_role     = models.CharField(choices=SYSTEM_ROLES) 
+    functional_role = models.CharField(choices=FUNCTIONAL_ROLES) 
+    status          = 
+models.CharField(choices=['PENDING','ACCEPTED','EXPIRED','CANCELLED']) 
+    expires_at      = models.DateTimeField()  # 7 days default 
+    accepted_at     = models.DateTimeField(null=True) 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 21 
+ 
+⚠  Invite tokens are scoped. A School Admin invite token is bound to a specific 
+institution_id. It cannot be used to access any other school. The token scope is validated 
+server-side on acceptance — not just on send. 
+ 
+12.6  Setup Progress Tracking Model 
+class SetupProgress(models.Model): 
+    institution     = models.ForeignKey(Institution, on_delete=models.CASCADE) 
+    step_key        = models.CharField(max_length=100)  # 'school_profile', 
+'academic_structure', etc. 
+    status          = models.CharField(choices=SETUP_STATES) 
+    completed_by    = models.ForeignKey(User, null=True, on_delete=models.SET_NULL) 
+    completed_at    = models.DateTimeField(null=True) 
+    is_mandatory    = models.BooleanField(default=True) 
+    skipped         = models.BooleanField(default=False) 
+ 
+    class Meta: 
+        unique_together = ['institution', 'step_key'] 
+ 
+13. Permission Logic (RBAC Implementation) 
+13.1  Permission Check Flow 
+• Every API request passes through permission middleware that resolves the requesting user's 
+effective system role for the target resource. 
+• Permission check order: (1) Is user SUPER_ADMIN? → full access. (2) Does user have 
+ORG_ADMIN for this org? → full org access. (3) Does user have INSTITUTION_ADMIN for this 
+institution? → full institution access. (4) Does user have DEPT_ADMIN for this department? → 
+dept access. (5) Does user have STAFF_* for this institution? → module-level access. (6) Deny. 
+• Users can have multiple UserInstitutionRole rows — one per institution they belong to. 
+Permission check always resolves the highest role applicable to the target resource. 
+• RLS (Row Level Security) at the PostgreSQL level enforces institution_id isolation. A query from 
+an Institution Admin can never return rows from another institution, even if the application layer 
+has a bug. 
+ 
+13.2  Cross-School Access Rules 
+Role Can Access Cannot Access 
+ORG_ADMIN All institutions in their org. 
+Chain office depts. 
+Consolidated reports. 
+Other orgs. Mintrix platform config. 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 22 
+Role Can Access Cannot Access 
+CHAIN_DEPT_ADMIN Data relevant to their chain 
+dept across all schools (read). 
+Individual school configurations. Other 
+chain depts. 
+INSTITUTION_ADMIN Everything in their institution. Other schools in the chain. Chain office 
+data. 
+DEPT_ADMIN Their department. Staff in their 
+dept. Modules assigned to 
+dept. 
+Other departments in same school. 
+School-level config. 
+STAFF_FULL Their assigned modules and 
+classes. 
+Other teachers' classes. Finance data 
+(unless assigned). 
+PARENT Their child's records only. Any other student. School admin data. 
+ 
+14. API Design 
+All APIs are built on Django Ninja with automatic OpenAPI docs. Use JWT tokens with institution_id 
+and org_id embedded in the token payload for fast permission resolution. 
+ 
+14.1  Onboarding API Endpoints 
+Method Endpoint Purpose Auth Required 
+POST /api/onboarding/detect-mode/ Accepts 3 config 
+questions, returns 
+setup_mode enum. 
+None (pre-auth) 
+POST /api/orgs/ Create organization. 
+Returns org_id. 
+SUPER_ADMIN 
+POST /api/orgs/{org_id}/institutions/ Add school to org. ORG_ADMIN 
+POST /api/institutions/{id}/setup/profile/ Save school profile 
+config. 
+INSTITUTION_ADMIN 
+POST /api/institutions/{id}/setup/academic-
+structure/ 
+Bulk create 
+classes/sections/subjects. 
+INSTITUTION_ADMIN 
+POST /api/institutions/{id}/departments/ Create a department 
+(school-level). 
+INSTITUTION_ADMIN 
+POST /api/orgs/{id}/departments/ Create a chain office 
+department. 
+ORG_ADMIN 
+POST /api/invites/ Send invite. Returns 
+invite token. 
+ORG_ADMIN / 
+INSTITUTION_ADMIN 
+/ DEPT_ADMIN 
+GET /api/invites/{token}/validate/ Validate token, return 
+invite metadata. 
+None (pre-auth) 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 23 
+Method Endpoint Purpose Auth Required 
+POST /api/invites/{token}/accept/ Accept invite, create user 
++ UserInstitutionRole. 
+None (pre-auth) 
+GET /api/institutions/{id}/setup/progress/ Get full setup checklist 
+with status per step. 
+INSTITUTION_ADMIN 
+GET /api/orgs/{id}/setup/progress/ Chain-level: get setup % 
+per school. 
+ORG_ADMIN 
+PATCH /api/setup/steps/{step_key}/ Mark a step complete / 
+skip. 
+INSTITUTION_ADMIN 
+ 
+14.2  Module Auto-Activation Logic 
+Module activation is event-driven. When a school's configuration changes, the 
+ModuleActivationService re-evaluates which modules should be active and updates the feature flag 
+state. 
+ 
+# ModuleActivationService — runs on every institution config save 
+def evaluate_module_activation(institution: Institution): 
+    flags = {} 
+    flags['attendance']    = True  # always on 
+    flags['fee_mgmt']      = True  # always on 
+    flags['timetable']     = True  # always on 
+    flags['library']       = institution.has_library 
+    flags['transport']     = institution.has_transport 
+    flags['hostel']        = institution.operational_model in 
+['DAY_BOARDING','FULL_RESIDENTIAL'] 
+    flags['mess']          = institution.operational_model == 'FULL_RESIDENTIAL' 
+    flags['medical']       = institution.has_medical 
+    flags['house_system']  = institution.has_house_system 
+    flags['multi_shift']   = institution.operational_model == 'MULTI_SHIFT' 
+    InstitutionFeatureFlag.objects.filter(institution=institution).delete() 
+    InstitutionFeatureFlag.objects.bulk_create([ 
+        InstitutionFeatureFlag(institution=institution, flag=k, is_active=v) 
+        for k, v in flags.items() 
+    ]) 
+ 
+⚠  Suryadev: Never use if/else chains in view logic to check if a module is active. Always 
+go through InstitutionFeatureFlag. This is the single source of truth for module state. Front-
+end reads module state from the institution's feature flags endpoint — it never computes 
+module availability locally. 
+ 
+15. Background Tasks & Events 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 24 
+Use Django-Q2 for all background tasks. These are the key async tasks triggered during 
+onboarding: 
+ 
+Task Trigger Queue Retry Policy 
+send_invite_email POST /api/invites/ email_queue 3 retries, 5 min 
+backoff 
+send_invite_reminder Manual 'Remind All' 
+CTA or 3-day auto 
+reminder 
+email_queue 2 retries 
+recalculate_setup_progress Any SetupProgress 
+row updated 
+setup_queue 1 retry 
+evaluate_module_activation Institution config 
+saved 
+config_queue 2 retries, 
+immediate 
+notify_org_admin_school_live Institution 
+setup_status → 
+ACTIVE 
+notification_queue 3 retries 
+invite_expiry_check Scheduled: runs 
+daily at 2 AM 
+scheduled_queue No retry — 
+idempotent 
+setup_completion_summary_email Institution reaches 
+MIN_COMPLETE 
+email_queue 2 retries 
+ 
+ 
+PART 8 — Special Scenarios & Edge Cases 
+Every non-standard school configuration the system must handle 
+ 
+16. Edge Case Handling 
+Scenario The Problem How Mintrix Handles It 
+Owner IS the 
+Principal — no 
+separation 
+Express Mode forces 
+them to create a 'School 
+Admin' account just for 
+the wizard. 
+Express Mode skips the School Admin invite 
+entirely. Owner sets up everything. Single account 
+= ORG_ADMIN + INSTITUTION_ADMIN roles 
+simultaneously. 
+School with no 
+formal 
+departments 
+Guided/Enterprise Mode 
+assumes depts exist. 
+Dept step is skippable. If skipped: all staff get 
+dept_id = NULL, report directly to 
+INSTITUTION_ADMIN. All modules remain 
+accessible. 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 25 
+Scenario The Problem How Mintrix Handles It 
+Dept Head who is 
+also a teacher 
+A person is both HOD 
+Maths and a Class 
+Teacher of 10A. 
+UserInstitutionRole supports multiple rows per 
+user per institution. User has DEPT_ADMIN role 
+(for Math dept) AND STAFF_FULL role (as Class 
+Teacher). Dashboard shows combined view. 
+Chain Owner 
+who 
+micromanages 
+Chain Owner wants to 
+personally configure 
+school departments. 
+System allows ORG_ADMIN to perform 
+INSTITUTION_ADMIN actions on any school in 
+their org. But the wizard doesn't surface this — it's 
+only accessible via direct navigation. Not 
+promoted. 
+School switching 
+boards mid-year 
+CBSE school affiliates 
+with IGCSE as dual-
+board. 
+Board field is an array (multi-select). Academic 
+structure remains unchanged. Board-specific 
+exam templates update based on active boards. 
+Boarding school 
+with day scholars 
+Some students board, 
+some don't. 
+Student model has a boarding_status field 
+(DAY/BOARDING/DAY_BOARDING). Residential 
+modules apply only to boarding students. 
+Attendance modules differentiate. 
+Multi-shift school 
+staff overlap 
+Vice Principal is 
+available for both shifts. 
+Staff shift assignment is an array — a user can be 
+assigned to SHIFT_MORNING, 
+SHIFT_AFTERNOON, or BOTH. Timetable and 
+attendance are shift-scoped per class-section. 
+Staff member 
+leaving mid-year 
+Teacher leaves in 
+November. 
+UserInstitutionRole gets is_active=False + 
+deactivated_at timestamp. Their historical data is 
+retained. Their classes are marked 'Unassigned' 
+— triggers a task to Admin for reassignment. 
+School with no 
+principal 
+assigned yet 
+School Admin sets up 
+without assigning a 
+principal. 
+Principal is a functional role, not a system 
+requirement for setup. Setup can complete without 
+it. Admin manages principal functions until 
+assigned. 
+Two chain 
+schools merging 
+School A and School B 
+under same chain merge 
+into one campus. 
+This is a manual operation (Mintrix support). 
+Student and staff records from both institutions 
+are migrated to the surviving institution_id. The 
+decommissioned school gets is_active=False. 
+ 
+ 
+PART 9 — Resolving the Team Discussion 
+Direct answers to the questions raised in #design-mintrix 
+ 
+17. Answers to the Discord Discussion 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 26 
+Question 1 (Hiten): Should chain owner set up ALL departments and users, 
+or just Admins? 
+Answer: Neither fully. Hiten's direction is correct, but with one important refinement: 
+ 
+• Chain Owner sets up: Organization profile, Chain Office departments (his own HQ team), School 
+instances. 
+• Chain Owner does NOT set up: School-level departments, school staff, academic structure. 
+• Chain Owner's only delegation action: Invite exactly ONE School Admin per school. That invite 
+IS the setup pipeline handoff. 
+• Hiten's point about 'provide option to add more people later' is correct — the chain owner can 
+always invite additional School Admins to any school from his dashboard. But this is NOT part of 
+the initial setup wizard. 
+ 
+⚠  Hiten's original 3-point proposal was directionally correct. The only correction: Step 3 
+('let the admin running the setup pipeline setup the entire school staff') should NOT include 
+the chain owner setting up even one administrative department at the school level. That 
+belongs to the School Admin entirely. 
+ 
+Question 2 (Suryadev): 'Which users are allowed to manage the school 
+setup?' 
+Answer: Setup management rights by actor: 
+ 
+• Organization setup: ORG_ADMIN only. (Chain Owner) 
+• Chain Office setup: ORG_ADMIN only. 
+• School setup: INSTITUTION_ADMIN only. (School Admin) 
+• Department setup: INSTITUTION_ADMIN + DEPT_ADMIN (for their own dept's staff). 
+• Staff setup: DEPT_ADMIN for their dept, INSTITUTION_ADMIN for any staff in the school. 
+• ORG_ADMIN can perform INSTITUTION_ADMIN actions but this is NOT surfaced in the wizard. 
+It's a power-user bypass, not a flow. 
+ 
+Question 3 (Hiten's 6-step Chain Owner Flow + Suryadev's pushback on 
+'Invite People') 
+Hiten's Flow — What to Keep / Remove 
+• Chain Owner Logins ✓ 
+• He's asked to setup first school (just details) 
+✓ 
+• He's asked to invite people ✗ (too broad) 
+Suryadev's Pushback — Correct & 
+Incorrect 
+• Invite people: Suryadev is right — bulk invite 
+doesn't belong here 
+• But: Chain Owner DOES invite one person — 
+the School Admin 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 27 
+• He's asked to add departments ✗ (wrong 
+layer) 
+• He's asked to assign users ✗ (wrong layer) 
+• He's asked to delegate setup pipeline ✓ (but 
+only via School Admin invite) 
+• Dashboard with setup progress ✓ 
+• Without this invite, there is no delegation 
+mechanism 
+• The invite IS the 'delegate setup pipeline' step 
+• Suryadev's concern was about bulk staff invites 
+— those are correct to remove 
+• School Admin invite is NOT the same as bulk 
+staff invite — it must stay 
+ 
+FINAL CHAIN OWNER WIZARD (6 steps, no bulk invite, no school-level departments): 
+ 
+1 Login / Register 
+Account creation or invite acceptance. 
+ 
+2 Organization Profile 
+Legal entity, name, logo, type (Chain/Trust/OPC/Franchise). 5 fields. 
+ 
+3 Chain Office Setup (Optional) 
+'Do you have a central office team?' → Yes: create chain depts, invite chain staff. No: skip. 
+ 
+4 Add Schools 
+Add school instances (name, UDISE, board, city, operational model). Bulk CSV or one by 
+one. 
+ 
+5 Invite School Admin 
+Per school: Name, Email, Send Invite. This is the delegation step. Label it clearly as 'Hand off 
+setup to [Name]'. 
+ 
+6 Chain Dashboard 
+Setup progress per school. Read-only. No actions needed unless flagged. 
+ 
+Question 4 (Hiten): Can chain owner create ALL departments, or only non-
+academic? 
+Answer: Chain Owner creates ZERO school-level departments — not academic, not non-academic. 
+His departments are exclusively Chain Office departments (Central Finance, Central HR, etc.) that 
+live at the Organization level. 
+ 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 28 
+✗  School-level departments (Academic, Finance, Library, etc.) are always created by the 
+School Admin. This is non-negotiable. The chain owner's job is governance — not school 
+operations. 
+ 
+Question 5 (Suryadev): 'Initially admin can manage, later give privileges to 
+users to manage' 
+Suryadev is exactly right here. The progression is: 
+ 
+• Phase 1 — Admin manages everything: No dept heads assigned. School Admin manages all 
+depts directly. All staff report to Admin. 
+• Phase 2 — Admin delegates to Dept Heads: As dept heads are appointed and invited, they take 
+over their dept's staff management. Admin moves to oversight. 
+• Phase 3 — Dept Heads run daily ops: Admin only intervenes for escalations, structural changes, 
+or new dept creation. 
+ 
+The system supports all three phases simultaneously — some depts can have heads, others 
+managed by Admin directly. This is not a mode switch — it's a per-department state. 
+ 
+ 
+PART 10 — Recommended Department Templates 
+Pre-built configurations for the four most common school profiles in India 
+ 
+18. Department Templates by School Profile 
+Template A — Small Day School (150–400 students, Mintrix entry segment) 
+Dept Head Role Staff Roles Modules 
+Academic Principal / HOD Class Teachers, Subject 
+Teachers, Lab Assistant 
+Timetable, 
+Attendance, Exams, 
+Results 
+Admin + Finance 
+(combined) 
+Admin Officer / 
+Accountant 
+Clerk, Fee Collector, 
+Receptionist 
+Admissions, Fee, 
+Payroll, Circulars 
+Library (optional) Librarian — Catalog, Circulation 
+ 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 29 
+Template B — Medium Day School (400–800 students, Mintrix primary 
+target — CHBS profile) 
+Dept Head Role Staff Roles Modules 
+Academic VP / Academic 
+Coordinator 
+Class Teachers, Subject 
+Teachers, Lab Staff 
+Timetable, Attendance, 
+Exams, Results, 
+Curriculum 
+Administration Office 
+Superintendent 
+Clerks, Receptionist Admissions, Circulars, 
+Staff Records 
+Finance Accounts Officer / 
+Bursar 
+Fee Collector, Cashier Fee, Receipts, Ledger, 
+Payroll 
+Student Welfare Counselor / Dean Counselors, Activity 
+Coordinators 
+Discipline, Events, Co-
+curricular 
+Library Librarian Library Assistant Catalog, Circulation 
+Transport 
+(optional) 
+Transport Incharge — Routes, Vehicle Records 
+ 
+Template C — Large Day School with Wings (800–2000 students, 
+Divisional) 
+Wing / Dept Head Reports To Scope 
+Primary Wing (KG–
+V) 
+Primary Principal / 
+VP 
+School Principal All primary classes, primary 
+timetable 
+Secondary Wing 
+(VI–X) 
+Secondary VP School Principal Middle school classes and 
+teachers 
+Senior Wing (XI–XII) Senior VP / 
+Academic Director 
+School Principal Senior school, streams, 
+practical labs 
+Finance (shared) Bursar / CFO School Principal Fee for all wings, payroll, 
+audit 
+Administration 
+(shared) 
+Admin Officer School Principal Admissions, HR, 
+Compliance 
+Library (shared) Chief Librarian School Principal Single catalog, multiple 
+reading rooms 
+ 
+Template D — Full Residential School (Boarding) 
+Dept Head Role Unique Functions 
+Academic Academic Director Same as Template B/C 
+Administration Dean of Administration Admissions, Staff HR, Compliance, UDISE 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 30 
+Dept Head Role Unique Functions 
+Finance Bursar Fees, Mess Bills, Student Pocket Money accounts 
+Hostel / Residential Chief Warden Housemasters, Wardens, Matrons, Night Duty 
+Staff 
+Mess / Dining Mess Manager Menu Planning, Vendor Management, Dietary 
+Records 
+Medical / Infirmary School Doctor / 
+Medical Officer 
+Nurses, Health Records, Medication Logs, Sick 
+Leave 
+Sports & Activities Director of Sports PTI, Coaches, Activity Coordinators, NCC/Scout 
+Library Chief Librarian Catalog, Circulation, Quiet Study Coordination 
+Transport Transport Manager Bus Routes, Weekend Travel, Exeat Coordination 
+House System 
+(cross-dept) 
+Housemaster (per 
+house) 
+Inter-house competitions, House Points, Student 
+Mentoring 
+ 
+ 
+PART 11 — Data Dependencies & Module Unlocking 
+What must exist before each stage begins and what it unlocks 
+ 
+19. Setup Data Dependencies (System-Enforced) 
+Setup Stage Hard Pre-conditions What It Unlocks 
+Organization 
+Created 
+Billing plan active, legal name 
+entered 
+Create school instances, invite School 
+Admins 
+School Instance 
+Created 
+Organization exists, name + board 
++ session year 
+School Admin invite, profile setup 
+Academic Structure 
+Defined 
+School created, board selected Class/Section/Subject creation, 
+Timetable setup possible 
+Department Created Academic structure exists, School 
+Admin active 
+Dept Head invite, staff role mapping 
+for that dept 
+Wing Created (if 
+applicable) 
+School created, wing name + 
+class range defined 
+Wing-level admin, wing-scoped 
+timetables 
+Dept Head Accepted 
+Invite 
+Department created Dept Head can invite and assign staff 
+Staff Onboarded 
+(min threshold) 
+Dept exists or flat mode; staff 
+accepted invite 
+That module activates for the school 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 31 
+Setup Stage Hard Pre-conditions What It Unlocks 
+Full Operational 
+Mode 
+All mandatory setup steps 
+complete 
+All modules live, AI features on, 
+reporting fully active 
+ 
+20. Module Activation Thresholds 
+Modules do not wait for 100% setup completion. They activate when the minimum viable staff 
+configuration for that module exists. 
+ 
+Module Minimum Threshold to Activate 
+Attendance At least 1 Class Teacher assigned to at least 1 Class-Section. 
+Fee Management At least 1 user with Fee Collector or Finance Head role active. 
+Timetable Academic structure (Classes + Sections) created. At least 1 teacher 
+assigned. 
+Exams & Results Academic structure + at least 1 teacher assigned per class. 
+Library Library dept created + Librarian role assigned (or Admin self-manages). 
+Transport Transport dept created + Transport Incharge assigned. 
+Hostel Hostel dept created + at least 1 Warden assigned. 
+Mess Hostel active + Mess Manager assigned. 
+Medical Medical dept created + at least 1 Medical Officer assigned. 
+Parent Portal At least 1 student enrolled + parent linked to that student. 
+AI Features School in ACTIVE state + minimum 30 days of operational data. 
+ 
+ 
+Summary — The Complete Picture 
+Everything in one paragraph for each team member 
+ 
+For Hiten (Design) 
+Build three distinct wizard flows: one for Chain Owner (6 steps, ends at School Admin invite), one 
+for School Admin (8 steps, includes dept + dept head setup), one for Staff (5 steps, profile + role 
+confirmation + dashboard). Every wizard is role-scoped — no actor sees a screen outside their 
+authority. Use progressive disclosure for advanced options (wings, house systems, custom roles). 
+The invite screen is the most critical handoff moment — design it to feel intentional and complete. 
+
+--- mintrix_team_direction_v1-1.pdf ---
+MINTRIX AI  |  Onboarding Architecture — Team Direction Document CONFIDENTIAL 
+© 2025 Mintrix AI OPC Pvt Ltd  —  Internal Use Only Page 32 
+Progress states (Not Started / In Progress / Active / Fully Configured / Flagged) must be 
+consistently applied across all dashboards. The Chain Owner's dashboard is read-only progress + 
+live analytics. The School Admin's dashboard is setup progress + operational overview. Staff see 
+only their personal dashboard. 
+ 
+For Suryadev (Backend) 
+Build a flexible entity tree (Organization → Chain Office Depts → Institution → Wing → Dept → 
+Section → User). The key constraint: a Department belongs to EITHER an org (chain office) OR an 
+institution (school dept) — enforced at DB level with a CheckConstraint. Use a three-layer role 
+system: System Roles (hardcoded permission boundaries), Functional Roles (pre-defined display 
+labels), Custom Roles (school-defined, mapped to functional). All invite tokens are scoped to a 
+specific institution_id or org_id — validated server-side on acceptance. Module activation is event-
+driven via InstitutionFeatureFlag, never computed in view logic. RLS at the PostgreSQL level 
+enforces institution isolation as the last line of defence. Setup progress is tracked in a dedicated 
+SetupProgress model with per-step status. All background tasks run through Django-Q2. 
+ 
+For Vishwam (Product) 
+The onboarding architecture supports five ownership models (Sole Owner, Trust/Society, Chain, 
+Franchise, Aided), three operational models (Day, Day+Boarding, Full Residential), five org 
+structures (Flat, Functional, Hierarchical, Divisional, Matrix), and four school scales (Micro to Mega). 
+The system detects the school's profile from 3 config questions and routes to the correct setup 
+mode (Express / Guided / Enterprise). No school is forced through steps that don't apply to them. 
+The chain owner's scope is governance-only — chain profile, chain office, school instances, and 
+School Admin invite. Everything below that is delegated and tracked via a progress dashboard. This 
+architecture scales from CHBS Varanasi (single medium school) to a 50-school franchise network 
+— without any code changes. 
+ 
+— End of Document — 

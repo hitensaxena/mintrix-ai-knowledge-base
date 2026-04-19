@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Type Scale</title>
+<style>
+@font-face { font-family: 'IBM Plex Sans'; src: url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations'); font-weight: 100 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('../fonts/IBMPlexSans-Italic-VariableFont_wdth_wght.ttf') format('truetype-variations'); font-weight: 100 700; font-style: italic; font-display: swap; }
+:root {
+  --mx-base-surface:#FAF8F5; --mx-on-surface-indented:#F2EFEC; --mx-on-surface-2:#F4F4F4; --mx-primary-surface:#FFFFFF;
+  --mx-primary:#333333; --mx-sub-text:#4D4D4D; --mx-hairline:#E5E1DC;
+  --mx-error:#A93F3F; --mx-warning:#8B6914; --mx-success:#3F7A4A;
+  --mx-pulse-calibration:#8B6914; --mx-pulse-exam:#3F7A4A; --mx-pulse-alert:#A93F3F; 
+  --mx-radius-rg:8px; --mx-radius-md:12px; --mx-radius-lx:16px;
+  --mx-font-family:'IBM Plex Sans', system-ui, sans-serif;
+}
+html,body { font-family:var(--mx-font-family); color:var(--mx-primary); }
+.mx-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:40px; padding:0 24px; border-radius:12px; border:none; font-family:inherit; font-size:16px; font-weight:500; cursor:pointer; }
+.mx-btn:disabled { background:var(--mx-on-surface-2); color:var(--mx-sub-text); }
+.mx-btn--primary { background:var(--mx-primary); color:#fff; }
+.mx-btn--secondary { background:var(--mx-on-surface-indented); color:var(--mx-primary); }
+.mx-btn--ghost { background:transparent; color:var(--mx-sub-text); font-size:14px; height:auto; padding:8px 0; }
+.mx-btn--mobile { height:48px; width:100%; }
+.mx-chip { display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px; background:var(--mx-on-surface-indented); color:var(--mx-primary); border-radius:16px; font-size:14px; line-height:1; }
+.mx-chip--selected { background:var(--mx-primary); color:#fff; }
+.mx-pulse { width:8px; height:8px; border-radius:50%; display:inline-block; }
+.mx-pulse--calibration { background:var(--mx-pulse-calibration); }
+.mx-pulse--normal { display:none; }
+.mx-pulse--exam { background:var(--mx-pulse-exam); }
+</style>
+<style>
+  body { margin: 0; padding: 24px; background:#FAF8F5; }
+  .row { display: flex; flex-direction: column; gap: 14px; }
+  .spec { display: flex; align-items: baseline; gap: 18px; }
+  .tag { width: 90px; font-size: 11px; color:#4D4D4D; font-variant-numeric: tabular-nums; }
+  .sample { color:#333; }
+  .h { font-size:22px; line-height:28px; font-weight:400; letter-spacing:-0.005em; }
+  .bl { font-size:16px; line-height:24px; font-weight:400; }
+  .bs { font-size:14px; line-height:20px; font-weight:400; color:#4D4D4D; }
+</style></head>
+<body>
+  <div class="row">
+    <div class="spec"><div class="tag">Headline · 22/28</div><div class="sample h">Tell us about Greenfield High.</div></div>
+    <div class="spec"><div class="tag">Body Large · 16/24</div><div class="sample bl">Phase 1 of 6 — about 5 to 10 minutes.</div></div>
+    <div class="spec"><div class="tag">Body Small · 14/20</div><div class="sample bs">We use this to load your board's presets.</div></div>
+  </div>
+</body></html>

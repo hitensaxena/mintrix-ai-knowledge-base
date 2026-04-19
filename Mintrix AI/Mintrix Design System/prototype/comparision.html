@@ -1,0 +1,1275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparison · Mintrix vs Peer Design Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..700,0..1,-50..200&family=Material+Symbols+Rounded:opsz,wght,FILL@20..48,400,1&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations');font-weight:100 700;font-style:normal;font-display:swap}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:#FAF8F5;color:#333;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ============ TOP BAR ============ */
+.topbar{height:48px;border-bottom:1px solid #E5E1DC;display:flex;align-items:center;padding:0 20px;gap:16px;background:#FAF8F5;position:sticky;top:0;z-index:10;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:16px;font-size:13px;color:#4D4D4D}
+.topbar-left .wordmark{font-size:15px;font-weight:600;letter-spacing:-0.01em;color:#333}
+.topbar-left .sep{color:#E5E1DC}
+.back-hub{background:none;border:none;color:#4D4D4D;display:flex;align-items:center;gap:4px;font-size:13px;font-family:inherit}
+.back-hub:hover{color:#333}
+.topbar-right{font-size:12px;color:#4D4D4D;display:flex;gap:10px;align-items:center}
+
+/* ============ SHELL ============ */
+.shell{display:flex;max-width:1520px;margin:0 auto}
+.toc{width:240px;padding:32px 16px 32px 24px;position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto;flex-shrink:0}
+.toc-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A6A6A6;margin-bottom:10px}
+.toc a{display:block;font-size:13px;color:#4D4D4D;text-decoration:none;padding:5px 10px;border-radius:6px;transition:background .1s;line-height:1.3}
+.toc a:hover{background:#F2EFEC;color:#333}
+.toc a.sub{padding-left:22px;font-size:12px}
+.main{flex:1;padding:32px 48px 120px;min-width:0;max-width:1200px}
+
+/* ============ SECTION ============ */
+.section{margin-bottom:64px;scroll-margin-top:64px}
+.section-eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A6A6A6;margin-bottom:6px}
+.section-title{font-size:24px;font-weight:400;line-height:1.3;letter-spacing:-0.01em;margin-bottom:6px;color:#333}
+.section-sub{font-size:14px;color:#4D4D4D;line-height:1.5;margin-bottom:28px;max-width:720px}
+.section-note{font-size:12px;color:#4D4D4D;line-height:1.55;margin-top:16px;padding:12px 16px;background:#F2EFEC;border-radius:8px;max-width:720px}
+.section-note strong{color:#333;font-weight:500}
+
+/* ============ COMPARE GRID ============ */
+.compare-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.compare-col{background:#fff;border:1px solid #E5E1DC;border-radius:12px;overflow:hidden;min-width:0}
+.compare-head{padding:10px 14px;border-bottom:1px solid #EDEAE5;display:flex;align-items:center;gap:8px}
+.compare-head-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ds-mintrix .compare-head-dot,[data-ds="mintrix"] .compare-head-dot{background:#8B6914}
+.ds-mat3 .compare-head-dot,[data-ds="mat3"] .compare-head-dot{background:#52525B}
+.ds-radix .compare-head-dot,[data-ds="radix"] .compare-head-dot{background:#18181B}
+.ds-apple .compare-head-dot,[data-ds="apple"] .compare-head-dot{background:#A1A1AA}
+.compare-head-name{font-size:11px;font-weight:600;color:#333;letter-spacing:.02em}
+.compare-head-sub{font-size:10px;color:#A6A6A6;font-family:'IBM Plex Sans',monospace;margin-left:auto}
+.compare-body{padding:18px 14px;min-height:140px;display:flex;flex-direction:column;gap:10px}
+.compare-body.tall{min-height:220px}
+
+/* ============ DESIGN SYSTEM TOKEN CLASSES ============
+   Each class defines its own CSS custom properties.
+   Component styles below read from these properties,
+   so one DOM can render authentically per system.
+   ============================================ */
+
+.ds-mintrix{
+  --bg:#FAF8F5;--surface:#FFFFFF;--indent:#F2EFEC;--s2:#F4F4F4;
+  --text:#333333;--sub:#4D4D4D;--muted:#A6A6A6;
+  --border:#E5E1DC;--borderStrong:#D6D1CB;
+  --accent:#333333;--accent-fg:#FAF8F5;
+  --success:#3F7A4A;--success-bg:#E8EFE6;--success-br:#BAD3B8;
+  --warning:#8B6914;--warning-bg:#F2EAD8;--warning-br:#D4B87A;
+  --error:#A93F3F;--error-bg:#F0E2E0;--error-br:#D49F9F;
+  --info:#333333;--info-bg:#F2EFEC;--info-br:#E5E1DC;
+  --radius:8px;--radius-sm:4px;--radius-lg:12px;--radius-pill:20px;
+  --font:'IBM Plex Sans',system-ui,sans-serif;
+  --btn-size:40px;--btn-radius:12px;--btn-weight:500;--btn-shadow:none;
+  --card-shadow:none;
+  color:var(--text);background:var(--bg);font-family:var(--font);
+}
+.ds-mat3{
+  /* Material 3 · Expressive · Neutral — tonal container roles in charcoal neutrals */
+  --bg:#FAFAFA;--surface:#FFFFFF;--indent:#E4E4E7;--s2:#F4F4F5;
+  --text:#1C1C1E;--sub:#52525B;--muted:#A1A1AA;
+  --border:#D4D4D8;--borderStrong:#A1A1AA;
+  --accent:#2B2B2F;--accent-fg:#FAFAFA;
+  --accent-container:#E4E4E7;--accent-on-container:#1C1C1E;
+  --success:#4A7A4F;--success-bg:#E5EFE6;--success-br:#BAD1BD;
+  --warning:#8B6914;--warning-bg:#F2EAD8;--warning-br:#D4B87A;
+  --error:#A93F3F;--error-bg:#F0E2E0;--error-br:#D49F9F;
+  --info:#3F3F46;--info-bg:#F4F4F5;--info-br:#D4D4D8;
+  --radius:16px;--radius-sm:12px;--radius-lg:28px;--radius-pill:100px;
+  --font:'Roboto','Roboto Flex',system-ui,sans-serif;
+  --btn-size:40px;--btn-radius:100px;--btn-weight:500;
+  --btn-shadow:0 1px 3px rgba(0,0,0,0.08),0 2px 6px rgba(0,0,0,0.04);
+  --card-shadow:0 1px 2px rgba(0,0,0,0.04),0 3px 10px rgba(0,0,0,0.05);
+  color:var(--text);background:var(--bg);font-family:var(--font);
+}
+.ds-radix{
+  --bg:#FFFFFF;--surface:#FAFAFA;--indent:#F4F4F5;--s2:#E4E4E7;
+  --text:#09090B;--sub:#52525B;--muted:#A1A1AA;
+  --border:#E4E4E7;--borderStrong:#D4D4D8;
+  --accent:#18181B;--accent-fg:#FAFAFA;
+  --success:#16A34A;--success-bg:#F0FDF4;--success-br:#BBF7D0;
+  --warning:#CA8A04;--warning-bg:#FEFCE8;--warning-br:#FEF08A;
+  --error:#DC2626;--error-bg:#FEF2F2;--error-br:#FECACA;
+  --info:#2563EB;--info-bg:#EFF6FF;--info-br:#BFDBFE;
+  --radius:6px;--radius-sm:4px;--radius-lg:8px;--radius-pill:9999px;
+  --font:'Inter',system-ui,sans-serif;
+  --btn-size:36px;--btn-radius:6px;--btn-weight:500;--btn-shadow:0 1px 2px rgba(0,0,0,0.05);
+  --card-shadow:none;
+  color:var(--text);background:var(--bg);font-family:var(--font);
+}
+.ds-apple{
+  /* Apple · Liquid Glass · Neutral — translucent frost over neutral substrate */
+  --bg:transparent;
+  --surface:rgba(255,255,255,0.62);
+  --surface-raised:rgba(255,255,255,0.78);
+  --indent:rgba(255,255,255,0.45);
+  --s2:rgba(255,255,255,0.3);
+  --text:#1C1C1E;--sub:#3C3C43;--muted:rgba(60,60,67,0.55);
+  --border:rgba(255,255,255,0.65);--borderStrong:rgba(255,255,255,0.85);
+  --accent:#1C1C1E;--accent-fg:#FFFFFF;
+  --success:#4A7A4F;--success-bg:rgba(74,122,79,0.2);--success-br:rgba(74,122,79,0.38);
+  --warning:#8B6914;--warning-bg:rgba(139,105,20,0.22);--warning-br:rgba(139,105,20,0.4);
+  --error:#A93F3F;--error-bg:rgba(169,63,63,0.22);--error-br:rgba(169,63,63,0.4);
+  --info:#3C3C43;--info-bg:rgba(60,60,67,0.15);--info-br:rgba(60,60,67,0.3);
+  --radius:14px;--radius-sm:10px;--radius-lg:22px;--radius-pill:20px;
+  --font:-apple-system,'SF Pro Text','SF Pro Display','Helvetica Neue',sans-serif;
+  --btn-size:44px;--btn-radius:14px;--btn-weight:600;
+  --btn-shadow:0 4px 14px rgba(0,0,0,0.22),inset 0 1px 0 rgba(255,255,255,0.18);
+  --card-shadow:0 8px 28px rgba(0,0,0,0.06),0 2px 6px rgba(0,0,0,0.04),inset 0 1px 0 rgba(255,255,255,0.85);
+  color:var(--text);font-family:var(--font);
+}
+
+/* Demo surface tinted to match system */
+.compare-col.ds-mintrix{background:#FAF8F5}
+.compare-col.ds-mat3{
+  background:
+    radial-gradient(circle at 90% 10%, rgba(228,228,231,0.9), transparent 55%),
+    radial-gradient(circle at 10% 100%, rgba(244,244,245,0.95), transparent 50%),
+    linear-gradient(135deg, #FAFAFA 0%, #F4F4F5 100%);
+}
+.compare-col.ds-radix{background:#FFFFFF}
+.compare-col.ds-apple{
+  background:
+    radial-gradient(circle at 78% 10%, rgba(0,0,0,0.09) 0%, transparent 45%),
+    radial-gradient(circle at 18% 88%, rgba(0,0,0,0.07) 0%, transparent 48%),
+    radial-gradient(circle at 55% 55%, rgba(0,0,0,0.04) 0%, transparent 55%),
+    linear-gradient(135deg, #E8E8EC 0%, #F5F5F7 50%, #E4E4E7 100%);
+  position:relative;
+}
+
+/* ============ COMPONENTS (token-driven) ============ */
+
+/* Buttons */
+.cmp-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:var(--btn-size);padding:0 16px;
+  border-radius:var(--btn-radius);
+  font-family:var(--font);font-size:13px;font-weight:var(--btn-weight);
+  cursor:pointer;transition:opacity .15s,background .15s;
+  letter-spacing:.01em;
+}
+.cmp-btn-primary{background:var(--accent);color:var(--accent-fg);box-shadow:var(--btn-shadow)}
+.cmp-btn-primary:hover{opacity:.9}
+.cmp-btn-secondary{background:var(--indent);color:var(--text)}
+.cmp-btn-secondary:hover{background:var(--s2)}
+.cmp-btn-ghost{background:transparent;color:var(--text)}
+.cmp-btn-ghost:hover{background:var(--indent)}
+.cmp-btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.cmp-btn-danger{background:var(--error);color:#fff}
+.ds-mat3 .cmp-btn-ghost{color:var(--accent)}
+
+/* ============ MATERIAL 3 · EXPRESSIVE overrides ============ */
+.ds-mat3 .cmp-btn-primary{background:var(--accent);color:var(--accent-fg);border-radius:100px}
+.ds-mat3 .cmp-btn-secondary{background:var(--accent-container);color:var(--accent-on-container);border-radius:100px;box-shadow:none}
+.ds-mat3 .cmp-btn-ghost{color:var(--accent);background:transparent;border-radius:100px}
+.ds-mat3 .cmp-btn-ghost:hover{background:rgba(101,85,143,0.08)}
+.ds-mat3 .cmp-btn-danger{border-radius:100px}
+.ds-mat3 .cmp-card{border-color:transparent;box-shadow:var(--card-shadow);border-radius:16px;background:#FFFBFF}
+.ds-mat3 .cmp-banner{border-radius:16px}
+.ds-mat3 .cmp-tag{padding:4px 12px;height:26px;display:inline-flex;align-items:center}
+.ds-mat3 .cmp-chip{padding:5px 12px;height:30px;border-radius:100px;background:var(--accent-container);color:var(--accent-on-container)}
+.ds-mat3 .cmp-chip.accent{background:var(--accent)}
+.ds-mat3 .cmp-input{border-radius:var(--radius-sm);background:var(--s2);border:1px solid transparent;border-bottom:1px solid var(--borderStrong)}
+.ds-mat3 .cmp-input:focus{border-bottom:2px solid var(--accent);background:var(--s2)}
+.ds-mat3 .cmp-modal{border-radius:28px;background:#FFFBFF}
+.ds-mat3 .cmp-empty{border-radius:20px}
+.ds-mat3 .cmp-empty-icon{background:var(--accent-container);color:var(--accent-on-container)}
+
+/* ============ APPLE · LIQUID GLASS overrides ============
+   Translucent surfaces · backdrop-filter blur · inner highlight.
+   Requires a colourful backdrop (see .compare-col.ds-apple) to read as glass.
+============================================================ */
+.ds-apple .cmp-card,
+.ds-apple .cmp-modal,
+.ds-apple .pulse-box,
+.ds-apple .cmp-empty,
+.ds-apple .sb-demo{
+  background:var(--surface);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--border);
+  box-shadow:var(--card-shadow);
+}
+.ds-apple .cmp-btn-primary{
+  background:linear-gradient(180deg,#3C3C43 0%,#1C1C1E 100%);
+  color:#FFFFFF;
+  box-shadow:var(--btn-shadow);
+  font-weight:600;
+}
+.ds-apple .cmp-btn-primary:hover{opacity:.92}
+.ds-apple .cmp-btn-secondary{
+  background:rgba(255,255,255,0.55);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  color:var(--accent);
+  font-weight:600;
+  border:1px solid rgba(255,255,255,0.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.75);
+}
+.ds-apple .cmp-btn-ghost{color:var(--accent);background:transparent;font-weight:500}
+.ds-apple .cmp-btn-ghost:hover{background:rgba(0,0,0,0.06);backdrop-filter:blur(16px)}
+.ds-apple .cmp-btn-outline{
+  background:rgba(255,255,255,0.45);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.65);
+  color:var(--accent);
+}
+.ds-apple .cmp-btn-danger{
+  background:linear-gradient(180deg,#C44B42 0%,#8F2E2E 100%);
+  box-shadow:0 4px 14px rgba(169,63,63,0.3),inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.ds-apple .cmp-input{
+  background:rgba(255,255,255,0.55);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid rgba(255,255,255,0.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.8);
+}
+.ds-apple .cmp-input::placeholder{color:rgba(60,60,67,0.5)}
+.ds-apple .cmp-toggle{background:rgba(120,120,128,0.22);border-color:transparent}
+.ds-apple .cmp-toggle.on{background:linear-gradient(180deg,#3C3C43 0%,#1C1C1E 100%);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,0.25)}
+
+.ds-apple .cmp-banner{
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:0 4px 16px rgba(0,0,0,0.04),inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.ds-apple .cmp-banner-body{color:rgba(60,60,67,0.85)}
+
+.ds-apple .cmp-chip{
+  background:rgba(255,255,255,0.55);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.6);
+  color:var(--text);
+}
+.ds-apple .cmp-chip.accent{
+  background:linear-gradient(180deg,rgba(60,60,67,0.92) 0%,rgba(28,28,30,0.92) 100%);
+  color:#FFF;
+  border:1px solid rgba(255,255,255,0.2);
+  backdrop-filter:none;
+}
+.ds-apple .cmp-tag{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+
+/* Liquid Glass sidebar */
+.ds-apple .sb-demo{
+  border-radius:16px;
+  padding:8px 6px;
+}
+.ds-apple .sb-label{
+  padding:10px 12px 4px;
+  font-size:10px;
+  color:rgba(60,60,67,0.55);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+.ds-apple .sb-item{
+  padding:10px 12px;
+  border-bottom:none;
+  color:var(--text);
+  font-size:13px;
+  border-radius:10px;
+  margin:1px 0;
+}
+.ds-apple .sb-item.active{
+  background:rgba(0,0,0,0.08);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  color:var(--text);
+  font-weight:500;
+}
+.ds-apple .sb-item:not(.active):hover{background:rgba(255,255,255,0.5)}
+.ds-apple .sb-item .ios-icon{
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(16px);
+  color:var(--text);
+  border:1px solid rgba(255,255,255,0.75);
+  box-shadow:0 1px 2px rgba(0,0,0,0.04),inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+/* Glass pulse */
+.ds-apple .pulse-box{border-radius:14px;padding:10px 14px}
+
+/* Glass modal (refined from the split-button variant) */
+.ds-apple .cmp-modal{border-radius:22px;background:rgba(255,255,255,0.72);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%)}
+.ds-apple .cmp-modal-actions .cmp-btn{backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent;box-shadow:none;border:none;border-top:1px solid rgba(0,0,0,0.08)}
+.ds-apple .cmp-modal-actions .cmp-btn:first-child{border-top:none}
+
+/* Glass swatch override so translucent sees through nicely in swatch rows */
+.ds-apple .sw-lbl{color:rgba(60,60,67,0.65)}
+
+/* Form */
+.cmp-input{
+  width:100%;height:var(--btn-size);
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:0 12px;
+  font-family:var(--font);font-size:13px;color:var(--text);
+  outline:none;transition:border-color .15s;
+}
+.cmp-input:focus{border-color:var(--accent)}
+.cmp-input::placeholder{color:var(--muted)}
+.ds-mat3 .cmp-input{border-radius:var(--radius-sm);background:var(--s2)}
+
+.cmp-toggle{width:44px;height:24px;border-radius:9999px;background:var(--s2);border:1px solid var(--border);position:relative;cursor:pointer;flex-shrink:0;display:inline-block}
+.cmp-toggle::after{content:'';position:absolute;top:1px;left:1px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.cmp-toggle.on{background:var(--accent);border-color:var(--accent)}
+.cmp-toggle.on::after{left:22px}
+.ds-apple .cmp-toggle{width:51px;height:31px}
+.ds-apple .cmp-toggle::after{width:27px;height:27px}
+.ds-apple .cmp-toggle.on::after{left:22px}
+
+/* Card */
+.cmp-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--card-shadow)}
+.cmp-card h4{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px;letter-spacing:-.005em}
+.cmp-card p{font-size:12px;color:var(--sub);line-height:1.5}
+.ds-mat3 .cmp-card{border-color:transparent;background:var(--surface)}
+.ds-radix .cmp-card{box-shadow:none}
+
+/* Chip / tag */
+.cmp-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;font-size:11px;font-weight:500;border-radius:var(--radius-pill);background:var(--indent);color:var(--sub);border:1px solid transparent}
+.cmp-chip.accent{background:var(--accent);color:var(--accent-fg)}
+.ds-radix .cmp-chip{border:1px solid var(--border)}
+
+/* Semantic tags */
+.cmp-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;font-size:11px;font-weight:500;border-radius:var(--radius-pill)}
+.cmp-tag-success{background:var(--success-bg);color:var(--success)}
+.cmp-tag-warning{background:var(--warning-bg);color:var(--warning)}
+.cmp-tag-error{background:var(--error-bg);color:var(--error)}
+.cmp-tag-info{background:var(--info-bg);color:var(--info)}
+
+/* Banner */
+.cmp-banner{padding:12px 14px;border-radius:var(--radius);display:flex;gap:10px;align-items:flex-start;font-family:var(--font)}
+.cmp-banner .cmp-banner-title{font-size:13px;font-weight:500;margin-bottom:2px}
+.cmp-banner .cmp-banner-body{font-size:12px;line-height:1.45}
+.cmp-banner-info{background:var(--info-bg);color:var(--info);border:1px solid var(--info-br)}
+.cmp-banner-success{background:var(--success-bg);color:var(--success);border:1px solid var(--success-br)}
+.cmp-banner-warning{background:var(--warning-bg);color:var(--warning);border:1px solid var(--warning-br)}
+.cmp-banner-error{background:var(--error-bg);color:var(--error);border:1px solid var(--error-br)}
+.cmp-banner-body{color:var(--sub)}
+
+/* Swatch */
+.sw-row{display:flex;gap:6px}
+.sw{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+.sw-lbl{font-size:10px;color:var(--muted);font-family:'IBM Plex Sans',monospace;margin-top:4px}
+.sw-group{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.sw-group-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:4px}
+
+/* Icon row */
+.icon-row{display:flex;gap:14px;align-items:center;color:var(--text)}
+.icon-row .material-symbols-outlined{font-size:20px;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20}
+.ds-apple .icon-row svg{stroke-width:2.2;stroke:var(--accent);fill:none}
+.ds-apple .icon-row .sf-style{color:var(--accent)}
+.ds-radix .icon-row svg{stroke-width:1.4}
+.ds-mintrix .icon-row svg{stroke-width:1.6}
+
+/* Typography */
+.type-stack{display:flex;flex-direction:column;gap:8px;color:var(--text);font-family:var(--font)}
+.type-h1{font-size:22px;font-weight:400;letter-spacing:-.01em;line-height:1.25}
+.type-body{font-size:13px;color:var(--sub);line-height:1.5}
+.type-mono{font-family:'IBM Plex Sans',monospace;font-size:10px;color:var(--muted);margin-top:4px}
+.ds-mat3 .type-h1{font-weight:400;letter-spacing:0}
+.ds-apple .type-h1{font-weight:700;letter-spacing:-.022em}
+.ds-radix .type-h1{font-weight:600;letter-spacing:-.015em}
+
+/* Sidebar nav demos */
+.sb-demo{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:10px 0;font-family:var(--font);box-shadow:var(--card-shadow);min-width:0}
+.sb-head{padding:6px 14px 10px;display:flex;align-items:center;gap:8px}
+.sb-head-name{font-size:12px;font-weight:500;color:var(--text)}
+.sb-head-sub{font-size:10px;color:var(--muted)}
+.sb-divider{height:1px;background:var(--border);margin:4px 0}
+.sb-label{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:6px 14px}
+.sb-item{display:flex;align-items:center;gap:10px;padding:8px 14px;font-size:12px;color:var(--sub);cursor:default;position:relative}
+
+/* Mintrix sidebar style — phase tracker */
+.ds-mintrix .sb-item.active{background:var(--indent);color:var(--text);font-weight:500;border-left:2px solid var(--accent);padding-left:12px}
+.ds-mintrix .sb-item.done{color:var(--success)}
+.ds-mintrix .sb-circle{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border);display:grid;place-items:center;font-size:9px;flex-shrink:0}
+.ds-mintrix .sb-item.active .sb-circle{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.ds-mintrix .sb-item.done .sb-circle{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+
+/* M3 sidebar — rail with pill indicators */
+.ds-mat3 .sb-item{margin:2px 8px;border-radius:9999px;padding:8px 14px}
+.ds-mat3 .sb-item.active{background:#E4E4E7;color:#1C1C1E;font-weight:500}
+.ds-mat3 .sb-pill{width:20px;height:20px;display:grid;place-items:center;color:inherit}
+.ds-mat3 .sb-pill .material-symbols-outlined{font-size:20px}
+.ds-mat3 .sb-item.active .sb-pill .material-symbols-outlined{font-variation-settings:'FILL' 1,'wght' 400}
+
+/* Radix sidebar — minimal, flat */
+.ds-radix .sb-item{border-radius:6px;margin:1px 6px;padding:6px 10px}
+.ds-radix .sb-item.active{background:var(--accent);color:var(--accent-fg)}
+.ds-radix .sb-item:not(.active):hover{background:var(--indent)}
+.ds-radix .sb-label{color:var(--muted);padding:4px 12px}
+
+/* Apple sidebar — iOS list */
+.ds-apple .sb-demo{padding:0;border-radius:10px;background:var(--surface)}
+.ds-apple .sb-label{padding:12px 16px 6px;font-size:10px;color:var(--muted);letter-spacing:0;text-transform:none;font-weight:500}
+.ds-apple .sb-item{padding:10px 16px;border-bottom:.5px solid var(--border);color:var(--text);font-size:13px}
+.ds-apple .sb-item:last-child{border-bottom:none}
+.ds-apple .sb-item.active{background:var(--indent)}
+.ds-apple .sb-chev{margin-left:auto;color:var(--muted)}
+.ds-apple .sb-item .ios-icon{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#fff;flex-shrink:0}
+
+/* Empty state */
+.cmp-empty{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px 16px;text-align:center;box-shadow:var(--card-shadow)}
+.cmp-empty-icon{width:44px;height:44px;border-radius:50%;background:var(--indent);margin:0 auto 10px;display:grid;place-items:center;color:var(--muted)}
+.cmp-empty h5{font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px}
+.cmp-empty p{font-size:11px;color:var(--sub);line-height:1.5}
+
+/* Modal demo */
+.cmp-modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;box-shadow:0 10px 24px rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.05);font-family:var(--font)}
+.cmp-modal h5{font-size:14px;font-weight:500;margin-bottom:6px;color:var(--text)}
+.cmp-modal p{font-size:12px;color:var(--sub);line-height:1.5;margin-bottom:14px}
+.cmp-modal-actions{display:flex;gap:6px;justify-content:flex-end}
+.ds-apple .cmp-modal{border-radius:14px;text-align:center}
+.ds-apple .cmp-modal-actions{flex-direction:column;gap:0;border-top:1px solid var(--border);margin:14px -18px -18px;padding:0}
+.ds-apple .cmp-modal-actions .cmp-btn{border-top:1px solid var(--border);border-radius:0;height:44px;width:100%;color:var(--accent);background:transparent;font-weight:400}
+.ds-apple .cmp-modal-actions .cmp-btn:first-child{border-top:none}
+.ds-apple .cmp-modal-actions .cmp-btn.cmp-btn-danger{color:var(--error);background:transparent}
+
+/* Pulse */
+.pulse-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:12px}
+.pulse-box .pulse-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--warning);box-shadow:0 0 0 3px rgba(139,105,20,.15)}
+@keyframes pulse-alert{0%,100%{opacity:1}50%{opacity:.4}}
+.ds-mat3 .pulse-box{background:var(--warning-bg);border-color:var(--warning-br);color:var(--warning)}
+.ds-mat3 .pulse-box .pulse-dot{background:var(--warning)}
+.ds-apple .pulse-box{border-radius:14px}
+.ds-apple .pulse-box .pulse-dot{background:var(--warning);box-shadow:none;width:10px;height:10px}
+
+/* Legend card */
+.legend{background:#fff;border:1px solid #E5E1DC;border-radius:12px;padding:16px;margin-bottom:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.legend-item{display:flex;flex-direction:column;gap:4px}
+.legend-row{display:flex;align-items:center;gap:8px}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.legend-name{font-size:13px;font-weight:500;color:#333}
+.legend-sub{font-size:11px;color:#4D4D4D;line-height:1.5}
+.legend-attr{font-size:10px;color:#A6A6A6;font-family:'IBM Plex Sans',monospace;letter-spacing:.02em}
+
+/* Helpers */
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="back-hub" onclick="location.href='index.html'"><i data-lucide="arrow-left" style="width:14px;height:14px"></i> All personas</button>
+    <span class="sep">|</span>
+    <span class="wordmark">Mintrix</span>
+    <span>Design System</span>
+    <span class="sep">›</span>
+    <span>Comparison</span>
+  </div>
+  <div class="topbar-right">
+    <a href="components.html" style="color:#4D4D4D;text-decoration:none">Component sheet →</a>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="toc">
+    <div class="toc-label">Overview</div>
+    <a href="#intro">Systems &amp; philosophy</a>
+
+    <div class="toc-label" style="margin-top:20px">Foundations</div>
+    <a href="#surfaces">Surfaces &amp; neutrals</a>
+    <a href="#semantic">Semantic colours</a>
+    <a href="#typography">Typography</a>
+    <a href="#icons">Icons</a>
+
+    <div class="toc-label" style="margin-top:20px">Components</div>
+    <a href="#buttons">Buttons</a>
+    <a href="#inputs">Form inputs</a>
+    <a href="#cards">Cards</a>
+    <a href="#tags">Tags &amp; chips</a>
+    <a href="#banners">Alerts &amp; banners</a>
+    <a href="#empty">Empty state</a>
+    <a href="#modals">Modals</a>
+
+    <div class="toc-label" style="margin-top:20px">Navigation</div>
+    <a href="#sidebar">Sidebar variants</a>
+
+    <div class="toc-label" style="margin-top:20px">Brand</div>
+    <a href="#pulse">Status indicator</a>
+    <a href="#verdict">Verdict</a>
+  </nav>
+
+  <main class="main">
+
+    <div style="margin-bottom:40px">
+      <div class="section-eyebrow">Mintrix · Design System</div>
+      <div class="section-title" style="font-size:30px;margin-bottom:10px">Comparison sheet</div>
+      <div class="section-sub">Mintrix sits at a specific point in the design-system space: warm paper surface, near-black ink, flat edges, muted semantics, IBM Plex Sans. This sheet places each primitive next to three peer systems — with a twist. Material 3 and Liquid Glass are normally colour-forward (M3's dynamic purple key colour; Apple's vibrant blues and saturated backdrops). Here we've <strong>neutralised both palettes</strong> to isolate their structural ideas — M3's tonal container roles, Glass's translucent blur — from the colour budget they usually ship with. The four systems now share a common neutral register, so you can compare <em>architecture</em> directly. Real <code style="background:#F2EFEC;padding:1px 5px;border-radius:3px;font-size:13px">backdrop-filter</code> still powers the Glass column.</div>
+    </div>
+
+    <!-- ============ LEGEND / INTRO ============ -->
+    <section id="intro" class="section">
+      <div class="section-eyebrow">01 · Overview</div>
+      <div class="section-title">The four systems</div>
+      <div class="section-sub">Each system encodes a philosophy. Tokens are the fingerprint.</div>
+
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-row"><span class="legend-dot" style="background:#8B6914"></span><span class="legend-name">Mintrix</span></div>
+          <div class="legend-sub">Newsprint-calm. Warm off-white #FAF8F5, Ink #333, flat radii 8/12/16, muted semantics, Plex Sans.</div>
+          <div class="legend-attr">warm · flat · muted</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-row"><span class="legend-dot" style="background:#52525B"></span><span class="legend-name">Material 3 · Expressive</span></div>
+          <div class="legend-sub">Neutralised variant. Tonal container roles kept (primary / secondary / tertiary), pill buttons, soft tinted elevation — all in charcoal neutrals instead of M3's dynamic purple key colour.</div>
+          <div class="legend-attr">tonal · rounded · neutral</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-row"><span class="legend-dot" style="background:#18181B"></span><span class="legend-name">Radix / shadcn</span></div>
+          <div class="legend-sub">Cool neutral. Pure white base, near-black ink, 6px radii, Inter, dense &amp; developer-centric.</div>
+          <div class="legend-attr">neutral · sharp · minimal</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-row"><span class="legend-dot" style="background:#A1A1AA"></span><span class="legend-name">Apple · Liquid Glass</span></div>
+          <div class="legend-sub">Neutralised variant. Translucent surfaces with backdrop-filter blur + saturation + inner highlight — over a neutral gradient substrate instead of iOS 26's saturated blues and pinks.</div>
+          <div class="legend-attr">glass · blur · neutral frost</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 · SURFACES ============ -->
+    <section id="surfaces" class="section">
+      <div class="section-eyebrow">02 · Foundation</div>
+      <div class="section-title">Surfaces &amp; neutrals</div>
+      <div class="section-sub">Where each system starts: the paper. Mintrix is the only warm surface in the set — three of four are cool or pure white.</div>
+
+      <div class="compare-grid">
+        <div class="compare-col ds-mintrix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Mintrix</span><span class="compare-head-sub">warm</span></div>
+          <div class="compare-body">
+            <div class="sw-row"><div class="sw" style="background:#FAF8F5;border:1px solid #E5E1DC"></div><div class="sw" style="background:#F2EFEC"></div><div class="sw" style="background:#F4F4F4"></div><div class="sw" style="background:#FFFFFF;border:1px solid #E5E1DC"></div></div>
+            <div class="sw-lbl">#FAF8F5 · #F2EFEC · #F4F4F4 · #FFF</div>
+            <div style="margin-top:6px" class="sw-row"><div class="sw" style="background:#333;height:12px;width:100%;border-radius:3px"></div></div>
+            <div class="sw-lbl">Ink #333333</div>
+          </div>
+        </div>
+        <div class="compare-col ds-mat3">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Material 3 · Expressive</span><span class="compare-head-sub">neutral tonal</span></div>
+          <div class="compare-body">
+            <div class="sw-row"><div class="sw" style="background:#FAFAFA;border:1px solid #D4D4D8"></div><div class="sw" style="background:#E4E4E7"></div><div class="sw" style="background:#F4F4F5"></div><div class="sw" style="background:#FFFFFF;border:1px solid #D4D4D8"></div></div>
+            <div class="sw-lbl">#FAFAFA · #E4E4E7 · #F4F4F5 · #FFF</div>
+            <div style="margin-top:6px" class="sw-row"><div class="sw" style="background:#1C1C1E;height:12px;width:100%;border-radius:3px"></div></div>
+            <div class="sw-lbl">On Surface #1C1C1E · Accent #2B2B2F</div>
+          </div>
+        </div>
+        <div class="compare-col ds-radix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Radix</span><span class="compare-head-sub">pure</span></div>
+          <div class="compare-body">
+            <div class="sw-row"><div class="sw" style="background:#FFFFFF;border:1px solid #E4E4E7"></div><div class="sw" style="background:#FAFAFA"></div><div class="sw" style="background:#F4F4F5"></div><div class="sw" style="background:#E4E4E7"></div></div>
+            <div class="sw-lbl">#FFF · #FAFAFA · #F4F4F5 · #E4E4E7</div>
+            <div style="margin-top:6px" class="sw-row"><div class="sw" style="background:#09090B;height:12px;width:100%;border-radius:3px"></div></div>
+            <div class="sw-lbl">Foreground #09090B</div>
+          </div>
+        </div>
+        <div class="compare-col ds-apple">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Liquid Glass</span><span class="compare-head-sub">translucent</span></div>
+          <div class="compare-body">
+            <div class="sw-row">
+              <div class="sw" style="background:rgba(255,255,255,0.58);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.6)"></div>
+              <div class="sw" style="background:rgba(255,255,255,0.75);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.6)"></div>
+              <div class="sw" style="background:rgba(255,255,255,0.42);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.6)"></div>
+              <div class="sw" style="background:rgba(255,255,255,0.3);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.6)"></div>
+            </div>
+            <div class="sw-lbl">rgba(#FFF, .58 / .75 / .42 / .30)</div>
+            <div style="margin-top:6px" class="sw-row"><div class="sw" style="background:#1C1C1E;height:12px;width:100%;border-radius:3px"></div></div>
+            <div class="sw-lbl">Label #1C1C1E · Accent #1C1C1E</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-note"><strong>Mintrix take.</strong> Even in the neutralised comparison, Mintrix is the only system carrying a <em>warm</em> cast — base <code>#FAF8F5</code> sits at ~6% yellow. The neutralised M3 and Radix both land on cool-white <code>#FAFAFA</code>; Liquid Glass has no fixed base at all — the "paper" is whatever content sits behind the glass, blurred. Removing colour from M3 and Glass reveals their structural fingerprints: M3's soft tinted elevation, Glass's translucent layering.</div>
+    </section>
+
+    <!-- ============ 03 · SEMANTIC ============ -->
+    <section id="semantic" class="section">
+      <div class="section-eyebrow">03 · Foundation</div>
+      <div class="section-title">Semantic colours</div>
+      <div class="section-sub">Success · Warning · Error · Info. The most divergent palette — each system picks a different saturation point.</div>
+
+      <div class="compare-grid">
+        <div class="compare-col ds-mintrix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Mintrix</span><span class="compare-head-sub">muted</span></div>
+          <div class="compare-body tall">
+            <div class="sw-group">
+              <div class="sw-group-label">Success</div>
+              <div class="sw-row"><div class="sw" style="background:#3F7A4A"></div><div class="sw" style="background:#E8EFE6"></div><div class="sw" style="background:#BAD3B8"></div></div>
+            </div>
+            <div class="sw-group">
+              <div class="sw-group-label">Warning</div>
+              <div class="sw-row"><div class="sw" style="background:#8B6914"></div><div class="sw" style="background:#F2EAD8"></div><div class="sw" style="background:#D4B87A"></div></div>
+            </div>
+            <div class="sw-group">
+              <div class="sw-group-label">Error</div>
+              <div class="sw-row"><div class="sw" style="background:#A93F3F"></div><div class="sw" style="background:#F0E2E0"></div><div class="sw" style="background:#D49F9F"></div></div>
+            </div>
+            <div class="sw-group">
+              <div class="sw-group-label">Info</div>
+              <div class="sw-row"><div class="sw" style="background:#333"></div><div class="sw" style="background:#F2EFEC"></div><div class="sw" style="background:#E5E1DC"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="compare-col ds-mat3">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Material 3 · Expressive</span><span class="compare-head-sub">neutral-harmonised</span></div>
+          <div class="compare-body tall">
+            <div class="sw-group">
+              <div class="sw-group-label">Success</div>
+              <div class="sw-row"><div class="sw" style="background:#4A7A4F"></div><div class="sw" style="background:#E5EFE6"></div><div class="sw" style="background:#BAD1BD"></div></div>
+            </div>
+            <div class="sw-group">
+              <div class="sw-group-label">Warning</div>
+              <div class="sw-row"><div class="sw" style="background:#8B6914"></div><div class="sw" style="background:#F2EAD8"></div><div class="sw" style="background:#D4B87A"></div></div>
+            </div>
+            <div class="sw-group">
+              <div class="sw-group-label">Error</div>
+              <div class="sw-row"><div class="sw" style="background:#A93F3F"></div><div class="sw" style="background:#F0E2E0"></div><div class="sw" style="background:#D49F9F"></div></div>
+            </div>
+            <div class="sw-group">
+              <div class="sw-group-label">Info</div>
+              <div class="sw-row"><div class="sw" style="background:#3F3F46"></div><div class="sw" style="background:#F4F4F5"></div><div class="sw" style="background:#D4D4D8"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="compare-col ds-radix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Radix</span><span class="compare-head-sub">bright</span></div>
+          <div class="compare-body tall">
+            <div class="sw-group">
+              <div class="sw-group-label">Success</div>
+              <div class="sw-row"><div class="sw" style="background:#16A34A"></div><div class="sw" style="background:#F0FDF4"></div><div class="sw" style="background:#BBF7D0"></div></div>
+            </div>
+            <div class="sw-group">
+              <div class="sw-group-label">Warning</div>
+              <div class="sw-row"><div class="sw" style="background:#CA8A04"></div><div class="sw" style="background:#FEFCE8"></div><div class="sw" style="background:#FEF08A"></div></div>
+            </div>
+            <div class="sw-group">
+              <div class="sw-group-label">Error</div>
+              <div class="sw-row"><div class="sw" style="background:#DC2626"></div><div class="sw" style="background:#FEF2F2"></div><div class="sw" style="background:#FECACA"></div></div>
+            </div>
+            <div class="sw-group">
+              <div class="sw-group-label">Info</div>
+              <div class="sw-row"><div class="sw" style="background:#2563EB"></div><div class="sw" style="background:#EFF6FF"></div><div class="sw" style="background:#BFDBFE"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="compare-col ds-apple">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Liquid Glass</span><span class="compare-head-sub">muted on frost</span></div>
+          <div class="compare-body tall">
+            <div class="sw-group">
+              <div class="sw-group-label">Success</div>
+              <div class="sw-row"><div class="sw" style="background:#4A7A4F"></div><div class="sw" style="background:rgba(74,122,79,0.2);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.6)"></div><div class="sw" style="background:rgba(74,122,79,0.38);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.6)"></div></div>
+            </div>
+            <div class="sw-group">
+              <div class="sw-group-label">Warning</div>
+              <div class="sw-row"><div class="sw" style="background:#8B6914"></div><div class="sw" style="background:rgba(139,105,20,0.22);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.6)"></div><div class="sw" style="background:rgba(139,105,20,0.4);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.6)"></div></div>
+            </div>
+            <div class="sw-group">
+              <div class="sw-group-label">Error</div>
+              <div class="sw-row"><div class="sw" style="background:#A93F3F"></div><div class="sw" style="background:rgba(169,63,63,0.22);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.6)"></div><div class="sw" style="background:rgba(169,63,63,0.4);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.6)"></div></div>
+            </div>
+            <div class="sw-group">
+              <div class="sw-group-label">Info</div>
+              <div class="sw-row"><div class="sw" style="background:#3C3C43"></div><div class="sw" style="background:rgba(60,60,67,0.15);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.6)"></div><div class="sw" style="background:rgba(60,60,67,0.3);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.6)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-note"><strong>Mintrix take.</strong> Semantics are intentionally desaturated ~40% vs iOS and M3 so they land as information, not alarm. The warning warm-ochre <code>#8B6914</code> is specifically unlike any peer — it harmonises with the paper base rather than interrupting it. Mintrix has no dedicated Info colour — info notes use the neutral Ink palette, because the Pulse indicator owns true system messaging.</div>
+    </section>
+
+    <!-- ============ 04 · TYPOGRAPHY ============ -->
+    <section id="typography" class="section">
+      <div class="section-eyebrow">04 · Foundation</div>
+      <div class="section-title">Typography</div>
+      <div class="section-sub">Default H2 + body rendering in each system's family and weights.</div>
+
+      <div class="compare-grid">
+        <div class="compare-col ds-mintrix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Mintrix</span><span class="compare-head-sub">Plex Sans</span></div>
+          <div class="compare-body">
+            <div class="type-stack">
+              <div class="type-h1">You lead the Science department.</div>
+              <div class="type-body">Mintrix pre-mapped teachers from the Phase&nbsp;4 staff import. Adjust if anything looks off.</div>
+              <div class="type-mono">22/400/-0.01em · 13/400</div>
+            </div>
+          </div>
+        </div>
+        <div class="compare-col ds-mat3">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Material 3 · Expressive</span><span class="compare-head-sub">Roboto</span></div>
+          <div class="compare-body">
+            <div class="type-stack">
+              <div class="type-h1">You lead the Science department.</div>
+              <div class="type-body">Mintrix pre-mapped teachers from the Phase&nbsp;4 staff import. Adjust if anything looks off.</div>
+              <div class="type-mono">22/400/0 · 14/400</div>
+            </div>
+          </div>
+        </div>
+        <div class="compare-col ds-radix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Radix</span><span class="compare-head-sub">Inter</span></div>
+          <div class="compare-body">
+            <div class="type-stack">
+              <div class="type-h1">You lead the Science department.</div>
+              <div class="type-body">Mintrix pre-mapped teachers from the Phase&nbsp;4 staff import. Adjust if anything looks off.</div>
+              <div class="type-mono">22/600/-0.015em · 13/400</div>
+            </div>
+          </div>
+        </div>
+        <div class="compare-col ds-apple">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Liquid Glass</span><span class="compare-head-sub">SF Pro</span></div>
+          <div class="compare-body">
+            <div class="type-stack">
+              <div class="type-h1">You lead the Science department.</div>
+              <div class="type-body">Mintrix pre-mapped teachers from the Phase&nbsp;4 staff import. Adjust if anything looks off.</div>
+              <div class="type-mono">22/700/-0.022em · 13/400</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-note"><strong>Mintrix take.</strong> We use weight 400 on H2 where Apple uses 700 and Radix uses 600. This is a deliberate reading-room choice — Mintrix titles should feel read, not shouted. Plex Sans at 400 carries structure without the visual weight of its peers.</div>
+    </section>
+
+    <!-- ============ 05 · ICONS ============ -->
+    <section id="icons" class="section">
+      <div class="section-eyebrow">05 · Foundation</div>
+      <div class="section-title">Icons</div>
+      <div class="section-sub">Same six glyphs — home, search, bell, inbox, settings, user — rendered in each system's canonical icon library.</div>
+
+      <div class="compare-grid">
+        <div class="compare-col ds-mintrix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Mintrix</span><span class="compare-head-sub">Lucide · outline 1.6</span></div>
+          <div class="compare-body">
+            <div class="icon-row">
+              <i data-lucide="home"></i><i data-lucide="search"></i><i data-lucide="bell"></i><i data-lucide="inbox"></i><i data-lucide="settings"></i><i data-lucide="user"></i>
+            </div>
+            <div class="type-mono">20px · stroke 1.6 · round caps</div>
+          </div>
+        </div>
+        <div class="compare-col ds-mat3">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Material 3 · Expressive</span><span class="compare-head-sub">Material Symbols</span></div>
+          <div class="compare-body">
+            <div class="icon-row">
+              <span class="material-symbols-outlined">home</span>
+              <span class="material-symbols-outlined">search</span>
+              <span class="material-symbols-outlined">notifications</span>
+              <span class="material-symbols-outlined">inbox</span>
+              <span class="material-symbols-outlined">settings</span>
+              <span class="material-symbols-outlined">person</span>
+            </div>
+            <div class="type-mono">20px · wght 300 · fill 0</div>
+          </div>
+        </div>
+        <div class="compare-col ds-radix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Radix</span><span class="compare-head-sub">Radix Icons · 15px</span></div>
+          <div class="compare-body">
+            <div class="icon-row" style="gap:16px">
+              <i data-lucide="home" style="width:15px;height:15px"></i><i data-lucide="search" style="width:15px;height:15px"></i><i data-lucide="bell" style="width:15px;height:15px"></i><i data-lucide="inbox" style="width:15px;height:15px"></i><i data-lucide="settings" style="width:15px;height:15px"></i><i data-lucide="user" style="width:15px;height:15px"></i>
+            </div>
+            <div class="type-mono">15px · stroke 1.4 · geometric</div>
+          </div>
+        </div>
+        <div class="compare-col ds-apple">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Liquid Glass</span><span class="compare-head-sub">SF Symbols · filled</span></div>
+          <div class="compare-body">
+            <div class="icon-row" style="color:#1C1C1E">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79L19 21.49 20.49 20zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2m6-6V11c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2m0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94a1 1 0 0 0 0-1.88l-2.03-.9.37-2.2c.05-.3-.05-.6-.26-.82l-1.36-1.36c-.22-.22-.52-.31-.82-.26l-2.2.37-.9-2.03a1 1 0 0 0-1.88 0l-.9 2.03-2.2-.37c-.3-.05-.6.05-.82.26L4.78 7.14c-.22.22-.31.52-.26.82l.37 2.2-2.03.9a1 1 0 0 0 0 1.88l2.03.9-.37 2.2c-.05.3.05.6.26.82l1.36 1.36c.22.22.52.31.82.26l2.2-.37.9 2.03a1 1 0 0 0 1.88 0l.9-2.03 2.2.37c.3.05.6-.05.82-.26l1.36-1.36c.22-.22.31-.52.26-.82l-.37-2.2zM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"/></svg>
+            </div>
+            <div class="type-mono">22px · filled · rounded geometry</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-note"><strong>Mintrix take.</strong> Outline stroke 1.6px is deliberate — heavier than Radix (1.4, reads thin) and lighter than Apple's filled treatment (reads assertive). Material 3's variable-axis icons are powerful but overkill for Mintrix's calm register. Lucide's line-art sits in harmony with the paper surface.</div>
+    </section>
+
+    <!-- ============ 06 · BUTTONS ============ -->
+    <section id="buttons" class="section">
+      <div class="section-eyebrow">06 · Component</div>
+      <div class="section-title">Buttons</div>
+      <div class="section-sub">Primary · Secondary · Ghost · Danger. Height, radius, weight, and shadow diverge more than colour does.</div>
+
+      <div class="compare-grid">
+        <div class="compare-col ds-mintrix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Mintrix</span><span class="compare-head-sub">40 · 12 · flat</span></div>
+          <div class="compare-body">
+            <div class="row"><button class="cmp-btn cmp-btn-primary">Save &amp; continue</button><button class="cmp-btn cmp-btn-secondary">Back</button></div>
+            <div class="row"><button class="cmp-btn cmp-btn-ghost">Skip</button><button class="cmp-btn cmp-btn-danger">Remove</button></div>
+          </div>
+        </div>
+        <div class="compare-col ds-mat3">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Material 3 · Expressive</span><span class="compare-head-sub">40 · 100 · elevated</span></div>
+          <div class="compare-body">
+            <div class="row"><button class="cmp-btn cmp-btn-primary">Save &amp; continue</button><button class="cmp-btn cmp-btn-secondary">Back</button></div>
+            <div class="row"><button class="cmp-btn cmp-btn-ghost">Skip</button><button class="cmp-btn cmp-btn-danger">Remove</button></div>
+          </div>
+        </div>
+        <div class="compare-col ds-radix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Radix</span><span class="compare-head-sub">36 · 6 · sharp</span></div>
+          <div class="compare-body">
+            <div class="row"><button class="cmp-btn cmp-btn-primary">Save &amp; continue</button><button class="cmp-btn cmp-btn-outline">Back</button></div>
+            <div class="row"><button class="cmp-btn cmp-btn-ghost">Skip</button><button class="cmp-btn cmp-btn-danger">Remove</button></div>
+          </div>
+        </div>
+        <div class="compare-col ds-apple">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Liquid Glass</span><span class="compare-head-sub">44 · 10 · weighted</span></div>
+          <div class="compare-body">
+            <div class="row"><button class="cmp-btn cmp-btn-primary">Save &amp; continue</button><button class="cmp-btn cmp-btn-secondary">Back</button></div>
+            <div class="row"><button class="cmp-btn cmp-btn-ghost">Skip</button><button class="cmp-btn cmp-btn-danger">Remove</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-note"><strong>Mintrix take.</strong> Now that all four systems share a neutral accent (charcoal to black), shape is the full differentiator. Mintrix 40 × 12 · M3 Expressive's fully-rounded 100 px pill · Radix's 36 × 6 sharp · Liquid Glass's 44 × 14 with gradient fill and inner highlight. Same colour, four ergonomics. Glass still reads <em>tactile</em> — the gradient + inset highlight survives the neutralisation, because the hardware-button quality comes from the layer stack, not the hue. Mintrix hover is <code>opacity: 0.88</code> — never a background change — to keep the chrome silent.</div>
+    </section>
+
+    <!-- ============ 07 · INPUTS ============ -->
+    <section id="inputs" class="section">
+      <div class="section-eyebrow">07 · Component</div>
+      <div class="section-title">Form inputs</div>
+      <div class="section-sub">Text field · select · toggle. Apple and M3 invert the usual treatment.</div>
+
+      <div class="compare-grid">
+        <div class="compare-col ds-mintrix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Mintrix</span><span class="compare-head-sub">hairline</span></div>
+          <div class="compare-body">
+            <input class="cmp-input" placeholder="School name"/>
+            <div class="row" style="justify-content:space-between"><span style="font-size:12px;color:var(--sub)">Copilot</span><span class="cmp-toggle on"></span></div>
+          </div>
+        </div>
+        <div class="compare-col ds-mat3">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Material 3 · Expressive</span><span class="compare-head-sub">filled</span></div>
+          <div class="compare-body">
+            <input class="cmp-input" placeholder="School name"/>
+            <div class="row" style="justify-content:space-between"><span style="font-size:12px;color:var(--sub)">Copilot</span><span class="cmp-toggle on"></span></div>
+          </div>
+        </div>
+        <div class="compare-col ds-radix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Radix</span><span class="compare-head-sub">clean</span></div>
+          <div class="compare-body">
+            <input class="cmp-input" placeholder="School name"/>
+            <div class="row" style="justify-content:space-between"><span style="font-size:12px;color:var(--sub)">Copilot</span><span class="cmp-toggle on"></span></div>
+          </div>
+        </div>
+        <div class="compare-col ds-apple">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Liquid Glass</span><span class="compare-head-sub">glassy</span></div>
+          <div class="compare-body">
+            <input class="cmp-input" placeholder="School name"/>
+            <div class="row" style="justify-content:space-between"><span style="font-size:12px;color:var(--sub)">Copilot</span><span class="cmp-toggle on"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 · CARDS ============ -->
+    <section id="cards" class="section">
+      <div class="section-eyebrow">08 · Component</div>
+      <div class="section-title">Cards</div>
+      <div class="section-sub">Feature card with icon + title + body.</div>
+
+      <div class="compare-grid">
+        <div class="compare-col ds-mintrix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Mintrix</span><span class="compare-head-sub">L0 flat</span></div>
+          <div class="compare-body">
+            <div class="cmp-card"><h4>Approval queue</h4><p>As the system builds confidence, proposals appear here. You decide.</p></div>
+          </div>
+        </div>
+        <div class="compare-col ds-mat3">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Material 3 · Expressive</span><span class="compare-head-sub">elevated</span></div>
+          <div class="compare-body">
+            <div class="cmp-card"><h4>Approval queue</h4><p>As the system builds confidence, proposals appear here. You decide.</p></div>
+          </div>
+        </div>
+        <div class="compare-col ds-radix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Radix</span><span class="compare-head-sub">sharp border</span></div>
+          <div class="compare-body">
+            <div class="cmp-card"><h4>Approval queue</h4><p>As the system builds confidence, proposals appear here. You decide.</p></div>
+          </div>
+        </div>
+        <div class="compare-col ds-apple">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Liquid Glass</span><span class="compare-head-sub">grouped</span></div>
+          <div class="compare-body">
+            <div class="cmp-card"><h4>Approval queue</h4><p>As the system builds confidence, proposals appear here. You decide.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 09 · TAGS ============ -->
+    <section id="tags" class="section">
+      <div class="section-eyebrow">09 · Component</div>
+      <div class="section-title">Tags &amp; chips · semantic</div>
+      <div class="section-sub">Success · Warning · Error · Info pill tags. Shows how much each palette's saturation shifts the tone.</div>
+
+      <div class="compare-grid">
+        <div class="compare-col ds-mintrix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Mintrix</span><span class="compare-head-sub">muted</span></div>
+          <div class="compare-body">
+            <div class="row"><span class="cmp-tag cmp-tag-success">Live</span><span class="cmp-tag cmp-tag-warning">Day 1 of 14</span><span class="cmp-tag cmp-tag-error">Failed</span><span class="cmp-tag cmp-tag-info">Draft</span></div>
+            <div class="row" style="margin-top:4px"><span class="cmp-chip">Physics · Ch 4</span><span class="cmp-chip accent">@ Ms. Nair</span></div>
+          </div>
+        </div>
+        <div class="compare-col ds-mat3">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Material 3 · Expressive</span><span class="compare-head-sub">chips</span></div>
+          <div class="compare-body">
+            <div class="row"><span class="cmp-tag cmp-tag-success">Live</span><span class="cmp-tag cmp-tag-warning">Day 1 of 14</span><span class="cmp-tag cmp-tag-error">Failed</span><span class="cmp-tag cmp-tag-info">Draft</span></div>
+            <div class="row" style="margin-top:4px"><span class="cmp-chip">Physics · Ch 4</span><span class="cmp-chip accent">@ Ms. Nair</span></div>
+          </div>
+        </div>
+        <div class="compare-col ds-radix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Radix</span><span class="compare-head-sub">badges</span></div>
+          <div class="compare-body">
+            <div class="row"><span class="cmp-tag cmp-tag-success">Live</span><span class="cmp-tag cmp-tag-warning">Day 1 of 14</span><span class="cmp-tag cmp-tag-error">Failed</span><span class="cmp-tag cmp-tag-info">Draft</span></div>
+            <div class="row" style="margin-top:4px"><span class="cmp-chip">Physics · Ch 4</span><span class="cmp-chip accent">@ Ms. Nair</span></div>
+          </div>
+        </div>
+        <div class="compare-col ds-apple">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Liquid Glass</span><span class="compare-head-sub">pills</span></div>
+          <div class="compare-body">
+            <div class="row"><span class="cmp-tag cmp-tag-success">Live</span><span class="cmp-tag cmp-tag-warning">Day 1 of 14</span><span class="cmp-tag cmp-tag-error">Failed</span><span class="cmp-tag cmp-tag-info">Draft</span></div>
+            <div class="row" style="margin-top:4px"><span class="cmp-chip">Physics · Ch 4</span><span class="cmp-chip accent">@ Ms. Nair</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10 · BANNERS ============ -->
+    <section id="banners" class="section">
+      <div class="section-eyebrow">10 · Component</div>
+      <div class="section-title">Alerts &amp; banners · semantic</div>
+      <div class="section-sub">All four semantic states rendered in each system. The clearest test of how each palette handles density.</div>
+
+      <div class="compare-grid">
+        <div class="compare-col ds-mintrix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Mintrix</span><span class="compare-head-sub">muted</span></div>
+          <div class="compare-body tall">
+            <div class="cmp-banner cmp-banner-info"><i data-lucide="info" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><div class="cmp-banner-title">Staff activation</div><div class="cmp-banner-body">Emails go out after Phase&nbsp;5.</div></div></div>
+            <div class="cmp-banner cmp-banner-success"><i data-lucide="check-circle" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><div class="cmp-banner-title">Trust setup complete</div><div class="cmp-banner-body">Portfolio is live.</div></div></div>
+            <div class="cmp-banner cmp-banner-warning"><i data-lucide="alert-triangle" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><div class="cmp-banner-title">2 teachers pending</div><div class="cmp-banner-body">Send reminder.</div></div></div>
+            <div class="cmp-banner cmp-banner-error"><i data-lucide="alert-circle" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><div class="cmp-banner-title">CSV import failed</div><div class="cmp-banner-body">3 rows missing fields.</div></div></div>
+          </div>
+        </div>
+        <div class="compare-col ds-mat3">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Material 3 · Expressive</span><span class="compare-head-sub">filled</span></div>
+          <div class="compare-body tall">
+            <div class="cmp-banner cmp-banner-info"><span class="material-symbols-outlined" style="font-size:16px">info</span><div><div class="cmp-banner-title">Staff activation</div><div class="cmp-banner-body">Emails go out after Phase 5.</div></div></div>
+            <div class="cmp-banner cmp-banner-success"><span class="material-symbols-outlined" style="font-size:16px">check_circle</span><div><div class="cmp-banner-title">Trust setup complete</div><div class="cmp-banner-body">Portfolio is live.</div></div></div>
+            <div class="cmp-banner cmp-banner-warning"><span class="material-symbols-outlined" style="font-size:16px">warning</span><div><div class="cmp-banner-title">2 teachers pending</div><div class="cmp-banner-body">Send reminder.</div></div></div>
+            <div class="cmp-banner cmp-banner-error"><span class="material-symbols-outlined" style="font-size:16px">error</span><div><div class="cmp-banner-title">CSV import failed</div><div class="cmp-banner-body">3 rows missing fields.</div></div></div>
+          </div>
+        </div>
+        <div class="compare-col ds-radix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Radix</span><span class="compare-head-sub">bright</span></div>
+          <div class="compare-body tall">
+            <div class="cmp-banner cmp-banner-info"><i data-lucide="info" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><div class="cmp-banner-title">Staff activation</div><div class="cmp-banner-body">Emails go out after Phase 5.</div></div></div>
+            <div class="cmp-banner cmp-banner-success"><i data-lucide="check-circle" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><div class="cmp-banner-title">Trust setup complete</div><div class="cmp-banner-body">Portfolio is live.</div></div></div>
+            <div class="cmp-banner cmp-banner-warning"><i data-lucide="alert-triangle" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><div class="cmp-banner-title">2 teachers pending</div><div class="cmp-banner-body">Send reminder.</div></div></div>
+            <div class="cmp-banner cmp-banner-error"><i data-lucide="alert-circle" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><div class="cmp-banner-title">CSV import failed</div><div class="cmp-banner-body">3 rows missing fields.</div></div></div>
+          </div>
+        </div>
+        <div class="compare-col ds-apple">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Liquid Glass</span><span class="compare-head-sub">vivid</span></div>
+          <div class="compare-body tall">
+            <div class="cmp-banner cmp-banner-info"><i data-lucide="info" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><div class="cmp-banner-title">Staff activation</div><div class="cmp-banner-body">Emails go out after Phase 5.</div></div></div>
+            <div class="cmp-banner cmp-banner-success"><i data-lucide="check-circle" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><div class="cmp-banner-title">Trust setup complete</div><div class="cmp-banner-body">Portfolio is live.</div></div></div>
+            <div class="cmp-banner cmp-banner-warning"><i data-lucide="alert-triangle" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><div class="cmp-banner-title">2 teachers pending</div><div class="cmp-banner-body">Send reminder.</div></div></div>
+            <div class="cmp-banner cmp-banner-error"><i data-lucide="alert-circle" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i><div><div class="cmp-banner-title">CSV import failed</div><div class="cmp-banner-body">3 rows missing fields.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-note"><strong>Mintrix take.</strong> With all four systems neutralised to a common register, semantic saturation is now the differentiator. Mintrix and neutralised-M3 share the same muted ochre warning <code>#8B6914</code> and rust error <code>#A93F3F</code> — earth tones that harmonise with paper. Radix leans slightly brighter (its <code>#16A34A</code> success and <code>#DC2626</code> error still read as web-UI). Liquid Glass's semantics are the most constrained here: because they're layered as rgba over frost, they can't shout even if they wanted to. Neutral chrome + muted semantics = no colour hierarchy noise.</div>
+    </section>
+
+    <!-- ============ 11 · EMPTY STATE ============ -->
+    <section id="empty" class="section">
+      <div class="section-eyebrow">11 · Component</div>
+      <div class="section-title">Empty state</div>
+      <div class="section-sub">How each system fills the null. Copy is the biggest divergence — Mintrix speaks in first person; others don't.</div>
+
+      <div class="compare-grid">
+        <div class="compare-col ds-mintrix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Mintrix</span><span class="compare-head-sub">first-person</span></div>
+          <div class="compare-body">
+            <div class="cmp-empty"><div class="cmp-empty-icon"><i data-lucide="inbox" style="width:20px;height:20px"></i></div><h5>No approvals waiting.</h5><p>I'll surface them here when they need you.</p></div>
+          </div>
+        </div>
+        <div class="compare-col ds-mat3">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Material 3 · Expressive</span><span class="compare-head-sub">neutral</span></div>
+          <div class="compare-body">
+            <div class="cmp-empty"><div class="cmp-empty-icon"><span class="material-symbols-outlined">inbox</span></div><h5>No approvals</h5><p>Your approval queue is currently empty.</p></div>
+          </div>
+        </div>
+        <div class="compare-col ds-radix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Radix</span><span class="compare-head-sub">terse</span></div>
+          <div class="compare-body">
+            <div class="cmp-empty"><div class="cmp-empty-icon"><i data-lucide="inbox" style="width:20px;height:20px"></i></div><h5>Empty inbox</h5><p>No items to review.</p></div>
+          </div>
+        </div>
+        <div class="compare-col ds-apple">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Liquid Glass</span><span class="compare-head-sub">heroic</span></div>
+          <div class="compare-body">
+            <div class="cmp-empty" style="padding:32px 16px"><div class="cmp-empty-icon" style="width:56px;height:56px;background:transparent"><i data-lucide="inbox" style="width:40px;height:40px;color:var(--muted)"></i></div><h5 style="font-size:17px;font-weight:600">No Approvals</h5><p style="font-size:13px">New approvals will appear here.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-note"><strong>Mintrix take.</strong> Empty copy is <em>the</em> Mintrix voice marker — the system speaks as "I". Other systems use passive neutral state descriptions. The difference matters: our users trust the system more when it acknowledges itself as the actor.</div>
+    </section>
+
+    <!-- ============ 12 · MODAL ============ -->
+    <section id="modals" class="section">
+      <div class="section-eyebrow">12 · Component</div>
+      <div class="section-title">Modals · dialog</div>
+      <div class="section-sub">Same content, four architectures.</div>
+
+      <div class="compare-grid">
+        <div class="compare-col ds-mintrix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Mintrix</span><span class="compare-head-sub">left-align</span></div>
+          <div class="compare-body">
+            <div class="cmp-modal"><h5>Remove Junior School?</h5><p>Admin and staff access revoked. Records retained 30 days.</p><div class="cmp-modal-actions"><button class="cmp-btn cmp-btn-secondary">Cancel</button><button class="cmp-btn cmp-btn-danger">Remove</button></div></div>
+          </div>
+        </div>
+        <div class="compare-col ds-mat3">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Material 3 · Expressive</span><span class="compare-head-sub">left-align</span></div>
+          <div class="compare-body">
+            <div class="cmp-modal"><h5>Remove Junior School?</h5><p>Admin and staff access revoked. Records retained 30 days.</p><div class="cmp-modal-actions"><button class="cmp-btn cmp-btn-ghost">Cancel</button><button class="cmp-btn cmp-btn-ghost" style="color:var(--error)">Remove</button></div></div>
+          </div>
+        </div>
+        <div class="compare-col ds-radix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Radix</span><span class="compare-head-sub">compact</span></div>
+          <div class="compare-body">
+            <div class="cmp-modal"><h5>Remove Junior School?</h5><p>Admin and staff access revoked. Records retained 30 days.</p><div class="cmp-modal-actions"><button class="cmp-btn cmp-btn-outline">Cancel</button><button class="cmp-btn cmp-btn-danger">Remove</button></div></div>
+          </div>
+        </div>
+        <div class="compare-col ds-apple">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Liquid Glass</span><span class="compare-head-sub">centered · split</span></div>
+          <div class="compare-body">
+            <div class="cmp-modal"><h5>Remove Junior School?</h5><p>Admin and staff access revoked. Records retained 30 days.</p><div class="cmp-modal-actions"><button class="cmp-btn">Cancel</button><button class="cmp-btn cmp-btn-danger">Remove</button></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-note"><strong>Mintrix take.</strong> Destructive actions sit on the right (Western reading order ends there — the eye lands last). Liquid Glass's stacked cancel/confirm pattern is correct on mobile but reads wrong on desktop. M3 Expressive's text-only "Remove" relies on colour alone — accessibility edge case. Mintrix fills the danger button for unambiguous intent.</div>
+    </section>
+
+    <!-- ============ 13 · SIDEBAR ============ -->
+    <section id="sidebar" class="section">
+      <div class="section-eyebrow">13 · Navigation</div>
+      <div class="section-title">Sidebar variants</div>
+      <div class="section-sub">Same information — user + 5 nav destinations — rendered in each system's canonical sidebar style. This is where philosophical differences show up most clearly.</div>
+
+      <div class="compare-grid">
+        <div class="compare-col ds-mintrix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Mintrix</span><span class="compare-head-sub">phase tracker</span></div>
+          <div class="compare-body tall" style="padding:12px 10px">
+            <div class="sb-demo">
+              <div class="sb-head">
+                <div style="width:28px;height:28px;border-radius:50%;background:var(--indent);display:grid;place-items:center;font-size:10px;font-weight:600;color:var(--sub)">AK</div>
+                <div><div class="sb-head-name">Ananya K.</div><div class="sb-head-sub">Principal</div></div>
+              </div>
+              <div class="sb-label">First-run</div>
+              <div class="sb-item done"><div class="sb-circle">✓</div>Profile</div>
+              <div class="sb-item done"><div class="sb-circle">✓</div>System overview</div>
+              <div class="sb-item active"><div class="sb-circle">3</div>Approval boundaries</div>
+              <div class="sb-item"><div class="sb-circle">4</div>Calibration queue</div>
+              <div class="sb-item" style="opacity:.45"><div class="sb-circle">5</div>Principal home</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-col ds-mat3">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Material 3 · Expressive</span><span class="compare-head-sub">nav drawer · pill</span></div>
+          <div class="compare-body tall" style="padding:12px 10px">
+            <div class="sb-demo">
+              <div class="sb-head">
+                <div style="width:36px;height:36px;border-radius:50%;background:#E4E4E7;color:#1C1C1E;display:grid;place-items:center;font-size:13px;font-weight:500">AK</div>
+                <div><div class="sb-head-name">Ananya K.</div><div class="sb-head-sub">Principal</div></div>
+              </div>
+              <div class="sb-divider"></div>
+              <div class="sb-item"><div class="sb-pill"><span class="material-symbols-outlined">home</span></div>Home</div>
+              <div class="sb-item"><div class="sb-pill"><span class="material-symbols-outlined">library_books</span></div>Library</div>
+              <div class="sb-item active"><div class="sb-pill"><span class="material-symbols-outlined">inbox</span></div>Inbox</div>
+              <div class="sb-item"><div class="sb-pill"><span class="material-symbols-outlined">bar_chart</span></div>Reports</div>
+              <div class="sb-item"><div class="sb-pill"><span class="material-symbols-outlined">settings</span></div>Settings</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-col ds-radix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Radix</span><span class="compare-head-sub">minimal · flat</span></div>
+          <div class="compare-body tall" style="padding:12px 10px">
+            <div class="sb-demo">
+              <div class="sb-head">
+                <div style="width:28px;height:28px;border-radius:6px;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-size:10px;font-weight:600">AK</div>
+                <div><div class="sb-head-name">Ananya K.</div><div class="sb-head-sub">Principal</div></div>
+              </div>
+              <div class="sb-label">Navigation</div>
+              <div class="sb-item"><i data-lucide="home" style="width:14px;height:14px"></i>Home</div>
+              <div class="sb-item"><i data-lucide="book" style="width:14px;height:14px"></i>Library</div>
+              <div class="sb-item active"><i data-lucide="inbox" style="width:14px;height:14px"></i>Inbox</div>
+              <div class="sb-item"><i data-lucide="bar-chart-2" style="width:14px;height:14px"></i>Reports</div>
+              <div class="sb-label" style="margin-top:6px">Workspace</div>
+              <div class="sb-item"><i data-lucide="settings" style="width:14px;height:14px"></i>Settings</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-col ds-apple">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Liquid Glass</span><span class="compare-head-sub">grouped list</span></div>
+          <div class="compare-body tall" style="padding:12px 10px">
+            <div class="sb-demo">
+              <div class="sb-label">MAIN</div>
+              <div class="sb-item active"><div class="ios-icon"><i data-lucide="home" style="width:16px;height:16px"></i></div>Home<i data-lucide="chevron-right" class="sb-chev" style="width:14px;height:14px"></i></div>
+              <div class="sb-item"><div class="ios-icon"><i data-lucide="book" style="width:16px;height:16px"></i></div>Library<i data-lucide="chevron-right" class="sb-chev" style="width:14px;height:14px"></i></div>
+              <div class="sb-item"><div class="ios-icon"><i data-lucide="inbox" style="width:16px;height:16px"></i></div>Inbox<i data-lucide="chevron-right" class="sb-chev" style="width:14px;height:14px"></i></div>
+              <div class="sb-item"><div class="ios-icon"><i data-lucide="bar-chart-2" style="width:16px;height:16px"></i></div>Reports<i data-lucide="chevron-right" class="sb-chev" style="width:14px;height:14px"></i></div>
+              <div class="sb-label">WORKSPACE</div>
+              <div class="sb-item"><div class="ios-icon"><i data-lucide="settings" style="width:16px;height:16px"></i></div>Settings<i data-lucide="chevron-right" class="sb-chev" style="width:14px;height:14px"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-note"><strong>Mintrix take.</strong> Our sidebar is the only one that encodes <em>state progression</em> — done (✓ green) / active / locked. That's because the onboarding wizard is the first shell every user hits, and the sidebar doubles as a task tracker. With colour removed from M3 and Glass, the structural differences become easier to see: M3's full-width pill sweep of the active row, Glass's translucent chip floating over blurred substrate, Radix's hairline-subtle highlight, Mintrix's 2 px accent border + numbered phase circle. Our encoding is the only one that answers "how much is done?" at a glance — the others just answer "where am I?".</div>
+    </section>
+
+    <!-- ============ 14 · PULSE (Mintrix exclusive) ============ -->
+    <section id="pulse" class="section">
+      <div class="section-eyebrow">14 · Brand · exclusive</div>
+      <div class="section-title">Status indicator · the Pulse</div>
+      <div class="section-sub">The Mintrix Pulse is a product-specific primitive with no direct peer. Shown here alongside the closest analogue each system offers.</div>
+
+      <div class="compare-grid">
+        <div class="compare-col ds-mintrix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Mintrix</span><span class="compare-head-sub">4-state Pulse</span></div>
+          <div class="compare-body">
+            <div class="pulse-box"><span class="pulse-dot" style="background:#A6A6A6;box-shadow:none"></span><span style="color:var(--sub)">Normal</span></div>
+            <div class="pulse-box"><span class="pulse-dot" style="background:#8B6914;box-shadow:0 0 0 3px rgba(139,105,20,.15)"></span><span style="color:#8B6914">Calibrating · Day 1 of 14</span></div>
+            <div class="pulse-box"><span class="pulse-dot" style="background:#3F7A4A;box-shadow:0 0 0 3px rgba(63,122,74,.15)"></span><span style="color:#3F7A4A">Exam Mode · Boards</span></div>
+            <div class="pulse-box"><span class="pulse-dot" style="background:#A93F3F;box-shadow:0 0 0 3px rgba(169,63,63,.15);animation:pulse-alert 1.4s ease-in-out infinite"></span><span style="color:#A93F3F">Alert · Attendance anomaly</span></div>
+          </div>
+        </div>
+        <div class="compare-col ds-mat3">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Material 3 · Expressive</span><span class="compare-head-sub">snackbar / chip</span></div>
+          <div class="compare-body">
+            <div style="padding:10px 14px;background:#322F35;color:#F4EFF4;border-radius:4px;font-size:12px">System calibrating · Day 1 of 14</div>
+            <div class="cmp-tag cmp-tag-warning" style="align-self:flex-start">Warning · Attendance</div>
+            <div style="font-size:11px;color:var(--muted);font-style:italic;margin-top:auto">No canonical 4-state system signal — uses snackbars or chips.</div>
+          </div>
+        </div>
+        <div class="compare-col ds-radix">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Radix</span><span class="compare-head-sub">toast</span></div>
+          <div class="compare-body">
+            <div style="padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:12px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--warning)"></span>System calibrating</div>
+            <div style="padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:12px;display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--error)"></span>Alert · Attendance anomaly</div>
+            <div style="font-size:11px;color:var(--muted);font-style:italic;margin-top:auto">Dot + label toast — no persistent header indicator.</div>
+          </div>
+        </div>
+        <div class="compare-col ds-apple">
+          <div class="compare-head"><span class="compare-head-dot"></span><span class="compare-head-name">Liquid Glass</span><span class="compare-head-sub">Dynamic Island</span></div>
+          <div class="compare-body">
+            <div style="padding:8px 16px;background:#000;color:#fff;border-radius:20px;font-size:12px;display:inline-flex;align-items:center;gap:8px;align-self:center"><span style="width:8px;height:8px;border-radius:50%;background:#8B6914"></span>Calibrating · Day 1</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">Dynamic Island — live-activity pill. App-scoped, not shell-scoped.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-note"><strong>Why Pulse exists.</strong> School OS has persistent system modes — <em>Calibration</em> (14-day learning window), <em>Exam Mode</em> (locked-down scoring), <em>Alert</em> (attendance/fee anomaly). These are not ephemeral events like a toast; they're system states that must remain visible while the user works. None of the peer systems have an equivalent persistent-mode indicator in the top bar — they'd all use transient surfaces (M3's snackbar, Radix's toast, Liquid Glass's Dynamic Island pill). The Pulse is ours because the product needs it.</div>
+    </section>
+
+    <!-- ============ VERDICT ============ -->
+    <section id="verdict" class="section">
+      <div class="section-eyebrow">15 · Verdict</div>
+      <div class="section-title">Where Mintrix sits</div>
+      <div class="section-sub">A summary of intentional choices — and the trade-offs.</div>
+
+      <div style="display:grid;grid-template-columns:220px 1fr;gap:16px">
+        <div style="font-size:13px;font-weight:500;color:#333">Warm over cool</div>
+        <div style="font-size:13px;color:#4D4D4D;line-height:1.55">Base #FAF8F5 is the only warm surface among the four. Registers as "paper" rather than "screen" — reduces cognitive weight over long sessions typical of a school OS.</div>
+
+        <div style="font-size:13px;font-weight:500;color:#333;margin-top:14px">Flat over elevated</div>
+        <div style="font-size:13px;color:#4D4D4D;line-height:1.55;margin-top:14px">No shadows below L2. Where M3 uses elevation to signal hierarchy, we use Indent (#F2EFEC). Faster to render, more predictable in dark mode, and visually quieter.</div>
+
+        <div style="font-size:13px;font-weight:500;color:#333;margin-top:14px">Muted over saturated</div>
+        <div style="font-size:13px;color:#4D4D4D;line-height:1.55;margin-top:14px">Semantic colours sit at 30–40% of the saturation Radix and out-of-the-box iOS use. "Success" feels like acknowledgement, not a victory lap — important when every child's attendance is a daily success signal. This page neutralises M3 and Glass so the comparison is fair; in their default forms both would still read more "alarming" than Mintrix.</div>
+
+        <div style="font-size:13px;font-weight:500;color:#333;margin-top:14px">First-person voice</div>
+        <div style="font-size:13px;color:#4D4D4D;line-height:1.55;margin-top:14px"><em>"I'll surface them here when they need you."</em> Empty states and system messages speak as "I" — the Mintrix agent acknowledging itself as actor. Unique in the set; aligns with the "labeled AI actions" non-negotiable.</div>
+
+        <div style="font-size:13px;font-weight:500;color:#333;margin-top:14px">Persistent mode signal</div>
+        <div style="font-size:13px;color:#4D4D4D;line-height:1.55;margin-top:14px">Pulse is a product primitive, not a generic pattern. Calibration / Exam Mode / Alert are <em>system</em> states that persist for days or weeks — none of the peer systems have this affordance baked into their shell.</div>
+
+        <div style="font-size:13px;font-weight:500;color:#333;margin-top:14px">Plex Sans over system</div>
+        <div style="font-size:13px;color:#4D4D4D;line-height:1.55;margin-top:14px">IBM Plex Sans keeps a consistent reading surface across Windows / iOS / Android / Linux. System fonts (Apple's SF, Google's Roboto) would drift persona-specific quality across the 8-persona product; Plex is a single anchor.</div>
+
+        <div style="font-size:13px;font-weight:500;color:#333;margin-top:14px">Solid over glass</div>
+        <div style="font-size:13px;color:#4D4D4D;line-height:1.55;margin-top:14px">Liquid Glass is beautiful on marketing surfaces and hardware-backed OSes where GPU-accelerated blur is free. On a 1,200-row fee-collection table rendered in a school's 5-year-old Chromebook, <code style="background:#F2EFEC;padding:1px 4px;border-radius:3px;font-size:12px">backdrop-filter: blur()</code> is expensive. Solid surfaces also age better: design trends shift every 2–3 years, and glass has already cycled in and out twice.</div>
+      </div>
+
+      <div class="section-note" style="margin-top:28px"><strong>Trade-offs we've accepted.</strong> Flat + muted means Mintrix reads quieter than its peers — less "app store screenshot" appeal. Plex Sans loads slower than system fonts. The absence of elevation shadows means visual hierarchy relies entirely on Hairlines and Indent fills — it works, but requires discipline. These are the right prices for a school OS that runs 8–12 hours a day on teachers' and principals' screens.</div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+lucide.createIcons();
+
+// Smooth scroll for TOC
+document.querySelectorAll('.toc a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+});
+
+// Active-section highlight
+const sections = document.querySelectorAll('.section');
+const links = document.querySelectorAll('.toc a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      links.forEach(l => {
+        if (l.getAttribute('href') === '#' + id) {
+          l.style.background = '#F2EFEC';
+          l.style.color = '#333';
+        } else {
+          l.style.background = '';
+          l.style.color = '';
+        }
+      });
+    }
+  });
+}, { rootMargin:'-20% 0px -70% 0px' });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

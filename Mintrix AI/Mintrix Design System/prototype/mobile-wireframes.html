@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mintrix — Mobile Wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;padding:0;font-family:'IBM Plex Sans',system-ui,sans-serif;background:#f0eee9;height:100vh;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+@keyframes mtxbounce{0%,80%,100%{transform:translateY(0);opacity:.3}40%{transform:translateY(-3px);opacity:1}}
+@keyframes mtxblink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.phone *::-webkit-scrollbar{width:0;height:0}
+
+/* ====== Toolbar ====== */
+.toolbar{position:fixed;top:0;left:0;right:0;height:52px;background:rgba(250,248,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.08);display:flex;align-items:center;padding:0 16px;gap:14px;z-index:50;font-size:12px;color:#333}
+.tb-left{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.tb-back{background:none;border:none;color:#4D4D4D;display:flex;align-items:center;gap:4px;font-size:12px}
+.tb-back:hover{color:#1C1B1F}
+.tb-sep{color:#D6D1CB}
+.tb-title{font-weight:600;letter-spacing:-0.01em;color:#1C1B1F}
+.tb-sub{color:#8A8784;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.5px}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.tb-group{display:flex;align-items:center;gap:6px}
+.tb-label{font-size:9px;text-transform:uppercase;letter-spacing:.9px;color:#8A8784;font-weight:600}
+.seg{display:inline-flex;background:#F2EFEC;border-radius:4px;padding:2px;gap:2px}
+.seg button{padding:4px 10px;font-size:11px;font-weight:500;border:none;border-radius:3px;background:transparent;color:#4D4D4D;font-family:inherit}
+.seg button.on{background:#fff;color:#1C1B1F;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.zoom-ctl{display:flex;gap:4px;align-items:center}
+.zoom-btn{width:26px;height:26px;border-radius:4px;border:1px solid rgba(0,0,0,.08);background:#fff;color:#4D4D4D;display:grid;place-items:center}
+.zoom-pct{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#4D4D4D;min-width:40px;text-align:center}
+
+/* ====== Viewport + world ====== */
+.viewport{position:fixed;top:52px;left:0;right:0;bottom:0;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#f0eee9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M120 0H0v120' fill='none' stroke='rgba(0,0,0,.06)' stroke-width='1'/%3E%3C/svg%3E");background-size:120px 120px;cursor:grab}
+.viewport.dragging{cursor:grabbing}
+.world{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform;padding:60px 0 80px;width:max-content}
+
+/* ====== Section + artboard ====== */
+.section{margin-bottom:80px;position:relative}
+.section-head{padding:0 60px 36px}
+.section-title-t{font-size:22px;font-weight:600;color:rgba(40,30,20,.85);letter-spacing:-0.3px;margin-bottom:4px}
+.section-sub-t{font-size:14px;color:rgba(60,50,40,.6)}
+.artboard-row{display:flex;gap:48px;padding:0 60px;align-items:flex-start;width:max-content}
+.artboard{position:relative;flex-shrink:0}
+.artboard-label{position:absolute;bottom:100%;left:0;padding-bottom:8px;font-size:12px;font-weight:500;color:rgba(60,50,40,.7);white-space:nowrap}
+.artboard-inner{width:390px;height:844px;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06);overflow:hidden;background:#fff}
+
+/* ====== Phone screen ====== */
+.phone{width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;font-family:'IBM Plex Sans',system-ui,sans-serif;position:relative}
+
+/* Theme: light (default variables) */
+.phone{
+  --surface:#FAF8F5;--surfaceRaised:#FFFFFF;--indent:#F2EFEC;--surface2:#F4F4F4;
+  --text:#1C1B1F;--textSub:#4D4D4D;--textMuted:#8A8784;
+  --border:#E8E4DF;--borderStrong:#D6D1CB;
+  --accent:#1C1B1F;--accentText:#FAF8F5;
+  --pulseOk:#5B8A72;--pulseWarn:#B8844A;--pulseAlert:#A85C4A;
+  --userBubble:#F2EFEC;
+  background:var(--surface);color:var(--text);
+}
+.phone.dark{
+  --surface:#1C1B1F;--surfaceRaised:#242327;--indent:#2B2A2E;--surface2:#2E2D31;
+  --text:#FAF8F5;--textSub:#B8B5B0;--textMuted:#7A7774;
+  --border:#363438;--borderStrong:#45434A;
+  --accent:#FAF8F5;--accentText:#1C1B1F;
+  --pulseOk:#7EB598;--pulseWarn:#D4A06A;--pulseAlert:#C77D6B;
+  --userBubble:#2B2A2E;
+}
+
+/* Status bar + home indicator */
+.statusbar{height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--surface);font-size:14px;font-weight:600;color:var(--text)}
+.statusbar .sig{display:flex;gap:6px;align-items:center;font-size:11px}
+.statusbar .batt{width:22px;height:11px;border:1.2px solid var(--text);border-radius:2px;position:relative;display:inline-block}
+.statusbar .batt::after{content:'';position:absolute;inset:1px 4px 1px 1px;background:var(--text);border-radius:1px}
+.homeindicator{height:22px;flex-shrink:0;display:grid;place-items:center;background:var(--surface)}
+.homeindicator>div{width:134px;height:5px;border-radius:3px;background:var(--text);opacity:.9}
+
+/* Top bar */
+.topbar{height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.icon-btn{width:40px;height:40px;border-radius:6px;background:transparent;border:none;color:var(--text);display:grid;place-items:center;position:relative}
+.icon-btn.sm{width:32px;height:32px}
+.icon-btn.xs{width:28px;height:28px}
+.topbar-center{display:flex;align-items:center;gap:8px;flex:1;justify-content:center}
+.topbar-title{font-size:14px;font-weight:500;color:var(--text)}
+.topbar-right{display:flex;align-items:center;gap:4px}
+.badge-dot{position:absolute;top:8px;right:8px;width:6px;height:6px;background:var(--pulseAlert);border-radius:50%}
+
+/* Pulse */
+.pulse{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:4px;background:var(--indent);font-size:11px;color:var(--textSub);font-weight:500;letter-spacing:.1px}
+.pulse .dot{width:6px;height:6px;border-radius:50%;background:var(--pulseOk);box-shadow:0 0 0 3px rgba(91,138,114,.13)}
+
+/* Avatar */
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--indent);color:var(--text);display:grid;place-items:center;font-weight:500;font-size:11px;letter-spacing:.2px;flex-shrink:0}
+.avatar.sz-20{width:20px;height:20px;font-size:8px}
+.avatar.sz-32{width:32px;height:32px;font-size:13px}
+
+/* Bottom tabs */
+.bottomtabs{flex-shrink:0;height:64px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--border)}
+.tab-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;color:var(--textMuted)}
+.tab-item.active{color:var(--text)}
+.tab-label{font-size:10px;font-weight:500}
+.tab-badge{position:absolute;top:10px;right:calc(50% - 18px);background:var(--pulseAlert);color:#fff;font-size:9px;font-weight:600;min-width:14px;height:14px;border-radius:7px;padding:0 4px;display:grid;place-items:center;line-height:1}
+
+/* Chip */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:4px;font-size:11px;font-weight:500;white-space:nowrap;background:var(--surfaceRaised);color:var(--text);border:1px solid var(--border)}
+.chip.md{padding:6px 10px;font-size:12px}
+.chip.accent{background:var(--accent);color:var(--accentText);border-color:var(--accent)}
+.chip.ghost{background:transparent;color:var(--textSub);border:1px solid var(--border)}
+
+/* Composer */
+.composer{padding:12px 16px 16px;background:var(--surface);border-top:1px solid var(--border);flex-shrink:0}
+.composer.compact{padding:10px 12px 12px}
+.composer-inner{background:var(--indent);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.composer-subject{display:flex;gap:6px;flex-wrap:wrap}
+.composer-text{font-size:15px;color:var(--textMuted);min-height:22px;line-height:1.4}
+.composer-text.has-value{color:var(--text)}
+.composer-row{display:flex;align-items:center;justify-content:space-between}
+.composer-left{display:flex;gap:4px;color:var(--textSub)}
+.composer-right{display:flex;gap:4px}
+.btn-send{width:36px;height:36px;border-radius:6px;background:var(--accent);color:var(--accentText);border:none;display:grid;place-items:center}
+.btn-mic{width:36px;height:36px;border-radius:6px;background:var(--surfaceRaised);border:1px solid var(--border);color:var(--text);display:grid;place-items:center}
+
+/* Typing dot */
+.dot{width:6px;height:6px;border-radius:50%;background:var(--textMuted);display:inline-block;animation:mtxbounce 1s infinite ease-in-out}
+
+/* Scrim */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:1}
+
+/* Section title inside screen */
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;padding:0 16px;margin-bottom:8px}
+.sec-title-lbl{font-size:11px;font-weight:600;color:var(--textMuted);letter-spacing:1px;text-transform:uppercase}
+.sec-title-meta{font-size:11px;color:var(--textMuted)}
+
+/* Mono font */
+.mono{font-family:'IBM Plex Mono','SF Mono',Menlo,monospace}
+
+/* Scrollable body */
+.body-scroll{flex:1;overflow:auto}
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="tb-left">
+    <button class="tb-back" onclick="location.href='index.html'"><i data-lucide="arrow-left" style="width:14px;height:14px"></i> All personas</button>
+    <span class="tb-sep">|</span>
+    <span class="tb-title">Mintrix</span>
+    <span class="tb-sub">Mobile Wireframes · 5×4×3</span>
+  </div>
+  <div class="tb-right">
+    <div class="tb-group">
+      <span class="tb-label">Theme</span>
+      <div class="seg" id="seg-theme">
+        <button data-v="light" class="on">Light</button>
+        <button data-v="dark">Dark</button>
+      </div>
+    </div>
+    <div class="tb-group">
+      <span class="tb-label">Persona</span>
+      <div class="seg" id="seg-persona">
+        <button data-v="student">Student</button>
+        <button data-v="teacher" class="on">Teacher</button>
+        <button data-v="parent">Parent</button>
+      </div>
+    </div>
+    <div class="tb-group">
+      <span class="tb-label">Bottom tabs</span>
+      <div class="seg" id="seg-bottom">
+        <button data-v="off" class="on">Without</button>
+        <button data-v="on">With</button>
+      </div>
+    </div>
+    <div class="zoom-ctl">
+      <button class="zoom-btn" id="zoom-out"><i data-lucide="minus" style="width:12px;height:12px"></i></button>
+      <span class="zoom-pct" id="zoom-pct">100%</span>
+      <button class="zoom-btn" id="zoom-in"><i data-lucide="plus" style="width:12px;height:12px"></i></button>
+      <button class="zoom-btn" id="zoom-fit" title="Fit"><i data-lucide="maximize-2" style="width:12px;height:12px"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="viewport" id="viewport">
+  <div class="world" id="world"></div>
+</div>
+
+<script>
+// ========================================================================
+// Tokens, personas, data
+// ========================================================================
+const PERSONAS = {
+  student: { label:'Student', name:'Aarav Shah',    sub:'Grade 9 · Section B', initials:'AS' },
+  teacher: { label:'Teacher', name:'Ms. Priya Nair',sub:'Physics · 9A, 9B, 10C', initials:'PN' },
+  parent:  { label:'Parent',  name:'Rohan Shah',    sub:'Parent of Aarav · G9', initials:'RS' },
+};
+
+const EMPTY_TOPICS = {
+  student: [
+    { title:"Newton's third law",     sub:'Physics · Resumed 2h ago', icon:'book' },
+    { title:'Essay: The Road Not Taken', sub:'English · Due Fri', icon:'pencil' },
+    { title:'Quadratic equations',    sub:'Math · 3 questions left', icon:'sparkles' },
+    { title:"Ms. Nair's feedback",    sub:'Physics lab report', icon:'at-sign' },
+  ],
+  teacher: [
+    { title:'Grade 9B quiz analysis', sub:'Physics · 28 submissions', icon:'bar-chart-2' },
+    { title:'Lesson plan: Momentum',  sub:'For Monday · 9A', icon:'book' },
+    { title:'Parent replies — draft', sub:'6 pending', icon:'pencil' },
+    { title:'Attendance anomaly',     sub:'Rohit K · 3 days', icon:'flag' },
+  ],
+  parent: [
+    { title:"Aarav's week in review", sub:'Summary · Mar 24–28', icon:'bar-chart-2' },
+    { title:'Message Ms. Nair',       sub:'Draft · Physics grade', icon:'pencil' },
+    { title:'Upcoming: Parent eve',   sub:'Apr 6 · 4:30 PM', icon:'clock' },
+    { title:'Homework helper',        sub:'Help Aarav with math', icon:'sparkles' },
+  ],
+};
+
+const GREETINGS = {
+  student: p => ({ line1:`Hi ${p.name.split(' ')[0]}.`, line2:"What are we learning today?" }),
+  teacher: p => ({ line1:`Good morning, ${p.name.split(' ')[0]} ${p.name.split(' ')[1]}.`, line2:"Here's where you left off." }),
+  parent:  p => ({ line1:`Hello, ${p.name.split(' ')[0]}.`, line2:`What would you like to know about ${PERSONAS.student.name.split(' ')[0]}?` }),
+};
+
+const SUGGESTED = {
+  student: ['Explain this diagram','Quiz me on Ch 4','Help with my essay',"What's due this week?"],
+  teacher: ['Draft a test on Momentum','Summarise 9B performance','Write parent updates','Find weak learners'],
+  parent:  ['Weekly summary for Aarav','How is he doing in Physics?','Draft a note to teacher','Upcoming events'],
+};
+
+const CHAT_THREADS = {
+  student: [
+    { who:'user', text:"Explain Newton's third law with a simple example I can use in my essay." },
+    { who:'ai', blocks:[
+      { type:'text', text:"Newton's third law says: for every action, there's an equal and opposite reaction. Two forces, always in pairs, on two different bodies." },
+      { type:'example', label:'Simple example', body:"When you push a wall, the wall pushes back on you with the same force. That's why your palm feels pressure." },
+      { type:'source', items:['Physics Ch 4 · p.82','Ms. Nair lecture · Mar 12'] },
+    ]},
+    { who:'user', text:'Can you quiz me on this?' },
+    { who:'ai', typing:true },
+  ],
+  teacher: [
+    { who:'user', text:'Summarise how 9B did on the momentum quiz and flag weak areas.' },
+    { who:'ai', blocks:[
+      { type:'text', text:'Class average 72%. Strongest on definitions (91%); weakest on multi-step problems (54%). 6 students below 60%.' },
+      { type:'example', label:'Top error pattern', body:'Students dropped units mid-calculation on Q7 and Q9. Consider a 10-min re-teach on unit tracking.' },
+      { type:'source', items:['Quiz results · Mar 27','28 submissions'] },
+    ]},
+    { who:'user', text:'Draft a note to the 6 below 60%.' },
+    { who:'ai', typing:true },
+  ],
+  parent: [
+    { who:'user', text:'How is Aarav doing in Physics this month?' },
+    { who:'ai', blocks:[
+      { type:'text', text:'Aarav is trending up in Physics. Latest quiz 78% (class avg 72%). Engagement in lab work improved after the Mar 10 session.' },
+      { type:'example', label:"Where he's struggling", body:'Multi-step numerical problems. Ms. Nair suggests practice sets on momentum Q6–Q9.' },
+      { type:'source', items:['Ms. Nair note · Mar 28','Quiz history · 4 entries'] },
+    ]},
+    { who:'user', text:'Draft a note thanking Ms. Nair.' },
+    { who:'ai', typing:true },
+  ],
+};
+
+const HISTORY = {
+  student: {
+    pinned:[{ title:"Newton's third law", sub:'Physics · today', tag:'Physics' }],
+    today:[
+      { title:'Quadratic equations quiz', sub:'12 min ago', tag:'Math' },
+      { title:'Road Not Taken — essay outline', sub:'2h ago', tag:'English' },
+    ],
+    week:[
+      { title:'Cell diagram labels', sub:'Mon · Bio', tag:'Bio' },
+      { title:'WW2 causes summary',  sub:'Mon · History', tag:'History' },
+      { title:'Periodic table practice', sub:'Sun · Chem', tag:'Chem' },
+      { title:'Ms. Nair feedback on lab', sub:'Sat · Physics', tag:'Physics' },
+    ],
+    older:[
+      { title:'Algebra homework help', sub:'Mar 18', tag:'Math' },
+      { title:'Essay drafts archive', sub:'Mar 12', tag:'English' },
+    ],
+  },
+  teacher: {
+    pinned:[{ title:'9B momentum quiz analysis', sub:'28 students', tag:'9B' }],
+    today:[
+      { title:'Parent replies draft', sub:'6 pending', tag:'Comms' },
+      { title:'Monday lesson — Momentum', sub:'just now', tag:'9A' },
+    ],
+    week:[
+      { title:'Rohit K attendance flag', sub:'Mon', tag:'Admin' },
+      { title:'Lab safety checklist v2', sub:'Mon', tag:'10C' },
+      { title:'Homework grading — 9A', sub:'Sun', tag:'9A' },
+    ],
+    older:[{ title:'Exam blueprint — Term 2', sub:'Mar 15', tag:'Admin' }],
+  },
+  parent: {
+    pinned:[{ title:'Aarav · week in review', sub:'Mar 24–28', tag:'Aarav' }],
+    today:[
+      { title:'Draft: thank Ms. Nair', sub:'8 min ago', tag:'Comms' },
+      { title:'Physics progress check', sub:'1h ago', tag:'Aarav' },
+    ],
+    week:[
+      { title:'Bus route 14 update', sub:'Mon', tag:'School' },
+      { title:'Fees · Q3 confirmation', sub:'Sun', tag:'Finance' },
+    ],
+    older:[{ title:'Parent evening RSVP', sub:'Mar 10', tag:'Events' }],
+  },
+};
+
+const ACTIONS = {
+  student: [
+    { group:'Study', items:[
+      { icon:'sparkles', title:'Quiz me', sub:'On the current topic' },
+      { icon:'book',     title:'Explain simply', sub:'Rewrite at a lower level' },
+      { icon:'list',     title:'Summarise chapter', sub:'Key points + flashcards' },
+      { icon:'pencil',   title:'Help with essay', sub:'Outline, draft, or polish' },
+    ]},
+    { group:'Do', items:[
+      { icon:'camera', title:'Scan my homework', sub:'Solve step by step' },
+      { icon:'at-sign', title:'Ask Ms. Nair', sub:'Draft a message to teacher' },
+      { icon:'clock',   title:'Plan my week', sub:'Build a study schedule' },
+    ]},
+  ],
+  teacher: [
+    { group:'Create', items:[
+      { icon:'pencil', title:'Draft a test', sub:'From any chapter' },
+      { icon:'book',   title:'Lesson plan', sub:'40-min slot, with activities' },
+      { icon:'list',   title:'Worksheet', sub:'Differentiated by level' },
+      { icon:'share',  title:'Parent update', sub:'One student or batch' },
+    ]},
+    { group:'Analyse', items:[
+      { icon:'bar-chart-2', title:'Quiz analysis', sub:'Identify weak areas' },
+      { icon:'users',       title:'Find weak learners', sub:'By topic or unit' },
+      { icon:'flag',        title:'Attendance anomalies', sub:'Last 14 days' },
+    ]},
+  ],
+  parent: [
+    { group:'About your child', items:[
+      { icon:'bar-chart-2', title:'Weekly summary', sub:'Academic + behaviour' },
+      { icon:'sparkles',    title:'Homework helper', sub:"Guide, don't solve" },
+      { icon:'book',        title:'Explain a topic', sub:'So I can help at home' },
+    ]},
+    { group:'School & admin', items:[
+      { icon:'at-sign', title:'Message teacher', sub:'Draft a polite note' },
+      { icon:'clock',   title:'Upcoming events', sub:'Next 30 days' },
+      { icon:'pencil',  title:'Fees & forms', sub:'Status + next action' },
+    ]},
+  ],
+};
+
+const RECENT_ACTIONS = {
+  student: ['Quiz me on Ch 4','Scan my homework','Summarise chapter'],
+  teacher: ['Draft a test','Quiz analysis','Parent update'],
+  parent:  ['Weekly summary','Message teacher','Homework helper'],
+};
+
+const FEED = {
+  student: [
+    { type:'nudge',   urgent:true, title:'Physics quiz tomorrow',  body:"Ch 4 momentum. You're weakest on multi-step problems. Want a 15-min drill?", action:'Start drill',  tag:'Due in 18h', icon:'clock' },
+    { type:'insight', title:"You're improving",  body:'Math accuracy up 12% this week. Algebra practice is paying off.', action:'See trend', tag:'Progress', icon:'bar-chart-2' },
+    { type:'teacher', title:'Ms. Nair left feedback', body:'"Clean lab report. Watch sig-figs on Q3." — on your Mar 22 report.', action:'Open feedback', tag:'Physics', icon:'at-sign' },
+    { type:'nudge',   title:'English essay · outline ready', body:'I drafted a 3-point outline for "The Road Not Taken". Review before Friday.', action:'Review outline', tag:'Draft', icon:'pencil' },
+    { type:'content', title:"2-min recap of today's Physics class", body:'Momentum, collisions, and the three key formulas you should memorise.', action:'Read recap', tag:'Recap', icon:'book' },
+  ],
+  teacher: [
+    { type:'nudge',   urgent:true, title:'6 students below 60% on momentum quiz', body:'All from 9B. Weakest on multi-step problems. Draft re-teach plan?', action:'Draft plan', tag:'Action', icon:'flag' },
+    { type:'insight', title:'Rohit K — 3 absences this week', body:'No parent note on file. Suggest reaching out.', action:'Open profile', tag:'9B', icon:'clock' },
+    { type:'content', title:'Lesson plan for Monday ready', body:'Momentum · 40 min · Includes warmup, 2 activities, exit ticket.', action:'Review & edit', tag:'Plan', icon:'book' },
+    { type:'teacher', title:'4 parent messages awaiting reply', body:'All routine; draft replies prepared for your approval.', action:'Review replies', tag:'Inbox', icon:'at-sign' },
+    { type:'insight', title:'9A concept mastery up 8%', body:'Week-over-week improvement across the class. Keep going.', action:'See breakdown', tag:'Progress', icon:'bar-chart-2' },
+  ],
+  parent: [
+    { type:'nudge',   urgent:true, title:'Aarav has a Physics quiz tomorrow', body:"He's weakest on multi-step problems. 15-min drill could help.", action:'Send drill', tag:'Due in 18h', icon:'clock' },
+    { type:'insight', title:"Aarav's week was strong", body:'Math +12%, Physics +7%. Social engagement normal.', action:'Full summary', tag:'Week', icon:'bar-chart-2' },
+    { type:'teacher', title:"Ms. Nair praised Aarav's lab report", body:'"Clean work — watch sig-figs on Q3."', action:'View feedback', tag:'Physics', icon:'at-sign' },
+    { type:'content', title:'Parent evening · Apr 6', body:'4:30–6:00 PM. 3 teacher slots available. Book yours.', action:'Book slot', tag:'Event', icon:'clock' },
+    { type:'nudge', title:'Fees · Q3 due Apr 15', body:'Balance ₹24,500. Autopay is off.', action:'Pay now', tag:'Finance', icon:'pencil' },
+  ],
+};
+
+// ========================================================================
+// Helpers
+// ========================================================================
+function ico(name, size=16, color='currentColor'){
+  return `<i data-lucide="${name}" style="width:${size}px;height:${size}px;color:${color};display:inline-flex"></i>`;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function statusBar(){
+  return `<div class="statusbar">
+    <span>9:41</span>
+    <div class="sig"><span>●●●●</span><span style="letter-spacing:1px">5G</span><span class="batt"></span></div>
+  </div>`;
+}
+function homeIndicator(){ return `<div class="homeindicator"><div></div></div>`; }
+
+function topBar(persona, opts={}){
+  const { title, pulseLabel='Normal', pulseState='ok' } = opts;
+  const pulseColor = pulseState==='warn' ? 'var(--pulseWarn)' : pulseState==='alert' ? 'var(--pulseAlert)' : 'var(--pulseOk)';
+  const center = title
+    ? `<div class="topbar-title">${esc(title)}</div>`
+    : `<div class="pulse"><span class="dot" style="background:${pulseColor};box-shadow:0 0 0 3px ${pulseColor}22;animation:none"></span>${esc(pulseLabel)}</div>`;
+  return `<div class="topbar">
+    <button class="icon-btn">${ico('menu',20)}</button>
+    <div class="topbar-center">${center}</div>
+    <div class="topbar-right">
+      <button class="icon-btn">${ico('bell',20)}<span class="badge-dot"></span></button>
+      <div class="avatar">${persona.initials}</div>
+    </div>
+  </div>`;
+}
+
+function bottomTabs(active='home'){
+  const tabs = [
+    { id:'home',    label:'Home',    icon:'home' },
+    { id:'library', label:'Library', icon:'library' },
+    { id:'inbox',   label:'Inbox',   icon:'inbox',     badge:3 },
+    { id:'reports', label:'Reports', icon:'bar-chart-2' },
+  ];
+  return `<div class="bottomtabs">${tabs.map(tab=>`
+    <div class="tab-item${tab.id===active?' active':''}">
+      <div style="position:relative">${ico(tab.icon,22)}${tab.badge?`<span class="tab-badge">${tab.badge}</span>`:''}</div>
+      <span class="tab-label">${tab.label}</span>
+    </div>`).join('')}</div>`;
+}
+
+function chip(label, opts={}){
+  const { icon, tone='default', size='sm' } = opts;
+  const cls = `chip ${size==='md'?'md ':''}${tone==='accent'?'accent':tone==='ghost'?'ghost':''}`.trim();
+  return `<span class="${cls}">${icon?ico(icon,12):''}${esc(label)}</span>`;
+}
+
+function composer(opts={}){
+  const { value='', placeholder='Ask anything about your lessons…', showSubject=true, compact=false } = opts;
+  return `<div class="composer${compact?' compact':''}">
+    <div class="composer-inner">
+      ${showSubject ? `<div class="composer-subject">${chip('Physics · Ch 4',{icon:'book'})}${chip('Ms. Nair',{icon:'at-sign'})}</div>` : ''}
+      <div class="composer-text${value?' has-value':''}">${esc(value||placeholder)}</div>
+      <div class="composer-row">
+        <div class="composer-left">
+          <button class="icon-btn sm">${ico('paperclip',18)}</button>
+          <button class="icon-btn sm">${ico('camera',18)}</button>
+          <button class="icon-btn sm">${ico('at-sign',18)}</button>
+        </div>
+        <div class="composer-right">
+          <button class="btn-mic">${ico('mic',18)}</button>
+          <button class="btn-send">${ico('send',18,'var(--accentText)')}</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function secTitle(text, meta){
+  return `<div class="sec-title"><div class="sec-title-lbl">${esc(text)}</div>${meta?`<div class="sec-title-meta">${esc(meta)}</div>`:''}</div>`;
+}
+
+function typingDots(){
+  return `<div style="display:flex;gap:4px">
+    <span class="dot" style="animation-delay:0s"></span>
+    <span class="dot" style="animation-delay:.15s"></span>
+    <span class="dot" style="animation-delay:.3s"></span>
+  </div>`;
+}
+
+// ========================================================================
+// SCREEN 1 — Empty / new chat
+// ========================================================================
+function emptyA({persona, showBottom}){
+  const g = GREETINGS[persona.key](persona);
+  const topics = EMPTY_TOPICS[persona.key];
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div class="body-scroll" style="padding:32px 16px 16px">
+      <div style="margin-bottom:28px">
+        <div style="font-size:28px;font-weight:400;color:var(--text);line-height:1.15;letter-spacing:-.5px">${esc(g.line1)}</div>
+        <div style="font-size:28px;font-weight:400;color:var(--textSub);line-height:1.15;letter-spacing:-.5px">${esc(g.line2)}</div>
+      </div>
+      ${secTitle('Pick up where you left off','See all')}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 20px">
+        ${topics.map(tp=>`
+          <div style="background:var(--indent);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:96px">
+            ${ico(tp.icon,16,'var(--textSub)')}
+            <div style="font-size:13px;font-weight:500;color:var(--text);line-height:1.3">${esc(tp.title)}</div>
+            <div style="font-size:10px;color:var(--textMuted);margin-top:auto">${esc(tp.sub)}</div>
+          </div>`).join('')}
+      </div>
+      ${secTitle('Try asking')}
+      <div style="display:flex;flex-direction:column;gap:6px;padding:0 16px">
+        ${SUGGESTED[persona.key].map(s=>`
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--surfaceRaised);border:1px solid var(--border);border-radius:6px;font-size:13px;color:var(--text)">
+            <span>${esc(s)}</span>${ico('chevron-right',14,'var(--textMuted)')}
+          </div>`).join('')}
+      </div>
+    </div>
+    ${composer()}
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function emptyB({persona, showBottom}){
+  const topics = EMPTY_TOPICS[persona.key].slice(0,3);
+  const subtitle = persona.key==='teacher' ? 'Anything about your classes' : persona.key==='parent' ? `Anything about ${PERSONAS.student.name.split(' ')[0]}` : 'Anything about your lessons';
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div style="flex:1;display:flex;flex-direction:column;padding:40px 20px 16px">
+      <div style="text-align:center;margin-bottom:24px">
+        <div style="width:44px;height:44px;margin:0 auto 14px;background:var(--accent);color:var(--accentText);border-radius:6px;display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:18px;letter-spacing:-1px">Mx</div>
+        <div style="font-size:22px;font-weight:400;color:var(--text);letter-spacing:-.3px">Ask Mintrix</div>
+        <div style="font-size:13px;color:var(--textSub);margin-top:4px">${esc(subtitle)}</div>
+      </div>
+      <div style="background:var(--indent);border-radius:12px;padding:14px;margin-bottom:28px">
+        <div style="font-size:15px;color:var(--textMuted);min-height:44px;line-height:1.4">Type a question, drop a photo, or tap the mic…</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+          <div style="display:flex;gap:4px">
+            <button class="icon-btn sm">${ico('paperclip',18)}</button>
+            <button class="icon-btn sm">${ico('camera',18)}</button>
+            <button class="icon-btn sm">${ico('mic',18)}</button>
+            <button class="icon-btn sm">${ico('at-sign',18)}</button>
+          </div>
+          <button class="btn-send">${ico('send',18,'var(--accentText)')}</button>
+        </div>
+      </div>
+      <div style="margin-bottom:20px">
+        <div style="font-size:11px;font-weight:600;color:var(--textMuted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Try</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${SUGGESTED[persona.key].map(s=>chip(s,{tone:'ghost',size:'md'})).join('')}</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;color:var(--textMuted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Recent</div>
+        <div style="display:flex;flex-direction:column;gap:1px;background:var(--border);border-radius:6px;overflow:hidden">
+          ${topics.map(tp=>`
+            <div style="padding:12px 14px;background:var(--surface);display:flex;align-items:center;gap:10px">
+              ${ico(tp.icon,16,'var(--textSub)')}
+              <div style="flex:1">
+                <div style="font-size:13px;color:var(--text);font-weight:500">${esc(tp.title)}</div>
+                <div style="font-size:10px;color:var(--textMuted);margin-top:2px">${esc(tp.sub)}</div>
+              </div>
+              ${ico('chevron-right',14,'var(--textMuted)')}
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function emptyC({persona, showBottom}){
+  const subjects = persona.key==='teacher'
+    ? [{l:'9A',s:'Physics'},{l:'9B',s:'Physics'},{l:'10C',s:'Physics'},{l:'Staff',s:'Room'},{l:'Parents',s:'Comms'},{l:'Admin',s:'Ops'}]
+    : persona.key==='parent'
+    ? [{l:'Aarav',s:'Grade 9'},{l:'Teachers',s:'All'},{l:'Fees',s:'Finance'},{l:'Events',s:'School'},{l:'Bus',s:'Route 14'},{l:'Help',s:'Support'}]
+    : [{l:'Physics',s:'Ch 1–5'},{l:'Math',s:'Ch 1–7'},{l:'English',s:'Unit 3'},{l:'History',s:'WW2'},{l:'Bio',s:'Cells'},{l:'Chem',s:'Atoms'}];
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div class="body-scroll" style="padding:28px 16px 16px">
+      <div style="font-size:22px;font-weight:400;color:var(--text);letter-spacing:-.3px;margin-bottom:4px">What should we work on?</div>
+      <div style="font-size:13px;color:var(--textSub);margin-bottom:24px">Pick a context, then ask.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:28px">
+        ${subjects.map((sub,i)=>`
+          <div style="aspect-ratio:1;background:${i===0?'var(--accent)':'var(--indent)'};color:${i===0?'var(--accentText)':'var(--text)'};border-radius:8px;padding:10px;display:flex;flex-direction:column;justify-content:space-between">
+            <div style="font-size:10px;opacity:.6;letter-spacing:.5px;font-family:'IBM Plex Mono',monospace">${String(i+1).padStart(2,'0')}</div>
+            <div>
+              <div style="font-size:15px;font-weight:500;letter-spacing:-.2px">${esc(sub.l)}</div>
+              <div style="font-size:10px;opacity:.65;margin-top:2px">${esc(sub.s)}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+      <div style="margin-bottom:16px">
+        <div style="font-size:11px;font-weight:600;color:var(--textMuted);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Continue</div>
+        ${EMPTY_TOPICS[persona.key].slice(0,2).map(tp=>`
+          <div style="padding:10px 0;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)">
+            <div style="width:28px;height:28px;border-radius:4px;background:var(--indent);display:grid;place-items:center">${ico(tp.icon,14,'var(--textSub)')}</div>
+            <div style="flex:1">
+              <div style="font-size:13px;color:var(--text);font-weight:500">${esc(tp.title)}</div>
+              <div style="font-size:10px;color:var(--textMuted)">${esc(tp.sub)}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+    ${composer({showSubject:false, placeholder:'Ask about the selected context…'})}
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function emptyD({persona, showBottom}){
+  const g = GREETINGS[persona.key](persona);
+  const topics = EMPTY_TOPICS[persona.key];
+  const now = new Date();
+  const dateStr = `${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][now.getDay()]} · ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][now.getMonth()]} ${now.getDate()}`;
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div class="body-scroll">
+      <div style="padding:24px 24px 16px">
+        <div style="font-size:11px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:.5px;margin-bottom:6px">${dateStr.toUpperCase()}</div>
+        <div style="font-size:32px;font-weight:400;color:var(--text);line-height:1.1;letter-spacing:-.8px">${esc(g.line1)} ${esc(g.line2)}</div>
+      </div>
+      <div style="padding:12px 24px 8px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:.5px;margin-bottom:10px">03 OPEN THREADS</div>
+        ${topics.slice(0,3).map((tp,i)=>`
+          <div style="padding:14px 0;display:flex;gap:12px;${i>0?'border-top:1px solid var(--border)':''}">
+            <div style="font-size:10px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;width:22px;flex-shrink:0;padding-top:2px">0${i+1}</div>
+            <div style="flex:1">
+              <div style="font-size:15px;color:var(--text);font-weight:500;letter-spacing:-.2px">${esc(tp.title)}</div>
+              <div style="font-size:11px;color:var(--textMuted);margin-top:2px">${esc(tp.sub)}</div>
+            </div>
+            ${ico('chevron-right',14,'var(--textMuted)')}
+          </div>`).join('')}
+      </div>
+      <div style="padding:20px 24px">
+        <div style="font-size:11px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:.5px;margin-bottom:10px">SUGGESTED</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${SUGGESTED[persona.key].map(s=>`
+            <div style="padding:10px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);font-size:14px;color:var(--text)">
+              <span>${esc(s)}</span><span style="font-size:18px;color:var(--textMuted);line-height:1">→</span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    ${composer({showSubject:false})}
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+// ========================================================================
+// SCREEN 2 — Mid-conversation chat
+// ========================================================================
+function userBubble(text){
+  return `<div style="display:flex;justify-content:flex-end;padding:0 16px;margin-bottom:16px">
+    <div style="background:var(--userBubble);color:var(--text);padding:10px 14px;border-radius:12px;max-width:82%;font-size:14px;line-height:1.45">${esc(text)}</div>
+  </div>`;
+}
+
+function aiBubble(m, layout='plain'){
+  if (layout === 'card') {
+    return `<div style="padding:14px;margin:0 16px 16px;background:var(--surfaceRaised);border:1px solid var(--border);border-radius:12px">
+      ${aiContent(m)}
+    </div>`;
+  }
+  return `<div style="margin:0 0 20px">
+    <div style="padding:0 16px;display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:11px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:.5px">
+      <span style="width:6px;height:6px;background:var(--text);border-radius:50%"></span>MINTRIX
+    </div>
+    <div style="padding:0 16px;display:flex;flex-direction:column;gap:12px">${aiContent(m)}</div>
+  </div>`;
+}
+
+function aiContent(m){
+  if (m.typing) return typingDots();
+  return m.blocks.map(b => {
+    if (b.type==='text') return `<div style="font-size:14px;line-height:1.5;color:var(--text)">${esc(b.text)}</div>`;
+    if (b.type==='example') return `<div style="background:var(--indent);border-radius:6px;padding:10px 12px;font-size:13px;color:var(--text);line-height:1.45">
+      <div style="font-size:10px;color:var(--textMuted);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px">${esc(b.label)}</div>
+      ${esc(b.body)}
+    </div>`;
+    if (b.type==='source') return `<div style="display:flex;flex-wrap:wrap;gap:6px">${b.items.map(s=>chip(s,{icon:'book',tone:'ghost'})).join('')}</div>`;
+    return '';
+  }).join('') + `<div style="display:flex;gap:4px;margin-top:2px;color:var(--textMuted)">
+    <button class="icon-btn xs">${ico('copy',14)}</button>
+    <button class="icon-btn xs">${ico('rotate-ccw',14)}</button>
+    <button class="icon-btn xs">${ico('share',14)}</button>
+  </div>`;
+}
+
+function chatA({persona, showBottom}){
+  const thread = CHAT_THREADS[persona.key];
+  const title = persona.key==='teacher' ? '9B momentum quiz' : persona.key==='parent' ? 'Aarav · Physics progress' : "Newton's third law";
+  return `
+    ${statusBar()}
+    ${topBar(persona,{title})}
+    <div class="body-scroll" style="padding-top:16px">
+      ${thread.map(m => m.who==='user' ? userBubble(m.text) : aiBubble(m)).join('')}
+    </div>
+    ${composer({showSubject:false})}
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function chatB({persona, showBottom}){
+  const thread = CHAT_THREADS[persona.key];
+  const title = persona.key==='teacher' ? '9B momentum quiz' : persona.key==='parent' ? 'Aarav · Physics progress' : "Newton's third law";
+  return `
+    ${statusBar()}
+    ${topBar(persona,{title})}
+    <div class="body-scroll" style="padding-top:16px;background:var(--surface2)">
+      ${thread.map(m => m.who==='user' ? userBubble(m.text) : aiBubble(m,'card')).join('')}
+    </div>
+    ${composer({showSubject:false})}
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function chatC({persona, showBottom}){
+  const thread = CHAT_THREADS[persona.key];
+  const lastUser = [...thread].reverse().find(m=>m.who==='user');
+  const firstAnswer = thread.find(m=>m.who==='ai' && !m.typing);
+  const textBlocks = firstAnswer.blocks.filter(b=>b.type==='text');
+  const exBlocks = firstAnswer.blocks.filter(b=>b.type==='example');
+  const srcBlock = firstAnswer.blocks.find(b=>b.type==='source');
+  return `
+    ${statusBar()}
+    ${topBar(persona,{title:'Thread'})}
+    <div class="body-scroll">
+      <div style="padding:20px 20px 14px">
+        <div style="font-size:20px;font-weight:400;color:var(--text);letter-spacing:-.4px;line-height:1.25">${esc(thread[0].text)}</div>
+      </div>
+      <div style="padding:0 20px 8px;border-top:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:6px;padding:12px 0;font-size:11px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:.5px">
+          ${ico('sparkles',12)} ANSWER
+        </div>
+        ${textBlocks.map(b=>`<div style="font-size:14px;line-height:1.55;color:var(--text);margin-bottom:12px">${esc(b.text)}</div>`).join('')}
+        ${exBlocks.map(b=>`<div style="background:var(--indent);border-radius:6px;padding:10px 12px;font-size:13px;color:var(--text);line-height:1.45;margin-bottom:12px">
+          <div style="font-size:10px;color:var(--textMuted);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px">${esc(b.label)}</div>
+          ${esc(b.body)}
+        </div>`).join('')}
+      </div>
+      <div style="padding:12px 20px;border-top:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:.5px;margin-bottom:8px">SOURCES · 2</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${srcBlock.items.map(s=>`<div style="font-size:12px;color:var(--textSub);padding:8px 10px;background:var(--surfaceRaised);border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;gap:8px">
+            ${ico('book',12,'var(--textMuted)')}${esc(s)}
+          </div>`).join('')}
+        </div>
+      </div>
+      <div style="padding:12px 20px;border-top:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:.5px;margin-bottom:8px">FOLLOW UP</div>
+        <div style="padding:10px 0;font-size:14px;color:var(--text);display:flex;justify-content:space-between;align-items:center">
+          ${esc(lastUser.text)}<span style="font-size:18px;color:var(--textMuted)">→</span>
+        </div>
+        <div style="display:flex;gap:4px;margin-top:4px">${typingDots()}</div>
+      </div>
+    </div>
+    ${composer({showSubject:false, placeholder:'Ask a follow up…'})}
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function chatD({persona, showBottom}){
+  const thread = CHAT_THREADS[persona.key];
+  return `
+    ${statusBar()}
+    ${topBar(persona,{title:'Thread'})}
+    <div class="body-scroll" style="padding-top:8px">
+      ${thread.map((m,i)=>{
+        if (m.who==='user') {
+          return `<div style="padding:16px 16px 8px;${i>0?'border-top:1px solid var(--border)':''}">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+              <div class="avatar sz-20">${persona.initials}</div>
+              <div style="font-size:11px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:.5px">YOU</div>
+            </div>
+            <div style="font-size:16px;color:var(--text);line-height:1.35;letter-spacing:-.2px;font-weight:500">${esc(m.text)}</div>
+          </div>`;
+        }
+        return `<div style="padding:16px;background:var(--surface2);border-top:1px solid var(--border)">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <div style="width:20px;height:20px;border-radius:2px;background:var(--accent);color:var(--accentText);display:grid;place-items:center;font-size:9px;font-family:'IBM Plex Mono',monospace;font-weight:600">Mx</div>
+            <div style="font-size:11px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:.5px">MINTRIX</div>
+          </div>
+          ${m.typing ? typingDots() : `<div style="display:flex;flex-direction:column;gap:10px">
+            ${m.blocks.map(b=>{
+              if (b.type==='text') return `<div style="font-size:14px;line-height:1.5;color:var(--text)">${esc(b.text)}</div>`;
+              if (b.type==='example') return `<div style="border-left:2px solid var(--borderStrong);padding-left:10px">
+                <div style="font-size:10px;color:var(--textMuted);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px">${esc(b.label)}</div>
+                <div style="font-size:13px;color:var(--text);line-height:1.45">${esc(b.body)}</div>
+              </div>`;
+              if (b.type==='source') return `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">${b.items.map(s=>chip(s,{icon:'book',tone:'ghost'})).join('')}</div>`;
+              return '';
+            }).join('')}
+          </div>`}
+        </div>`;
+      }).join('')}
+    </div>
+    ${composer({showSubject:false})}
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+// ========================================================================
+// SCREEN 3 — Sidebar (drawer)
+// ========================================================================
+function historyGroup(label, items){
+  return `<div style="margin-top:12px">
+    <div style="padding:0 16px 6px;font-size:10px;font-weight:600;color:var(--textMuted);letter-spacing:1px;text-transform:uppercase">${esc(label)}</div>
+    ${items.map((it,i)=>`<div style="padding:10px 16px;display:flex;align-items:center;gap:10px">
+      <div style="width:6px;height:6px;border-radius:50%;background:${i===0&&label==='Pinned'?'var(--pulseOk)':'var(--textMuted)'};flex-shrink:0"></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;color:var(--text);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(it.title)}</div>
+        <div style="font-size:10px;color:var(--textMuted);margin-top:2px">${esc(it.tag)} · ${esc(it.sub)}</div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function drawerFooterBtn(icon,label){
+  return `<button style="flex:1;padding:8px 6px;background:transparent;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--textSub)">
+    ${ico(icon,16)}<span style="font-size:10px">${esc(label)}</span>
+  </button>`;
+}
+
+function sidebarA({persona, showBottom}){
+  const h = HISTORY[persona.key];
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div style="flex:1;position:relative;overflow:hidden">
+      <div style="padding:20px;opacity:.4"><div style="font-size:22px;color:var(--text)">Hi ${persona.name.split(' ')[0]}.</div></div>
+      <div class="scrim"></div>
+      <div style="position:absolute;inset:0 auto 0 0;width:82%;background:var(--surface);display:flex;flex-direction:column;box-shadow:2px 0 24px rgba(0,0,0,.2);z-index:2">
+        <div style="padding:16px 16px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="avatar sz-32">${persona.initials}</div>
+            <div>
+              <div style="font-size:13px;font-weight:500;color:var(--text)">${esc(persona.name)}</div>
+              <div style="font-size:10px;color:var(--textMuted)">${esc(persona.sub)}</div>
+            </div>
+          </div>
+          <button class="icon-btn sm">${ico('x',18)}</button>
+        </div>
+        <div style="padding:12px">
+          <button style="width:100%;padding:10px 12px;background:var(--accent);color:var(--accentText);border:none;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500">
+            ${ico('plus',14,'var(--accentText)')} New chat
+          </button>
+        </div>
+        <div style="padding:0 12px 8px">
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--indent);border-radius:4px;font-size:12px;color:var(--textMuted)">
+            ${ico('search',14,'var(--textMuted)')} Search chats
+          </div>
+        </div>
+        <div style="flex:1;overflow:auto;padding-bottom:12px">
+          ${historyGroup('Pinned',h.pinned)}
+          ${historyGroup('Today',h.today)}
+          ${historyGroup('This week',h.week)}
+          ${historyGroup('Earlier',h.older)}
+        </div>
+        <div style="padding:12px;border-top:1px solid var(--border);display:flex;gap:4px">
+          ${drawerFooterBtn('library','Library')}
+          ${drawerFooterBtn('users','Spaces')}
+          ${drawerFooterBtn('clock','History')}
+        </div>
+      </div>
+    </div>
+    ${composer({showSubject:false})}
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function sidebarB({persona, showBottom}){
+  const h = HISTORY[persona.key];
+  const all = [
+    ...h.pinned.map(i=>({...i,g:'Pinned'})),
+    ...h.today.map(i=>({...i,g:'Today'})),
+    ...h.week.map(i=>({...i,g:'Week'})),
+  ];
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div style="flex:1;position:relative;overflow:hidden">
+      <div class="scrim"></div>
+      <div style="position:absolute;inset:0 auto 0 0;width:88%;background:var(--surface);display:flex;box-shadow:2px 0 24px rgba(0,0,0,.2);z-index:2">
+        <div style="width:56px;background:var(--indent);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:4px;border-right:1px solid var(--border)">
+          <button class="icon-btn" style="background:var(--accent);color:var(--accentText)">${ico('plus',18,'var(--accentText)')}</button>
+          <div style="height:12px"></div>
+          <button class="icon-btn" style="background:var(--surfaceRaised);border:1px solid var(--border)">${ico('clock',18)}</button>
+          <button class="icon-btn">${ico('library',18)}</button>
+          <button class="icon-btn">${ico('users',18)}</button>
+          <button class="icon-btn">${ico('zap',18)}</button>
+          <div style="flex:1"></div>
+          <div class="avatar sz-32">${persona.initials}</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column">
+          <div style="padding:14px 14px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+            <div style="font-size:15px;font-weight:500;color:var(--text)">History</div>
+            <button class="icon-btn xs">${ico('search',16)}</button>
+          </div>
+          <div style="flex:1;overflow:auto">
+            ${all.map((it,i)=>`<div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:4px;background:${i===0?'var(--indent)':'transparent'}">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                ${chip(it.tag,{tone:'ghost'})}
+                <div style="font-size:10px;color:var(--textMuted)">${esc(it.sub)}</div>
+              </div>
+              <div style="font-size:13px;color:var(--text);font-weight:500">${esc(it.title)}</div>
+              <div style="font-size:11px;color:var(--textMuted)">${it.g==='Pinned'?'📌 Pinned':'Tap to resume'}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+    ${composer({showSubject:false})}
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function sidebarC({persona, showBottom}){
+  const h = HISTORY[persona.key];
+  const groups = [
+    { label:'Today',     items:[...h.pinned, ...h.today] },
+    { label:'This week', items:h.week },
+    { label:'Earlier',   items:h.older },
+  ];
+  const total = groups.reduce((a,g)=>a+g.items.length,0);
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div style="flex:1;position:relative;overflow:hidden">
+      <div class="scrim"></div>
+      <div style="position:absolute;inset:0 auto 0 0;width:84%;background:var(--surface);display:flex;flex-direction:column;box-shadow:2px 0 24px rgba(0,0,0,.2);z-index:2">
+        <div style="padding:16px 20px 12px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:18px;font-weight:400;color:var(--text);letter-spacing:-.3px">Your threads</div>
+            <div style="font-size:11px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;margin-top:2px">${total} CONVERSATIONS</div>
+          </div>
+          <button class="icon-btn" style="width:36px;height:36px;background:var(--accent)">${ico('plus',16,'var(--accentText)')}</button>
+        </div>
+        <div style="flex:1;overflow:auto;padding:0 20px 16px">
+          ${groups.map((g,gi)=>`<div style="margin-top:${gi===0?8:20}px">
+            <div style="font-size:10px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:1px;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border)">
+              ${g.label.toUpperCase()} · ${String(g.items.length).padStart(2,'0')}
+            </div>
+            <div style="position:relative;padding-left:20px">
+              <div style="position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--border)"></div>
+              ${g.items.map((it,i)=>`<div style="padding:10px 0;position:relative">
+                <div style="position:absolute;left:-19px;top:14px;width:11px;height:11px;border-radius:50%;background:var(--surface);border:2px solid ${i===0&&gi===0?'var(--accent)':'var(--borderStrong)'}"></div>
+                <div style="font-size:13px;font-weight:500;color:var(--text);letter-spacing:-.1px">${esc(it.title)}</div>
+                <div style="font-size:11px;color:var(--textMuted);margin-top:2px;display:flex;gap:8px">
+                  <span>${esc(it.tag)}</span><span>·</span><span>${esc(it.sub)}</span>
+                </div>
+              </div>`).join('')}
+            </div>
+          </div>`).join('')}
+        </div>
+        <div style="padding:12px 20px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px">
+          <div class="avatar">${persona.initials}</div>
+          <div style="flex:1">
+            <div style="font-size:12px;color:var(--text);font-weight:500">${esc(persona.name)}</div>
+            <div style="font-size:10px;color:var(--textMuted)">${esc(persona.sub)}</div>
+          </div>
+          <button class="icon-btn xs">${ico('chevron-right',14)}</button>
+        </div>
+      </div>
+    </div>
+    ${composer({showSubject:false})}
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function sidebarD({persona, showBottom}){
+  const h = HISTORY[persona.key];
+  const all = [...h.pinned, ...h.today, ...h.week];
+  const tags = Array.from(new Set(all.map(i=>i.tag)));
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div style="flex:1;position:relative;overflow:hidden">
+      <div class="scrim"></div>
+      <div style="position:absolute;inset:0 auto 0 0;width:85%;background:var(--surface);display:flex;flex-direction:column;box-shadow:2px 0 24px rgba(0,0,0,.2);z-index:2">
+        <div style="padding:14px 16px 12px;display:flex;align-items:center;justify-content:space-between">
+          <div style="font-size:16px;font-weight:500;color:var(--text)">Chats</div>
+          <div style="display:flex;gap:4px">
+            <button class="icon-btn sm">${ico('search',16)}</button>
+            <button class="icon-btn sm" style="background:var(--accent)">${ico('plus',16,'var(--accentText)')}</button>
+          </div>
+        </div>
+        <div style="padding:0 16px 10px;display:flex;gap:6;overflow-x:auto">
+          ${chip('All',{tone:'accent'})}
+          ${tags.map(t=>chip(t,{tone:'ghost'})).join('')}
+        </div>
+        <div style="flex:1;overflow:auto;padding:4px 16px 16px;display:flex;flex-direction:column;gap:8px">
+          ${all.map((it,i)=>`<div style="padding:12px;background:${i<h.pinned.length?'var(--indent)':'var(--surfaceRaised)'};border:1px solid var(--border);border-radius:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              ${chip(it.tag,{tone:'ghost'})}
+              <div style="font-size:10px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace">${esc(it.sub.toUpperCase())}</div>
+            </div>
+            <div style="font-size:14px;color:var(--text);font-weight:500;line-height:1.3;letter-spacing:-.1px">${esc(it.title)}</div>
+            <div style="font-size:11px;color:var(--textMuted);margin-top:4px;display:flex;align-items:center;gap:4px">
+              ${ico('rotate-ccw',11)} Tap to resume
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    ${composer({showSubject:false})}
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+// ========================================================================
+// SCREEN 4 — Actions menu
+// ========================================================================
+function actionsA({persona, showBottom}){
+  const groups = ACTIONS[persona.key];
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div style="position:relative;flex:1;overflow:hidden">
+      <div style="position:absolute;inset:0;background:rgba(0,0,0,.3)"></div>
+      <div style="position:absolute;top:0;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);border-bottom-left-radius:12px;border-bottom-right-radius:12px;max-height:80%;display:flex;flex-direction:column;box-shadow:0 12px 24px rgba(0,0,0,.15)">
+        <div style="padding:12px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)">
+          ${ico('zap',16,'var(--textSub)')}
+          <div style="font-size:13px;color:var(--textMuted);flex:1">Ask Mintrix to…</div>
+          <button class="icon-btn xs">${ico('x',16)}</button>
+        </div>
+        <div style="padding:10px 14px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border)">
+          ${RECENT_ACTIONS[persona.key].map(r=>chip(r,{icon:'rotate-ccw',tone:'ghost'})).join('')}
+        </div>
+        <div style="flex:1;overflow:auto;padding:4px 0 12px">
+          ${groups.map(g=>`<div style="margin-top:8px">
+            <div style="padding:6px 14px;font-size:10px;color:var(--textMuted);font-weight:600;letter-spacing:1px;text-transform:uppercase">${esc(g.group)}</div>
+            ${g.items.map(it=>`<div style="padding:10px 14px;display:flex;align-items:center;gap:10px">
+              <div style="width:32px;height:32px;border-radius:4px;background:var(--indent);display:grid;place-items:center;flex-shrink:0">${ico(it.icon,15)}</div>
+              <div style="flex:1">
+                <div style="font-size:13px;color:var(--text);font-weight:500">${esc(it.title)}</div>
+                <div style="font-size:11px;color:var(--textMuted)">${esc(it.sub)}</div>
+              </div>
+              ${ico('chevron-right',14,'var(--textMuted)')}
+            </div>`).join('')}
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    ${composer({showSubject:false})}
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function actionsB({persona, showBottom}){
+  const all = ACTIONS[persona.key].flatMap(g => g.items.map(it => ({...it, group:g.group})));
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div style="flex:1;position:relative;overflow:hidden">
+      <div class="scrim"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;background:var(--surface);display:flex;flex-direction:column;border-top-left-radius:16px;border-top-right-radius:16px;padding-bottom:8px;max-height:92%;z-index:2">
+        <div style="width:40px;height:4px;border-radius:2px;background:var(--border);margin:8px auto"></div>
+        <div style="padding:4px 20px 14px;display:flex;align-items:baseline;justify-content:space-between">
+          <div>
+            <div style="font-size:18px;font-weight:500;color:var(--text);letter-spacing:-.2px">Actions</div>
+            <div style="font-size:12px;color:var(--textMuted)">Things Mintrix can do for you</div>
+          </div>
+          <button class="icon-btn xs">${ico('x',16)}</button>
+        </div>
+        <div style="flex:1;overflow:auto;padding:0 16px 12px">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+            ${all.map(it=>`<div style="background:var(--indent);border-radius:8px;aspect-ratio:1;padding:10px;display:flex;flex-direction:column;justify-content:space-between">
+              <div style="width:28px;height:28px;border-radius:2px;background:var(--surface);display:grid;place-items:center">${ico(it.icon,14)}</div>
+              <div>
+                <div style="font-size:11px;color:var(--textMuted);margin-bottom:2px">${esc(it.group)}</div>
+                <div style="font-size:12px;color:var(--text);font-weight:500;line-height:1.2;letter-spacing:-.1px">${esc(it.title)}</div>
+              </div>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+    ${homeIndicator()}`;
+}
+
+function actionsC({persona, showBottom}){
+  const flat = ACTIONS[persona.key].flatMap(g => g.items);
+  const query = persona.key==='teacher' ? 'draft' : persona.key==='parent' ? 'summary' : 'quiz';
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div style="flex:1;position:relative;overflow:hidden">
+      <div class="scrim"></div>
+      <div style="position:absolute;left:16px;right:16px;top:40px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 16px 32px rgba(0,0,0,.18);display:flex;flex-direction:column;max-height:78%;z-index:2">
+        <div style="padding:12px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent);font-weight:600">/</span>
+          <div style="flex:1;font-size:14px;color:var(--text)">${esc(query)}<span style="display:inline-block;width:1px;height:14px;background:var(--text);margin-left:2px;vertical-align:middle;animation:mtxblink 1s infinite"></span></div>
+          ${chip('ESC',{tone:'ghost'})}
+        </div>
+        <div style="flex:1;overflow:auto">
+          ${flat.slice(0,6).map((it,i)=>`<div style="padding:10px 14px;display:flex;align-items:center;gap:10px;background:${i===0?'var(--indent)':'transparent'};border-left:2px solid ${i===0?'var(--accent)':'transparent'}">
+            ${ico(it.icon,16,'var(--textSub)')}
+            <div style="flex:1">
+              <div style="font-size:13px;color:var(--text);font-weight:500">${esc(it.title)}</div>
+              <div style="font-size:11px;color:var(--textMuted)">${esc(it.sub)}</div>
+            </div>
+            <div style="font-size:10px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:.5px">/${esc(it.title.split(' ')[0].toLowerCase())}</div>
+          </div>`).join('')}
+        </div>
+        <div style="padding:8px 14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:10px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace">
+          <span>↑↓ NAVIGATE</span><span>↵ RUN</span>
+        </div>
+      </div>
+    </div>
+    ${composer({showSubject:false})}
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function actionsD({persona, showBottom}){
+  const groups = ACTIONS[persona.key];
+  return `
+    ${statusBar()}
+    ${topBar(persona,{title:'Actions'})}
+    <div class="body-scroll" style="padding:16px 0">
+      <div style="padding:0 20px 16px">
+        <div style="font-size:22px;font-weight:400;color:var(--text);letter-spacing:-.3px;line-height:1.2">What would you like Mintrix to do?</div>
+        <div style="font-size:13px;color:var(--textSub);margin-top:4px">Tap a shortcut, or keep chatting.</div>
+      </div>
+      <div style="padding:0 20px 16px">
+        <div style="font-size:11px;color:var(--textMuted);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Recent</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          ${RECENT_ACTIONS[persona.key].map(r=>chip(r,{icon:'rotate-ccw',tone:'ghost',size:'md'})).join('')}
+        </div>
+      </div>
+      ${groups.map(g=>`<div style="margin-bottom:4px">
+        <div style="padding:12px 20px 8px;font-size:11px;color:var(--textMuted);font-weight:600;letter-spacing:1px;text-transform:uppercase;border-top:1px solid var(--border);background:var(--surface)">${esc(g.group)}</div>
+        ${g.items.map((it,i)=>`<div style="padding:12px 20px;display:flex;align-items:center;gap:12px;${i===0?'border-top:1px solid var(--border);':''}border-bottom:1px solid var(--border);background:var(--surface)">
+          ${ico(it.icon,18,'var(--text)')}
+          <div style="flex:1">
+            <div style="font-size:14px;color:var(--text);font-weight:500;letter-spacing:-.1px">${esc(it.title)}</div>
+            <div style="font-size:11px;color:var(--textMuted);margin-top:1px">${esc(it.sub)}</div>
+          </div>
+          ${ico('chevron-right',14,'var(--textMuted)')}
+        </div>`).join('')}
+      </div>`).join('')}
+    </div>
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+// ========================================================================
+// SCREEN 5 — Feed
+// ========================================================================
+function feedA({persona, showBottom}){
+  const items = FEED[persona.key];
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div class="body-scroll">
+      <div style="padding:20px 20px 12px">
+        <div style="font-size:22px;font-weight:400;color:var(--text);letter-spacing:-.3px">For you</div>
+        <div style="font-size:12px;color:var(--textMuted);margin-top:2px;font-family:'IBM Plex Mono',monospace;letter-spacing:.3px">
+          ${items.length} UPDATES · ${new Date().toDateString().toUpperCase()}
+        </div>
+      </div>
+      <div style="padding:4px 16px 16px;display:flex;flex-direction:column;gap:8px">
+        ${items.map(it=>`<div style="padding:14px;background:${it.urgent?'var(--indent)':'var(--surfaceRaised)'};border:1px solid ${it.urgent?'var(--borderStrong)':'var(--border)'};border-radius:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="width:24px;height:24px;border-radius:2px;background:${it.urgent?'var(--accent)':'var(--indent)'};color:${it.urgent?'var(--accentText)':'var(--text)'};display:grid;place-items:center">${ico(it.icon,12,'currentColor')}</div>
+              ${chip(it.tag,{tone:it.urgent?'accent':'ghost'})}
+            </div>
+            ${ico('chevron-right',14,'var(--textMuted)')}
+          </div>
+          <div style="font-size:14px;color:var(--text);font-weight:500;line-height:1.3;letter-spacing:-.1px;margin-bottom:4px">${esc(it.title)}</div>
+          <div style="font-size:12px;color:var(--textSub);line-height:1.4;margin-bottom:10px">${esc(it.body)}</div>
+          <button style="padding:8px 12px;background:${it.urgent?'var(--accent)':'transparent'};color:${it.urgent?'var(--accentText)':'var(--text)'};border:${it.urgent?'none':'1px solid var(--border)'};border-radius:4px;font-size:12px;font-weight:500">${esc(it.action)}</button>
+        </div>`).join('')}
+      </div>
+    </div>
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function feedB({persona, showBottom}){
+  const items = FEED[persona.key];
+  const urgent = items.filter(i=>i.urgent);
+  const byType = {
+    'Insights':      items.filter(i=>i.type==='insight'),
+    'From teachers': items.filter(i=>i.type==='teacher'),
+    'Nudges':        items.filter(i=>i.type==='nudge' && !i.urgent),
+    'Content':       items.filter(i=>i.type==='content'),
+  };
+  const briefLine = persona.key==='teacher'
+    ? 'Two things need you today; everything else can wait.'
+    : persona.key==='parent'
+    ? 'Aarav has a quiz tomorrow and one fees reminder.'
+    : 'You have a Physics quiz tomorrow. Start with a 15-min drill?';
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div class="body-scroll">
+      <div style="padding:24px 24px 16px;background:var(--indent);border-bottom:1px solid var(--border)">
+        <div style="font-size:10px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:1px;margin-bottom:6px">
+          MORNING BRIEF · ${new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}).toUpperCase()}
+        </div>
+        <div style="font-size:20px;font-weight:400;color:var(--text);letter-spacing:-.3px;line-height:1.25">${esc(briefLine)}</div>
+      </div>
+      ${urgent.length ? `<div style="padding:16px 16px 8px">
+        <div style="font-size:11px;color:var(--textMuted);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Needs your attention</div>
+        ${urgent.map(it=>`<div style="padding:14px;background:var(--surface);border:1px solid var(--borderStrong);border-radius:12px;margin-bottom:8px;position:relative">
+          <div style="position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--pulseAlert);border-top-left-radius:12px;border-bottom-left-radius:12px"></div>
+          <div style="font-size:14px;color:var(--text);font-weight:500;margin-bottom:4px">${esc(it.title)}</div>
+          <div style="font-size:12px;color:var(--textSub);margin-bottom:10px">${esc(it.body)}</div>
+          <div style="display:flex;gap:6px">
+            <button style="padding:8px 12px;background:var(--accent);color:var(--accentText);border:none;border-radius:4px;font-size:12px;font-weight:500">${esc(it.action)}</button>
+            <button style="padding:8px 12px;background:transparent;color:var(--textSub);border:1px solid var(--border);border-radius:4px;font-size:12px;font-weight:500">Snooze</button>
+          </div>
+        </div>`).join('')}
+      </div>` : ''}
+      ${Object.entries(byType).filter(([,a])=>a.length).map(([k,arr])=>`<div style="padding:8px 16px">
+        <div style="font-size:11px;color:var(--textMuted);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;margin-top:12px">${esc(k)}</div>
+        ${arr.map((it,i)=>`<div style="padding:10px 0;display:flex;gap:12px;${i<arr.length-1?'border-bottom:1px solid var(--border)':''}">
+          <div style="width:28px;height:28px;flex-shrink:0;border-radius:4px;background:var(--indent);display:grid;place-items:center">${ico(it.icon,14,'var(--textSub)')}</div>
+          <div style="flex:1">
+            <div style="font-size:13px;color:var(--text);font-weight:500">${esc(it.title)}</div>
+            <div style="font-size:11px;color:var(--textMuted);margin-top:2px;line-height:1.4">${esc(it.body)}</div>
+          </div>
+        </div>`).join('')}
+      </div>`).join('')}
+    </div>
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function feedC({persona, showBottom}){
+  const items = FEED[persona.key];
+  const top = items[0];
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div style="flex:1;display:flex;flex-direction:column;padding:16px 16px 8px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">
+        <div style="font-size:18px;font-weight:500;color:var(--text)">Feed</div>
+        <div style="font-size:11px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace">01 / ${String(items.length).padStart(2,'0')}</div>
+      </div>
+      <div style="flex:1;position:relative">
+        <div style="position:absolute;inset:0;background:var(--surfaceRaised);border:1px solid var(--border);border-radius:16px;transform:translateY(12px) scale(.94);opacity:.5;z-index:-2"></div>
+        <div style="position:absolute;inset:0;background:var(--surfaceRaised);border:1px solid var(--border);border-radius:16px;transform:translateY(6px) scale(.97);opacity:.75;z-index:-1"></div>
+        <div style="position:absolute;inset:0;background:var(--surface);border:1px solid var(--borderStrong);border-radius:16px;padding:20px;display:flex;flex-direction:column;box-shadow:0 10px 24px rgba(0,0,0,.08)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            ${chip(top.tag,{icon:top.icon,tone:top.urgent?'accent':'ghost',size:'md'})}
+            <div style="font-size:11px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace">${top.urgent?'URGENT':top.type.toUpperCase()}</div>
+          </div>
+          <div style="font-size:24px;font-weight:400;color:var(--text);letter-spacing:-.4px;line-height:1.2;margin-bottom:10px">${esc(top.title)}</div>
+          <div style="font-size:14px;color:var(--textSub);line-height:1.5">${esc(top.body)}</div>
+          <div style="flex:1"></div>
+          <div style="font-size:11px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:.5px;margin-bottom:12px;text-align:center">
+            ← SKIP · SAVE ↓ · OPEN →
+          </div>
+          <div style="display:flex;gap:8px">
+            <button style="flex:1;padding:12px;background:transparent;color:var(--textSub);border:1px solid var(--border);border-radius:6px;font-size:13px;font-weight:500">Skip</button>
+            <button style="flex:2;padding:12px;background:var(--accent);color:var(--accentText);border:none;border-radius:6px;font-size:13px;font-weight:500">${esc(top.action)}</button>
+          </div>
+        </div>
+      </div>
+      <div style="padding:16px 0 4px;display:flex;justify-content:center;gap:4px">
+        ${items.map((_,i)=>`<div style="width:${i===0?20:5}px;height:5px;border-radius:3px;background:${i===0?'var(--accent)':'var(--border)'}"></div>`).join('')}
+      </div>
+    </div>
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+function feedD({persona, showBottom}){
+  const items = FEED[persona.key];
+  const heroLine = persona.key==='teacher'
+    ? 'Two things for you, five you can glance at.'
+    : persona.key==='parent'
+    ? 'Aarav is on track. One quiz, one fees note.'
+    : 'Your week, in five quick reads.';
+  return `
+    ${statusBar()}
+    ${topBar(persona)}
+    <div class="body-scroll">
+      <div style="padding:28px 24px 16px;border-bottom:1px solid var(--border)">
+        <div style="font-size:10px;color:var(--textMuted);font-family:'IBM Plex Mono',monospace;letter-spacing:1px;margin-bottom:6px">THE MINTRIX BRIEF — NO. 042</div>
+        <div style="font-size:32px;font-weight:400;color:var(--text);letter-spacing:-.8px;line-height:1.05">${esc(heroLine)}</div>
+        <div style="font-size:11px;color:var(--textMuted);margin-top:10px;font-family:'IBM Plex Mono',monospace;letter-spacing:.3px">
+          4 MIN · ${new Date().toDateString().toUpperCase()}
+        </div>
+      </div>
+      ${items.map((it,i)=>`<div style="padding:20px 24px;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <div style="font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--textMuted);letter-spacing:1px;width:24px">0${i+1}</div>
+          <div style="height:1px;background:var(--border);flex:1"></div>
+          <div style="font-size:10px;font-family:'IBM Plex Mono',monospace;color:${it.urgent?'var(--pulseAlert)':'var(--textMuted)'};letter-spacing:.5px">${esc(it.tag.toUpperCase())}</div>
+        </div>
+        <div style="font-size:18px;font-weight:500;color:var(--text);letter-spacing:-.3px;line-height:1.25;margin-bottom:6px">${esc(it.title)}</div>
+        <div style="font-size:14px;color:var(--textSub);line-height:1.55;margin-bottom:10px">${esc(it.body)}</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text);font-weight:500">${esc(it.action)} <span style="font-size:14px">→</span></div>
+      </div>`).join('')}
+    </div>
+    ${showBottom ? bottomTabs() : ''}
+    ${homeIndicator()}`;
+}
+
+// ========================================================================
+// Variant registry + render
+// ========================================================================
+const SCREEN_DEFS = [
+  { key:'empty',   title:'Empty / new chat',       sub:'First open, no active thread. Greeting + recent topic cards.', labels:['A · Classic grid','B · Ask-first','C · Subject chooser','D · Editorial'] },
+  { key:'chat',    title:'Mid-conversation',       sub:'Active thread with user + AI messages, sources, and actions.', labels:['A · Classic bubbles','B · Card replies','C · Answer sections','D · Two-tone strips'] },
+  { key:'sidebar', title:'Sidebar · chat history', sub:'Left-slide drawer. Resume or start new chats.',                 labels:['A · Classic drawer','B · Rail + panel','C · Timeline spine','D · Chip + cards'] },
+  { key:'actions', title:'Actions',                sub:'Top-bar menu. Shortcuts for things the AI can do.',             labels:['A · Pull-down palette','B · Grid sheet','C · Slash overlay','D · Full page'] },
+  { key:'feed',    title:'Feed',                   sub:'Proactive AI updates — nudges, insights, content.',             labels:['A · Card timeline','B · Morning digest','C · Swipe cards','D · Editorial brief'] },
+];
+
+const VARIANTS = {
+  empty:   [emptyA, emptyB, emptyC, emptyD],
+  chat:    [chatA, chatB, chatC, chatD],
+  sidebar: [sidebarA, sidebarB, sidebarC, sidebarD],
+  actions: [actionsA, actionsB, actionsC, actionsD],
+  feed:    [feedA, feedB, feedC, feedD],
+};
+
+const state = { theme:'light', persona:'teacher', showBottom:false };
+
+function render(){
+  const persona = { ...PERSONAS[state.persona], key:state.persona };
+  const ctx = { persona, showBottom:state.showBottom };
+  const themeClass = state.theme === 'dark' ? 'dark' : '';
+  let html = '';
+  for (const def of SCREEN_DEFS) {
+    html += `<div class="section">
+      <div class="section-head">
+        <div class="section-title-t">${def.title}</div>
+        <div class="section-sub-t">${def.sub}</div>
+      </div>
+      <div class="artboard-row">`;
+    for (let i = 0; i < 4; i++) {
+      const fn = VARIANTS[def.key][i];
+      html += `<div class="artboard">
+        <div class="artboard-label">${def.labels[i]}</div>
+        <div class="artboard-inner"><div class="phone ${themeClass}">${fn(ctx)}</div></div>
+      </div>`;
+    }
+    html += `</div></div>`;
+  }
+  document.getElementById('world').innerHTML = html;
+  lucide.createIcons();
+}
+
+// ========================================================================
+// Pan / zoom
+// ========================================================================
+(function setupPanZoom(){
+  const vp = document.getElementById('viewport');
+  const world = document.getElementById('world');
+  const pct = document.getElementById('zoom-pct');
+  const tf = { x:40, y:20, scale:0.35 };
+  const MIN = 0.1, MAX = 4;
+
+  function apply(){
+    world.style.transform = `translate3d(${tf.x}px,${tf.y}px,0) scale(${tf.scale})`;
+    pct.textContent = Math.round(tf.scale * 100) + '%';
+  }
+
+  function zoomAt(cx, cy, factor){
+    const r = vp.getBoundingClientRect();
+    const px = cx - r.left, py = cy - r.top;
+    const next = Math.min(MAX, Math.max(MIN, tf.scale * factor));
+    const k = next / tf.scale;
+    tf.x = px - (px - tf.x) * k;
+    tf.y = py - (py - tf.y) * k;
+    tf.scale = next;
+    apply();
+  }
+
+  const isMouseWheel = (e) =>
+    e.deltaMode !== 0 ||
+    (e.deltaX === 0 && Number.isInteger(e.deltaY) && Math.abs(e.deltaY) >= 40);
+
+  vp.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (e.ctrlKey) {
+      zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.01));
+    } else if (isMouseWheel(e)) {
+      zoomAt(e.clientX, e.clientY, Math.exp(-Math.sign(e.deltaY) * 0.18));
+    } else {
+      tf.x -= e.deltaX; tf.y -= e.deltaY; apply();
+    }
+  }, { passive:false });
+
+  let drag = null;
+  vp.addEventListener('pointerdown', (e) => {
+    const onBg = e.target === vp || e.target === world;
+    if (!(e.button === 1 || (e.button === 0 && onBg))) return;
+    e.preventDefault();
+    vp.setPointerCapture(e.pointerId);
+    drag = { id:e.pointerId, lx:e.clientX, ly:e.clientY };
+    vp.classList.add('dragging');
+  });
+  vp.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    tf.x += e.clientX - drag.lx;
+    tf.y += e.clientY - drag.ly;
+    drag.lx = e.clientX; drag.ly = e.clientY;
+    apply();
+  });
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    vp.releasePointerCapture(e.pointerId);
+    drag = null;
+    vp.classList.remove('dragging');
+  };
+  vp.addEventListener('pointerup', endDrag);
+  vp.addEventListener('pointercancel', endDrag);
+
+  // Zoom buttons
+  document.getElementById('zoom-in').onclick  = () => zoomAt(vp.clientWidth/2, vp.clientHeight/2, 1.2);
+  document.getElementById('zoom-out').onclick = () => zoomAt(vp.clientWidth/2, vp.clientHeight/2, 1/1.2);
+  document.getElementById('zoom-fit').onclick = () => {
+    tf.scale = 0.35; tf.x = 40; tf.y = 20; apply();
+  };
+
+  apply();
+})();
+
+// ========================================================================
+// Toolbar bindings
+// ========================================================================
+function bindSeg(id, onChange){
+  const group = document.getElementById(id);
+  group.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-v]');
+    if (!btn) return;
+    group.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    onChange(btn.dataset.v);
+  });
+}
+
+bindSeg('seg-theme',   v => { state.theme = v; render(); });
+bindSeg('seg-persona', v => { state.persona = v; render(); });
+bindSeg('seg-bottom',  v => { state.showBottom = (v === 'on'); render(); });
+
+render();
+lucide.createIcons();
+</script>
+</body>
+</html>

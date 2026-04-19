@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Admin — Mintrix Onboarding</title>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations');font-weight:100 700;font-style:normal;font-display:swap}
+:root{
+  --base:#FAF8F5;--indent:#F2EFEC;--s2:#F4F4F4;--white:#FFFFFF;
+  --ink:#333333;--sub:#4D4D4D;--dis:#A6A6A6;--hair:#E5E1DC;--div:#EDEAE5;
+  --success:#3F7A4A;--success-bg:#E8EFE6;--error:#A93F3F;--error-bg:#F0E2E0;--warning:#8B6914;--warning-bg:#F2EAD8;
+  --r-rg:8px;--r-md:12px;--r-lx:16px;
+  --font:'IBM Plex Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--base);color:var(--ink);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+
+/* TOP BAR */
+.topbar{height:48px;border-bottom:1px solid var(--hair);display:flex;align-items:center;padding:0 20px;gap:16px;background:var(--base);flex-shrink:0;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:16px}
+.wordmark{font-size:15px;font-weight:600;letter-spacing:-0.01em}
+.breadcrumb{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.breadcrumb span{display:flex;align-items:center;gap:4px}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--warning);display:inline-block}
+.pulse-label{font-size:12px;color:var(--warning);display:flex;align-items:center;gap:6px}
+.back-hub{font-size:13px;color:var(--sub);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;font-family:var(--font)}
+.back-hub:hover{color:var(--ink)}
+
+/* SHELL */
+.shell{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:240px;border-right:1px solid var(--hair);background:var(--base);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sidebar-school{padding:16px 20px;border-bottom:1px solid var(--div)}
+.sidebar-school-name{font-size:14px;font-weight:500}
+.sidebar-school-sub{font-size:12px;color:var(--sub);margin-top:2px}
+.sidebar-section{padding:12px 0}
+.sidebar-section-label{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dis);padding:0 20px 8px}
+.phase-item{display:flex;align-items:center;gap:10px;padding:8px 20px;cursor:pointer;font-size:13px;color:var(--sub);transition:background .1s}
+.phase-item:hover{background:var(--indent)}
+.phase-item.active{background:var(--indent);color:var(--ink);font-weight:500;border-left:2px solid var(--ink)}
+.phase-item.done{color:var(--success)}
+.phase-item.locked{opacity:.45;pointer-events:none}
+.phase-num{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--hair);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.phase-item.active .phase-num{background:var(--ink);border-color:var(--ink);color:#fff}
+.phase-item.done .phase-num{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.content{flex:1;overflow-y:auto;padding:40px 48px}
+.content-inner{max-width:640px}
+.phase-label{font-size:12px;color:var(--sub);margin-bottom:6px;font-weight:500}
+h1{font-size:22px;font-weight:400;line-height:1.35;letter-spacing:-0.01em;margin-bottom:6px}
+.subtitle{font-size:14px;color:var(--sub);line-height:1.5;margin-bottom:32px}
+
+/* FORM ELEMENTS */
+.field{margin-bottom:20px}
+.field label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:var(--ink)}
+.field .hint{font-size:12px;color:var(--sub);margin-top:4px}
+input,select,textarea{width:100%;height:40px;border:1px solid var(--hair);border-radius:var(--r-rg);background:var(--white);font-family:var(--font);font-size:14px;color:var(--ink);padding:0 12px;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:#999}
+textarea{height:80px;padding:10px 12px;resize:none}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+/* MODULE GRID */
+.module-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.module-card{border:1px solid var(--hair);border-radius:var(--r-rg);padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s;display:flex;align-items:flex-start;gap:12px}
+.module-card:hover{background:var(--indent)}
+.module-card.active{border-color:var(--ink);background:var(--indent)}
+.module-card.required{border-color:var(--ink);background:var(--indent)}
+.module-card .mc-icon{width:32px;height:32px;border-radius:6px;background:var(--s2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.module-card .mc-body{flex:1}
+.module-card h4{font-size:13px;font-weight:500;margin-bottom:2px}
+.module-card p{font-size:12px;color:var(--sub)}
+.module-card .required-tag{font-size:10px;color:var(--sub);margin-top:4px}
+.toggle{width:36px;height:20px;border-radius:10px;background:var(--s2);border:1.5px solid var(--hair);position:relative;cursor:pointer;transition:background .15s;flex-shrink:0}
+.toggle.on{background:var(--ink);border-color:var(--ink)}
+.toggle::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:1px;left:1px;transition:left .15s}
+.toggle.on::after{left:17px}
+
+/* POLICY LIST */
+.policy-section{margin-bottom:24px}
+.policy-section h3{font-size:14px;font-weight:500;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--div)}
+.policy-row{display:flex;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--div)}
+.policy-row:last-child{border-bottom:none}
+.policy-info h4{font-size:13px;font-weight:500}
+.policy-info p{font-size:12px;color:var(--sub);margin-top:2px}
+
+/* CSV ZONE */
+.csv-zone{border:1.5px dashed var(--hair);border-radius:var(--r-rg);padding:40px;text-align:center;background:var(--indent);margin-bottom:20px}
+.csv-zone p{font-size:14px;color:var(--sub);margin-top:8px}
+.csv-zone small{font-size:12px;color:var(--dis);margin-top:4px;display:block}
+
+/* CHECKLIST (welcome) */
+.checklist{display:flex;flex-direction:column;gap:0}
+.check-row{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);margin-bottom:8px;cursor:pointer;transition:border-color .15s}
+.check-row:hover{border-color:#ccc}
+.check-row .check-icon{width:32px;height:32px;border-radius:var(--r-rg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.check-row .check-body{flex:1}
+.check-row h4{font-size:14px;font-weight:500}
+.check-row p{font-size:12px;color:var(--sub);margin-top:2px}
+.step-badge{font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.step-todo{background:var(--indent);color:var(--sub)}
+.step-active{background:var(--ink);color:#fff}
+
+/* SUCCESS SCREEN */
+.success-hero{text-align:center;padding:48px 0}
+.success-icon{width:64px;height:64px;border-radius:50%;background:var(--success-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:var(--success)}
+.success-hero h1{font-size:26px;margin-bottom:8px}
+.success-hero p{font-size:15px;color:var(--sub);max-width:400px;margin:0 auto}
+.stats-row{display:flex;gap:12px;justify-content:center;margin-top:28px}
+.stat-card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px 24px;text-align:center;min-width:100px}
+.stat-card .stat-num{font-size:26px;font-weight:400}
+.stat-card .stat-label{font-size:12px;color:var(--sub);margin-top:2px}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--hair);padding:12px 48px;display:flex;align-items:center;justify-content:space-between;background:var(--base);flex-shrink:0}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:var(--r-md);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;border:none;transition:opacity .15s}
+.btn:hover{opacity:.88}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-secondary{background:var(--indent);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--sub);font-size:13px;height:auto;padding:4px 0}
+.btn-ghost:hover{text-decoration:underline;opacity:1}
+.btn-large{height:44px;padding:0 28px;font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="back-hub" onclick="location.href='index.html'"><i data-lucide="arrow-left" style="width:14px;height:14px"></i> All personas</button>
+    <span style="color:var(--hair)">|</span>
+    <span class="wordmark">Mintrix</span>
+    <div class="breadcrumb">
+      <span>Admin</span>
+      <i data-lucide="chevron-right" style="width:12px;height:12px;color:var(--dis)"></i>
+      <span id="breadcrumb-phase">Setup</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="pulse-label"><span class="pulse-dot"></span> Calibrating · Day 1 of 14</div>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="sidebar">
+    <div class="sidebar-school">
+      <div class="sidebar-school-name">Greenfield High School</div>
+      <div class="sidebar-school-sub">Setup in progress</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Setup phases</div>
+      <div class="phase-item active" id="nav-0" onclick="goPhase(0)">
+        <div class="phase-num" id="pnum-0">✦</div>
+        <span>Welcome</span>
+      </div>
+      <div class="phase-item" id="nav-1" onclick="goPhase(1)">
+        <div class="phase-num" id="pnum-1">1</div>
+        <span>School profile</span>
+      </div>
+      <div class="phase-item locked" id="nav-2" onclick="goPhase(2)">
+        <div class="phase-num" id="pnum-2">2</div>
+        <span>Modules</span>
+      </div>
+      <div class="phase-item locked" id="nav-3" onclick="goPhase(3)">
+        <div class="phase-num" id="pnum-3">3</div>
+        <span>Academic structure</span>
+      </div>
+      <div class="phase-item locked" id="nav-4" onclick="goPhase(4)">
+        <div class="phase-num" id="pnum-4">4</div>
+        <span>Staff import</span>
+      </div>
+      <div class="phase-item locked" id="nav-5" onclick="goPhase(5)">
+        <div class="phase-num" id="pnum-5">5</div>
+        <span>Student import</span>
+      </div>
+      <div class="phase-item locked" id="nav-6" onclick="goPhase(6)">
+        <div class="phase-num" id="pnum-6">6</div>
+        <span>Policy activation</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="content" id="content">
+
+      <!-- SCREEN 0: Welcome -->
+      <div class="content-inner screen" id="s0">
+        <div class="phase-label">Setup guide · Phases 1–6</div>
+        <h1>Welcome to Mintrix, Greenfield High.</h1>
+        <p class="subtitle">Complete these 6 phases to go live — about 2 to 3 hours in total. You can save and return at any point. Each phase unlocks the next.</p>
+
+        <div class="checklist">
+          <div class="check-row" onclick="goPhase(1)">
+            <div class="check-icon" style="background:var(--indent)"><i data-lucide="school" style="width:16px;height:16px"></i></div>
+            <div class="check-body">
+              <h4>Phase 1 — School profile</h4>
+              <p>Board, grades, academic year. About 5 minutes.</p>
+            </div>
+            <span class="step-badge step-active">Start</span>
+          </div>
+          <div class="check-row" style="opacity:.55">
+            <div class="check-icon" style="background:var(--s2)"><i data-lucide="toggle-left" style="width:16px;height:16px;color:var(--dis)"></i></div>
+            <div class="check-body"><h4>Phase 2 — Modules</h4><p>Choose which Mintrix modules to activate.</p></div>
+            <span class="step-badge step-todo">Locked</span>
+          </div>
+          <div class="check-row" style="opacity:.55">
+            <div class="check-icon" style="background:var(--s2)"><i data-lucide="layout-grid" style="width:16px;height:16px;color:var(--dis)"></i></div>
+            <div class="check-body"><h4>Phase 3 — Academic structure</h4><p>Sections, subjects, AI features toggle.</p></div>
+            <span class="step-badge step-todo">Locked</span>
+          </div>
+          <div class="check-row" style="opacity:.55">
+            <div class="check-icon" style="background:var(--s2)"><i data-lucide="users" style="width:16px;height:16px;color:var(--dis)"></i></div>
+            <div class="check-body"><h4>Phase 4 — Staff import</h4><p>Upload your staff CSV.</p></div>
+            <span class="step-badge step-todo">Locked</span>
+          </div>
+          <div class="check-row" style="opacity:.55">
+            <div class="check-icon" style="background:var(--s2)"><i data-lucide="user" style="width:16px;height:16px;color:var(--dis)"></i></div>
+            <div class="check-body"><h4>Phase 5 — Student import</h4><p>Upload your student CSV.</p></div>
+            <span class="step-badge step-todo">Locked</span>
+          </div>
+          <div class="check-row" style="opacity:.55">
+            <div class="check-icon" style="background:var(--s2)"><i data-lucide="file-check" style="width:16px;height:16px;color:var(--dis)"></i></div>
+            <div class="check-body"><h4>Phase 6 — Policy activation</h4><p>Attendance, academic, finance, compliance rules.</p></div>
+            <span class="step-badge step-todo">Locked</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 1: Phase 1 School Profile -->
+      <div class="content-inner screen" id="s1" style="display:none">
+        <div class="phase-label">Phase 1 of 6 — about 5 to 10 minutes</div>
+        <h1>Tell us about Greenfield High.</h1>
+        <p class="subtitle">We use this to load your board's presets — section templates, subject lists, and exam structure.</p>
+
+        <div class="field">
+          <label>School name</label>
+          <input type="text" value="Greenfield High School" placeholder="Your school's official name">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Board</label>
+            <select><option>CBSE</option><option>ICSE</option><option>IB</option><option>State Board</option></select>
+          </div>
+          <div class="field">
+            <label>Academic year</label>
+            <select><option>2025–26</option><option>2026–27</option></select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Grades offered</label>
+            <select><option>LKG to Grade 12</option><option>Grade 1 to Grade 10</option><option>Grade 6 to Grade 12</option><option>Custom range</option></select>
+          </div>
+          <div class="field">
+            <label>Medium of instruction</label>
+            <select><option>English</option><option>Hindi</option><option>Regional language</option></select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>City</label>
+            <input type="text" value="Bengaluru" placeholder="City">
+          </div>
+          <div class="field">
+            <label>State</label>
+            <select><option>Karnataka</option><option>Maharashtra</option><option>Delhi</option><option>Tamil Nadu</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>School contact email <span style="font-weight:400;color:var(--sub)">(optional)</span></label>
+          <input type="email" placeholder="admin@greenfieldhs.edu.in">
+          <div class="hint">Used for system notifications. You can change this anytime in Settings.</div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: Phase 2 Modules -->
+      <div class="content-inner screen" id="s2" style="display:none">
+        <div class="phase-label">Phase 2 of 6 — choose your modules</div>
+        <h1>Which parts of Mintrix do you need?</h1>
+        <p class="subtitle">Academics is on by default. Add what your school uses now — you can activate more anytime.</p>
+
+        <div class="module-grid">
+          <div class="module-card required">
+            <div class="mc-icon"><i data-lucide="book" style="width:16px;height:16px"></i></div>
+            <div class="mc-body">
+              <h4>Academics</h4>
+              <p>Timetable, attendance, reports, AI Copilot.</p>
+              <div class="required-tag">Required to use Mintrix.</div>
+            </div>
+          </div>
+          <div class="module-card active" id="mod-fees" onclick="toggleModule('mod-fees')">
+            <div class="mc-icon"><i data-lucide="indian-rupee" style="width:16px;height:16px"></i></div>
+            <div class="mc-body"><h4>Fee management</h4><p>Invoices, collection, receipts.</p></div>
+            <div class="toggle on" id="tog-fees"></div>
+          </div>
+          <div class="module-card active" id="mod-comm" onclick="toggleModule('mod-comm')">
+            <div class="mc-icon"><i data-lucide="message-circle" style="width:16px;height:16px"></i></div>
+            <div class="mc-body"><h4>Communication</h4><p>Parent SMS, WhatsApp, notices.<br><span style="font-size:11px;color:var(--warning)">Required for parent welcome in Phase 5.</span></p></div>
+            <div class="toggle on" id="tog-comm"></div>
+          </div>
+          <div class="module-card" id="mod-trans" onclick="toggleModule('mod-trans')">
+            <div class="mc-icon"><i data-lucide="bus" style="width:16px;height:16px"></i></div>
+            <div class="mc-body"><h4>Transport</h4><p>Routes, GPS tracking, bus attendance.</p></div>
+            <div class="toggle" id="tog-trans"></div>
+          </div>
+          <div class="module-card" id="mod-lib" onclick="toggleModule('mod-lib')">
+            <div class="mc-icon"><i data-lucide="library" style="width:16px;height:16px"></i></div>
+            <div class="mc-body"><h4>Library</h4><p>Catalogue, issue, returns, fines.</p></div>
+            <div class="toggle" id="tog-lib"></div>
+          </div>
+          <div class="module-card" id="mod-inv" onclick="toggleModule('mod-inv')">
+            <div class="mc-icon"><i data-lucide="package" style="width:16px;height:16px"></i></div>
+            <div class="mc-body"><h4>Inventory</h4><p>Store locations, stock, reorder alerts.</p></div>
+            <div class="toggle" id="tog-inv"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 3: Phase 3 Academic Structure -->
+      <div class="content-inner screen" id="s3" style="display:none">
+        <div class="phase-label">Phase 3 of 6 — academic structure</div>
+        <h1>Set up your classes and subjects.</h1>
+        <p class="subtitle">We preloaded CBSE defaults for Grades LKG–12. Edit to match your school's setup.</p>
+
+        <div class="field">
+          <label>Number of sections per grade</label>
+          <select><option>1 (A)</option><option selected>2 (A, B)</option><option>3 (A, B, C)</option><option>4 (A, B, C, D)</option><option>Custom</option></select>
+          <div class="hint">Applies to all grades. You can customise per grade after setup.</div>
+        </div>
+        <div class="field">
+          <label>Core subjects (CBSE preloaded)</label>
+          <textarea readonly style="color:var(--sub);font-size:13px;height:72px">English, Hindi, Mathematics, Science, Social Science, Physical Education, Computer Science</textarea>
+          <div class="hint">Edit or add subjects after this step in Academic Settings.</div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>School day start</label>
+            <input type="time" value="08:00">
+          </div>
+          <div class="field">
+            <label>School day end</label>
+            <input type="time" value="15:30">
+          </div>
+        </div>
+        <div class="field">
+          <label>Period duration (minutes)</label>
+          <select><option>40</option><option selected>45</option><option>50</option><option>60</option></select>
+        </div>
+
+        <div style="border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-start;margin-top:8px">
+          <div>
+            <div style="font-size:14px;font-weight:500">AI features</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:4px;max-width:380px">Enable the Classroom Copilot, Student Tutor Agent, and AI-powered reports. Requires textbook upload (can happen later).</div>
+          </div>
+          <div class="toggle on" id="tog-ai" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: Phase 4 Staff CSV -->
+      <div class="content-inner screen" id="s4" style="display:none">
+        <div class="phase-label">Phase 4 of 6 — staff import</div>
+        <h1>Import your staff.</h1>
+        <p class="subtitle">Upload a CSV with your teachers, HODs, and admin staff. We'll match columns and flag errors before saving anything.</p>
+
+        <div class="csv-zone">
+          <i data-lucide="upload-cloud" style="width:32px;height:32px;color:var(--dis)"></i>
+          <p>Drag your staff CSV here, or <a href="#" style="color:var(--ink)">browse files</a></p>
+          <small>Required columns: name, email, role. Optional: phone, department, sections_assigned</small>
+        </div>
+
+        <div style="margin-bottom:16px">
+          <div style="font-size:13px;font-weight:500;margin-bottom:12px">Or add staff manually</div>
+          <div style="display:flex;gap:8px">
+            <input type="text" placeholder="Full name" style="flex:1">
+            <input type="email" placeholder="Email" style="flex:1">
+            <select style="flex:0 0 160px"><option>Teacher</option><option>HOD</option><option>Principal</option><option>Admin</option><option>Finance admin</option><option>Transport admin</option><option>Librarian</option></select>
+            <button class="btn btn-secondary" style="flex-shrink:0">Add</button>
+          </div>
+        </div>
+
+        <div style="background:var(--indent);border-radius:var(--r-rg);padding:12px 16px;font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px">
+          <i data-lucide="info" style="width:14px;height:14px;flex-shrink:0"></i>
+          Staff receive activation emails only after you complete Phase 5. You can review and edit the list before sending.
+        </div>
+      </div>
+
+      <!-- SCREEN 5: Phase 5 Student CSV -->
+      <div class="content-inner screen" id="s5" style="display:none">
+        <div class="phase-label">Phase 5 of 6 — student import</div>
+        <h1>Import your students.</h1>
+        <p class="subtitle">Upload a CSV with your student roster. Parents receive welcome messages after this phase if Communication is active.</p>
+
+        <div class="csv-zone">
+          <i data-lucide="upload-cloud" style="width:32px;height:32px;color:var(--dis)"></i>
+          <p>Drag your student CSV here, or <a href="#" style="color:var(--ink)">browse files</a></p>
+          <small>Required columns: name, grade, section. Optional: parent_phone, parent_email, dob, address</small>
+        </div>
+
+        <div style="background:var(--success-bg);border-radius:var(--r-rg);padding:12px 16px;font-size:13px;color:var(--success);display:flex;align-items:flex-start;gap:8px;margin-bottom:16px">
+          <i data-lucide="check-circle" style="width:14px;height:14px;flex-shrink:0;margin-top:1px"></i>
+          <div>Communication module is active. Parents will receive a welcome message once you go live in Phase 6. <a href="#" style="color:var(--success);font-weight:500">Preview message →</a></div>
+        </div>
+
+        <div style="border:1px solid var(--hair);border-radius:var(--r-rg);overflow:hidden">
+          <div style="padding:10px 16px;background:var(--indent);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);display:grid;grid-template-columns:1fr 80px 80px 100px">
+            <span>Name</span><span>Grade</span><span>Section</span><span>Parent</span>
+          </div>
+          <div style="padding:10px 16px;font-size:13px;display:grid;grid-template-columns:1fr 80px 80px 100px;border-bottom:1px solid var(--div)">
+            <span>Priya Sharma</span><span>8</span><span>A</span><span style="color:var(--success)">✓ linked</span>
+          </div>
+          <div style="padding:10px 16px;font-size:13px;display:grid;grid-template-columns:1fr 80px 80px 100px;border-bottom:1px solid var(--div)">
+            <span>Aarav Patel</span><span>8</span><span>A</span><span style="color:var(--success)">✓ linked</span>
+          </div>
+          <div style="padding:10px 16px;font-size:13px;display:grid;grid-template-columns:1fr 80px 80px 100px">
+            <span>Rohan Mehta</span><span>9</span><span>B</span><span style="color:var(--dis)">— no parent</span>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--sub);margin-top:8px">3 of 847 students shown. <a href="#" style="color:var(--ink)">View all →</a></div>
+      </div>
+
+      <!-- SCREEN 6: Phase 6 Policy Activation -->
+      <div class="content-inner screen" id="s6" style="display:none">
+        <div class="phase-label">Phase 6 of 6 — final step</div>
+        <h1>Activate your policies.</h1>
+        <p class="subtitle">These rules govern how Mintrix handles attendance, grading, fees, and compliance. Defaults are loaded from CBSE presets — review and adjust.</p>
+
+        <div class="policy-section">
+          <h3>Attendance</h3>
+          <div class="policy-row">
+            <div class="policy-info"><h4>Minimum attendance threshold</h4><p>Students below this trigger a low-attendance signal.</p></div>
+            <input type="text" value="75%" style="width:80px;text-align:right">
+          </div>
+          <div class="policy-row">
+            <div class="policy-info"><h4>Late arrival window</h4><p>Minutes after bell before marking as late.</p></div>
+            <input type="text" value="10 min" style="width:80px;text-align:right">
+          </div>
+          <div class="policy-row">
+            <div class="policy-info"><h4>Auto-notify parents on absence</h4><p>Send WhatsApp/SMS on day of absence.</p></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+
+        <div class="policy-section">
+          <h3>Finance</h3>
+          <div class="policy-row">
+            <div class="policy-info"><h4>Late fee penalty</h4><p>Applied after the due date each month.</p></div>
+            <input type="text" value="₹50 / month" style="width:110px;text-align:right">
+          </div>
+          <div class="policy-row">
+            <div class="policy-info"><h4>Fee reminders</h4><p>Days before due date to send first reminder.</p></div>
+            <input type="text" value="7 days" style="width:80px;text-align:right">
+          </div>
+        </div>
+
+        <div class="policy-section">
+          <h3>Academic</h3>
+          <div class="policy-row">
+            <div class="policy-info"><h4>Passing grade</h4><p>Minimum marks to avoid academic risk signal.</p></div>
+            <input type="text" value="33%" style="width:80px;text-align:right">
+          </div>
+          <div class="policy-row">
+            <div class="policy-info"><h4>AI features go live</h4><p>Copilot and Tutor activate immediately on go-live.</p></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 7: Done -->
+      <div class="content-inner screen" id="s7" style="display:none">
+        <div class="success-hero">
+          <div class="success-icon"><i data-lucide="check" style="width:28px;height:28px"></i></div>
+          <h1>Greenfield High is live.</h1>
+          <p class="subtitle" style="text-align:center">Setup complete. Staff activation emails are being sent. Mintrix is now in Calibration Mode — the system will learn your school's rhythm over the next 14 days.</p>
+          <div class="stats-row">
+            <div class="stat-card"><div class="stat-num">847</div><div class="stat-label">Students</div></div>
+            <div class="stat-card"><div class="stat-num">62</div><div class="stat-label">Staff</div></div>
+            <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Modules active</div></div>
+          </div>
+          <div style="margin-top:32px;display:flex;gap:12px;justify-content:center">
+            <button class="btn btn-primary btn-large" onclick="show(8)">Go to Admin Home</button>
+            <button class="btn btn-secondary btn-large" onclick="show(8)">View calibration status</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 8: Admin Home -->
+      <div class="content-inner screen" id="s8" style="display:none">
+        <div class="phase-label">Admin Home — Day 1 of 14</div>
+        <h1>Greenfield High School is live.</h1>
+        <p class="subtitle">Setup complete. Mintrix is in Calibration Mode — learning your school's rhythms over the next 14 days.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px">
+          <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px;text-align:center">
+            <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;line-height:1">847</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:4px">Students</div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px;text-align:center">
+            <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;line-height:1">62</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:4px">Staff</div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px;text-align:center">
+            <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;line-height:1">6</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:4px">Modules active</div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px;text-align:center">
+            <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;line-height:1">4</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:4px">Departments</div>
+          </div>
+        </div>
+
+        <div style="background:var(--warning-bg);border:1px solid #D4B87A;border-radius:var(--r-rg);padding:14px 16px;display:flex;align-items:flex-start;gap:10px;margin-bottom:24px">
+          <i data-lucide="alert-triangle" style="width:15px;height:15px;color:var(--warning);flex-shrink:0;margin-top:1px"></i>
+          <div>
+            <div style="font-size:13px;font-weight:500;color:var(--warning)">14 staff haven't activated yet</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:3px">Activation emails sent. Staff must complete first-run within 7 days. <a href="#" style="color:var(--ink)">View pending list →</a></div>
+          </div>
+        </div>
+
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--dis);margin-bottom:10px">Active modules</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:28px">
+          <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <i data-lucide="book" style="width:15px;height:15px"></i>
+            <span style="font-size:13px;font-weight:500">Academics</span>
+            <span style="margin-left:auto;font-size:11px;color:var(--success)">Active</span>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <i data-lucide="indian-rupee" style="width:15px;height:15px"></i>
+            <span style="font-size:13px;font-weight:500">Fee management</span>
+            <span style="margin-left:auto;font-size:11px;color:var(--success)">Active</span>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <i data-lucide="message-circle" style="width:15px;height:15px"></i>
+            <span style="font-size:13px;font-weight:500">Communication</span>
+            <span style="margin-left:auto;font-size:11px;color:var(--success)">Active</span>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:12px 14px;display:flex;align-items:center;gap:10px;opacity:.4">
+            <i data-lucide="bus" style="width:15px;height:15px;color:var(--dis)"></i>
+            <span style="font-size:13px;font-weight:500;color:var(--sub)">Transport</span>
+            <span style="margin-left:auto;font-size:11px;color:var(--dis)">Off</span>
+          </div>
+        </div>
+
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--dis);margin-bottom:10px">Department activation</div>
+        <div style="background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);overflow:hidden;margin-bottom:24px">
+          <div style="padding:11px 16px;border-bottom:1px solid var(--div);display:flex;align-items:center;justify-content:space-between">
+            <div style="font-size:13px;font-weight:500">Science</div>
+            <span style="font-size:12px;color:var(--success);display:flex;align-items:center;gap:4px"><i data-lucide="check-circle" style="width:13px;height:13px"></i> HOD active</span>
+          </div>
+          <div style="padding:11px 16px;border-bottom:1px solid var(--div);display:flex;align-items:center;justify-content:space-between">
+            <div style="font-size:13px;font-weight:500">Mathematics</div>
+            <span style="font-size:12px;color:var(--dis)">Awaiting HOD</span>
+          </div>
+          <div style="padding:11px 16px;border-bottom:1px solid var(--div);display:flex;align-items:center;justify-content:space-between">
+            <div style="font-size:13px;font-weight:500">English</div>
+            <span style="font-size:12px;color:var(--dis)">Awaiting HOD</span>
+          </div>
+          <div style="padding:11px 16px;display:flex;align-items:center;justify-content:space-between">
+            <div style="font-size:13px;font-weight:500">Social Studies</div>
+            <span style="font-size:12px;color:var(--dis)">Awaiting HOD</span>
+          </div>
+        </div>
+
+        <div style="background:var(--warning-bg);border:1px solid #D4B87A;border-radius:var(--r-rg);padding:14px 16px;display:flex;align-items:center;gap:12px">
+          <span class="pulse-dot" style="flex-shrink:0"></span>
+          <div>
+            <div style="font-size:13px;font-weight:500;color:var(--warning)">Calibration Mode · Day 1 of 14</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:2px">Mintrix is observing your school. Autonomy proposals will surface in the Principal's queue from Day 3 onwards.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+
+    <footer class="footer" id="footer">
+      <button class="btn btn-ghost" id="skip-btn" onclick="nextPhase()">Skip for now</button>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn btn-secondary" id="back-btn" onclick="prevPhase()" style="display:none">Back</button>
+        <button class="btn btn-primary btn-large" id="next-btn" onclick="nextPhase()">Start setup →</button>
+      </div>
+    </footer>
+
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<script>
+lucide.createIcons();
+
+let current = 0;
+const total = 8;
+
+const phases = ['Welcome','Phase 1 — School profile','Phase 2 — Modules','Phase 3 — Academic structure','Phase 4 — Staff import','Phase 5 — Student import','Phase 6 — Policy activation','Setup complete','Admin home'];
+const nextLabels = ['Start setup →','Save & continue','Save & continue','Save & continue','Save & continue','Save & continue','Activate & go live','',''];
+const skipVisible = [false,true,true,true,true,true,false,false,false];
+const backVisible = [false,false,true,true,true,true,true,false,false];
+
+function show(n){
+  document.querySelectorAll('.screen').forEach((s,i)=>s.style.display=i===n?'':'none');
+  current=n;
+  document.getElementById('breadcrumb-phase').textContent=phases[n];
+  // update nav
+  for(let i=0;i<=6;i++){
+    const nav=document.getElementById('nav-'+i);
+    const pnum=document.getElementById('pnum-'+i);
+    if(!nav)continue;
+    nav.className='phase-item';
+    if(i===0)pnum.textContent='✦';
+    else pnum.textContent=i;
+    if(i===n){nav.classList.add('active')}
+    else if(i<n){nav.classList.add('done');if(i>0)pnum.textContent='✓'}
+    else if(i>n){nav.classList.add('locked')}
+  }
+  // footer
+  const nextBtn=document.getElementById('next-btn');
+  const skipBtn=document.getElementById('skip-btn');
+  const backBtn=document.getElementById('back-btn');
+  const footer=document.getElementById('footer');
+  if(n>=7){footer.style.display='none';}
+  else{
+    footer.style.display='';
+    nextBtn.textContent=nextLabels[n];
+    skipBtn.style.display=skipVisible[n]?'':'none';
+    backBtn.style.display=backVisible[n]?'':'none';
+  }
+}
+
+function goPhase(n){if(n<=current+1&&n<=6||n===0)show(n);}
+function nextPhase(){if(current<total)show(current+1);}
+function prevPhase(){if(current>0)show(current-1);}
+
+function toggleModule(id){
+  const card=document.getElementById(id);
+  const togId='tog-'+id.split('-')[1];
+  const tog=document.getElementById(togId);
+  if(card&&tog){card.classList.toggle('active');tog.classList.toggle('on');}
+}
+
+show(0);
+</script>
+</body>
+</html>

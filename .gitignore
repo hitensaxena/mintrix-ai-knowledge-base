@@ -1,0 +1,33 @@
+# OS cruft
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Editor temp / swap files
+*.swp
+*.swo
+*~
+.#*
+\#*\#
+.vscode/
+.idea/
+
+# Obsidian — keep shared config (plugins, themes, app.json), ignore local UI state.
+# Patterns are prefixed with **/ so they match the .obsidian inside nested vault dirs
+# (e.g. "Mintrix AI/.obsidian/..."), not just a root-level .obsidian.
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+**/.obsidian/workspaces.json
+**/.obsidian/cache
+
+# Sync/plugin per-machine state — these files can contain OAuth tokens, refresh tokens,
+# device IDs, and other non-shareable state. Never commit plugin data.json files.
+**/.obsidian/plugins/*/data.json
+
+# Node (if anyone runs tooling against this repo later)
+node_modules/
+npm-debug.log*

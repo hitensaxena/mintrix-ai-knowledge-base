@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · 4 design systems · Mintrix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations');font-weight:100 700;font-style:normal;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:#f0eee9;height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes pulse-alert{0%,100%{opacity:1}50%{opacity:.5}}
+.ab *::-webkit-scrollbar{width:0;height:0}
+
+/* ===== Toolbar ===== */
+.toolbar{position:fixed;top:0;left:0;right:0;height:52px;background:rgba(250,248,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.08);display:flex;align-items:center;padding:0 20px;gap:14px;z-index:50;font-size:12px;color:#333}
+.tb-left{display:flex;align-items:center;gap:10px}
+.tb-back{background:none;border:none;color:#4D4D4D;display:flex;align-items:center;gap:4px;font-size:12px;font-family:inherit}
+.tb-sep{color:#D6D1CB}
+.tb-title{font-weight:600;letter-spacing:-.01em;color:#1C1B1F}
+.tb-sub{color:#8A8784;font-family:monospace;font-size:10px;letter-spacing:.5px}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:11px;color:#4D4D4D}
+.zoom-btn{width:26px;height:26px;border-radius:4px;border:1px solid rgba(0,0,0,.08);background:#fff;color:#4D4D4D;display:grid;place-items:center}
+.zoom-pct{font-family:monospace;font-size:10px;color:#4D4D4D;min-width:40px;text-align:center}
+
+/* ===== Viewport ===== */
+.viewport{position:fixed;top:52px;left:0;right:0;bottom:0;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#f0eee9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M120 0H0v120' fill='none' stroke='rgba(0,0,0,.06)' stroke-width='1'/%3E%3C/svg%3E");background-size:120px 120px;cursor:grab}
+.viewport.dragging{cursor:grabbing}
+.world{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform;padding:60px 40px 80px;width:max-content}
+
+/* ===== Section / Artboard ===== */
+.section-head{padding:0 24px 28px;max-width:960px}
+.section-title{font-size:24px;font-weight:600;color:rgba(40,30,20,.88);letter-spacing:-.3px;margin-bottom:4px}
+.section-sub{font-size:14px;color:rgba(60,50,40,.65);line-height:1.5}
+.artboard-row{display:flex;gap:48px;padding:0 24px;align-items:flex-start;width:max-content}
+.artboard{position:relative;flex-shrink:0}
+.ab-label{position:absolute;bottom:100%;left:0;padding-bottom:12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:rgba(60,50,40,.75);white-space:nowrap}
+.ab-label-dot{width:10px;height:10px;border-radius:50%}
+.ab-label-name{font-weight:600;color:rgba(40,30,20,.9)}
+.ab-label-sub{font-weight:400;color:rgba(120,110,100,.7);font-size:12px}
+.ab-frame{width:1080px;height:760px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.06);overflow:hidden;position:relative}
+
+/* ============================================================
+   SHARED DASHBOARD COMPONENTS (token-driven)
+   Every class here reads from CSS custom properties that are
+   scoped per design system below.
+   ============================================================ */
+
+.db-shell{
+  width:100%;height:100%;display:flex;
+  background:var(--bg);color:var(--text);font-family:var(--font);
+}
+
+/* Sidebar */
+.db-sidebar{
+  width:240px;flex-shrink:0;
+  background:var(--sb-bg);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+}
+.db-sb-top{padding:14px 14px 10px;display:flex;align-items:center;justify-content:space-between}
+.db-wordmark{font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
+.db-sb-badge{font-size:10px;color:var(--muted);padding:2px 7px;background:var(--indent);border-radius:var(--pill);font-family:var(--mono);letter-spacing:.02em}
+.db-sb-new{
+  margin:6px 12px 10px;padding:9px 12px;
+  background:var(--accent);color:var(--accent-fg);
+  border-radius:var(--btn-r);
+  font-size:12.5px;font-weight:var(--btn-w);
+  display:flex;align-items:center;gap:8px;justify-content:center;
+  box-shadow:var(--btn-shadow);
+}
+.db-sb-search{
+  margin:0 12px 10px;padding:7px 10px;
+  background:var(--indent);border-radius:var(--input-r);
+  display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);
+  border:1px solid var(--input-br);
+}
+.db-sb-list{flex:1;overflow-y:auto;padding:4px 8px}
+.db-sb-group{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dis);padding:10px 8px 6px}
+.db-th{padding:7px 10px;border-radius:var(--item-r);margin-bottom:1px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.db-th:hover{background:var(--indent-soft)}
+.db-th.active{background:var(--indent)}
+.db-th-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:6px;background:var(--dis)}
+.db-th.active .db-th-dot{background:var(--warning)}
+.db-th-body{flex:1;min-width:0}
+.db-th-title{font-size:12.5px;font-weight:500;color:var(--sub);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px;letter-spacing:-.003em}
+.db-th.active .db-th-title{color:var(--text)}
+.db-th-meta{font-size:10px;color:var(--muted)}
+.db-sb-foot{padding:10px 12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.db-sb-foot-av{width:28px;height:28px;border-radius:50%;background:var(--indent);display:grid;place-items:center;font-size:10.5px;font-weight:600;color:var(--sub)}
+.db-sb-foot-name{flex:1;min-width:0;font-size:12px;font-weight:500;color:var(--text)}
+.db-sb-foot-role{font-size:10px;color:var(--muted)}
+
+/* Main area */
+.db-main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg)}
+
+/* Top */
+.db-top{height:52px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0}
+.db-crumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);letter-spacing:-.003em}
+.db-crumbs .crumb-a{color:var(--text);font-weight:500}
+.db-top-right{display:flex;align-items:center;gap:10px}
+.db-pulse{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;
+  color:var(--warning);background:var(--warning-bg);
+  border:1px solid var(--warning-br);border-radius:var(--pill);
+  padding:4px 10px;letter-spacing:-.003em;
+}
+.db-pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--warning);box-shadow:0 0 0 3px var(--warning-halo)}
+.db-icon-btn{width:32px;height:32px;border-radius:var(--input-r);display:grid;place-items:center;color:var(--sub)}
+.db-icon-btn:hover{background:var(--indent)}
+.db-avatar{width:28px;height:28px;border-radius:50%;background:var(--indent);display:grid;place-items:center;font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:.02em}
+
+/* Content area */
+.db-content{flex:1;overflow-y:auto;padding:36px 32px;display:flex;flex-direction:column;align-items:center}
+.db-content-inner{width:100%;max-width:680px;display:flex;flex-direction:column;gap:18px}
+
+/* Hero */
+.db-hero{text-align:center;margin-bottom:8px}
+.db-eyebrow{font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:.04em;margin-bottom:10px;text-transform:uppercase;font-weight:500}
+.db-title{font-size:32px;font-weight:var(--hero-w);letter-spacing:var(--hero-ls);color:var(--text);line-height:1.1;margin-bottom:10px}
+.db-sub{font-size:14px;color:var(--sub);line-height:1.55;max-width:500px;margin:0 auto;letter-spacing:-.003em}
+
+/* Composer */
+.db-composer{
+  background:var(--composer-bg);border:1px solid var(--composer-br);
+  border-radius:var(--card-r);padding:14px 16px 11px;
+  display:flex;flex-direction:column;gap:11px;
+  box-shadow:var(--composer-shadow);
+  backdrop-filter:var(--glass-blur);
+}
+.db-composer-chips{display:flex;gap:5px;flex-wrap:wrap}
+.db-composer-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;background:var(--chip-bg);color:var(--chip-fg);
+  border:1px solid var(--chip-br);border-radius:var(--chip-r);
+  font-size:11px;font-weight:500;letter-spacing:-.003em;
+}
+.db-composer-chip i{color:var(--muted);opacity:.85}
+.db-composer-input{
+  font-size:15px;color:var(--placeholder);
+  min-height:42px;line-height:1.5;display:flex;align-items:flex-start;letter-spacing:-.005em;
+}
+.db-composer-input .caret{display:inline-block;width:1.5px;height:18px;background:var(--text);margin-left:2px;animation:blink 1s steps(1) infinite;vertical-align:middle}
+.db-composer-row{display:flex;justify-content:space-between;align-items:center}
+.db-composer-left{display:flex;gap:1px}
+.db-composer-btn{
+  width:32px;height:32px;border-radius:var(--input-r);display:grid;place-items:center;
+  color:var(--muted);
+}
+.db-composer-btn:hover{background:var(--indent);color:var(--sub)}
+.db-composer-right{display:flex;gap:6px;align-items:center}
+.db-composer-voice{width:34px;height:34px;border-radius:var(--input-r);background:var(--indent);display:grid;place-items:center;color:var(--sub);border:1px solid var(--input-br)}
+.db-composer-send{
+  width:34px;height:34px;border-radius:var(--input-r);
+  background:var(--accent);color:var(--accent-fg);
+  display:grid;place-items:center;box-shadow:var(--btn-shadow);
+}
+
+/* Prompts */
+.db-prompts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.db-prompt{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--card-r);padding:12px 14px;
+  display:flex;align-items:flex-start;gap:10px;cursor:pointer;
+  box-shadow:var(--card-shadow);
+  backdrop-filter:var(--glass-blur);
+}
+.db-prompt:hover{border-color:var(--border-strong);background:var(--card-hover)}
+.db-prompt-icon{
+  width:28px;height:28px;border-radius:var(--icon-r);
+  background:var(--indent);color:var(--sub);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.db-prompt-body{flex:1;min-width:0}
+.db-prompt-title{font-size:13px;font-weight:500;color:var(--text);line-height:1.35;margin-bottom:2px;letter-spacing:-.003em}
+.db-prompt-sub{font-size:11px;color:var(--muted);line-height:1.45}
+
+/* Signals */
+.db-signals-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dis);margin-bottom:10px;display:flex;justify-content:space-between}
+.db-signal{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--card-r);padding:12px 14px;margin-bottom:6px;
+  display:flex;gap:11px;align-items:flex-start;cursor:pointer;
+  box-shadow:var(--card-shadow);
+  backdrop-filter:var(--glass-blur);
+}
+.db-signal:hover{border-color:var(--border-strong)}
+.db-signal.alert{border-left:3px solid var(--error);padding-left:12px;background:var(--alert-bg)}
+.db-signal-icon{
+  width:30px;height:30px;border-radius:var(--icon-r);
+  background:var(--indent);color:var(--sub);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.db-signal-icon.warn{background:var(--warning-bg);color:var(--warning)}
+.db-signal-icon.err{background:var(--error-bg);color:var(--error)}
+.db-signal-body{flex:1;min-width:0}
+.db-signal-src{
+  font-size:10px;color:var(--muted);margin-bottom:4px;
+  display:flex;gap:6px;align-items:center;letter-spacing:.005em;
+}
+.db-signal-src .src-tag{
+  background:var(--indent);padding:2px 7px;border-radius:9px;
+  font-size:9.5px;color:var(--sub);font-weight:500;letter-spacing:.02em;
+}
+.db-signal-src code{
+  background:var(--indent);padding:1px 5px;border-radius:3px;
+  font-size:9.5px;color:var(--sub);font-family:var(--mono);
+}
+.db-signal-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;line-height:1.4;letter-spacing:-.003em}
+.db-signal-sub{font-size:11.5px;color:var(--sub);line-height:1.5;margin-bottom:8px}
+.db-signal-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:var(--pill);
+  font-size:11px;color:var(--text);font-weight:500;
+  background:var(--indent);border:1px solid transparent;
+}
+.db-signal-chip:hover{background:var(--accent);color:var(--accent-fg)}
+.db-signal-chip i{opacity:.7}
+
+/* ============================================================
+   DESIGN SYSTEM TOKENS · 4 variants
+   ============================================================ */
+
+/* ========= MINTRIX · warm paper · flat · muted ========= */
+.ds-mintrix{
+  --bg:#FAF8F5;
+  --sb-bg:#FAF8F5;
+  --text:#333333;
+  --sub:#4D4D4D;
+  --muted:#8A8784;
+  --dis:#A6A6A6;
+  --border:#E5E1DC;
+  --border-strong:#D6D1CB;
+  --indent:#F2EFEC;
+  --indent-soft:rgba(242,239,236,.6);
+  --accent:#333333;
+  --accent-fg:#FAF8F5;
+  --warning:#8B6914;--warning-bg:#F2EAD8;--warning-br:rgba(212,184,122,.4);--warning-halo:rgba(139,105,20,.14);
+  --error:#A93F3F;--error-bg:#F0E2E0;--error-br:#D49F9F;
+  --success:#3F7A4A;--success-bg:#E8EFE6;--success-br:#BAD3B8;
+  --placeholder:#9B978F;
+  --font:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono','IBM Plex Sans',monospace;
+  --card-r:10px;--card-bg:#FFFFFF;--card-hover:#FDFCFA;--card-shadow:none;
+  --composer-bg:#FFFFFF;--composer-br:#E5E1DC;--composer-shadow:0 1px 2px rgba(0,0,0,.02),0 4px 14px rgba(0,0,0,.03);
+  --btn-r:8px;--btn-w:500;--btn-shadow:none;
+  --input-r:8px;--input-br:#E5E1DC;
+  --chip-bg:#F2EFEC;--chip-fg:#4D4D4D;--chip-br:transparent;--chip-r:6px;
+  --icon-r:7px;
+  --pill:10px;
+  --item-r:7px;
+  --hero-w:400;--hero-ls:-.025em;
+  --glass-blur:none;
+  --alert-bg:linear-gradient(180deg,rgba(240,226,224,.18),#FFFFFF 80%);
+}
+
+/* ========= MATERIAL 3 · EXPRESSIVE · neutral · tonal · rounded ========= */
+.ds-mat3{
+  --bg:#FAFAFA;
+  --sb-bg:#F4F4F5;
+  --text:#1C1C1E;
+  --sub:#52525B;
+  --muted:#79747E;
+  --dis:#A1A1AA;
+  --border:#D4D4D8;
+  --border-strong:#A1A1AA;
+  --indent:#E4E4E7;
+  --indent-soft:rgba(228,228,231,.5);
+  --accent:#2B2B2F;
+  --accent-fg:#FFFFFF;
+  --warning:#8B6914;--warning-bg:#F2EAD8;--warning-br:#D4B87A;--warning-halo:rgba(139,105,20,.14);
+  --error:#A93F3F;--error-bg:#F0E2E0;--error-br:#D49F9F;
+  --success:#4A7A4F;--success-bg:#E5EFE6;--success-br:#BAD1BD;
+  --placeholder:#79747E;
+  --font:'Roboto','Roboto Flex',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --card-r:16px;--card-bg:#FFFFFF;--card-hover:#FAFAFA;
+  --card-shadow:0 1px 2px rgba(0,0,0,.04),0 3px 10px rgba(0,0,0,.05);
+  --composer-bg:#FFFFFF;--composer-br:transparent;
+  --composer-shadow:0 1px 3px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+  --btn-r:100px;--btn-w:500;
+  --btn-shadow:0 1px 2px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.04);
+  --input-r:12px;--input-br:transparent;
+  --chip-bg:#E4E4E7;--chip-fg:#1C1C1E;--chip-br:transparent;--chip-r:100px;
+  --icon-r:100px;
+  --pill:100px;
+  --item-r:100px;
+  --hero-w:400;--hero-ls:-.01em;
+  --glass-blur:none;
+  --alert-bg:#FFFFFF;
+}
+.ds-mat3 .db-sb-new,
+.ds-mat3 .db-composer-send{box-shadow:var(--btn-shadow)}
+.ds-mat3 .db-th{margin:2px 4px;padding:8px 14px}
+.ds-mat3 .db-th.active{background:var(--indent)}
+.ds-mat3 .db-sidebar{border-right:none;background:var(--sb-bg)}
+.ds-mat3 .db-prompt:hover{box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.ds-mat3 .db-signal.alert{border-left:none;border:1px solid var(--error-br);background:#FFFBFB}
+.ds-mat3 .db-composer-voice{background:#FFFFFF;border:1px solid var(--border)}
+
+/* ========= RADIX / shadcn · cool neutral · sharp · minimal ========= */
+.ds-radix{
+  --bg:#FFFFFF;
+  --sb-bg:#FAFAFA;
+  --text:#09090B;
+  --sub:#52525B;
+  --muted:#71717A;
+  --dis:#A1A1AA;
+  --border:#E4E4E7;
+  --border-strong:#D4D4D8;
+  --indent:#F4F4F5;
+  --indent-soft:rgba(244,244,245,.6);
+  --accent:#18181B;
+  --accent-fg:#FAFAFA;
+  --warning:#CA8A04;--warning-bg:#FEFCE8;--warning-br:#FEF08A;--warning-halo:rgba(202,138,4,.18);
+  --error:#DC2626;--error-bg:#FEF2F2;--error-br:#FECACA;
+  --success:#16A34A;--success-bg:#F0FDF4;--success-br:#BBF7D0;
+  --placeholder:#A1A1AA;
+  --font:'Inter',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --card-r:8px;--card-bg:#FFFFFF;--card-hover:#FAFAFA;
+  --card-shadow:0 1px 2px rgba(0,0,0,.04);
+  --composer-bg:#FFFFFF;--composer-br:#E4E4E7;
+  --composer-shadow:0 1px 2px rgba(0,0,0,.03);
+  --btn-r:6px;--btn-w:500;--btn-shadow:0 1px 2px rgba(0,0,0,.05);
+  --input-r:6px;--input-br:#E4E4E7;
+  --chip-bg:transparent;--chip-fg:#18181B;--chip-br:#E4E4E7;--chip-r:4px;
+  --icon-r:6px;
+  --pill:9999px;
+  --item-r:6px;
+  --hero-w:600;--hero-ls:-.02em;
+  --glass-blur:none;
+  --alert-bg:#FFFFFF;
+}
+.ds-radix .db-title{font-weight:600}
+.ds-radix .db-sb-new{font-weight:500}
+.ds-radix .db-prompt:hover{background:var(--indent-soft)}
+.ds-radix .db-signal.alert{background:#FFFBFB}
+
+/* ========= APPLE · LIQUID GLASS · translucent · neutral frost ========= */
+.ds-apple{
+  --bg:transparent;
+  --sb-bg:rgba(255,255,255,0.45);
+  --text:#1C1C1E;
+  --sub:#3C3C43;
+  --muted:rgba(60,60,67,0.6);
+  --dis:rgba(60,60,67,0.35);
+  --border:rgba(255,255,255,0.65);
+  --border-strong:rgba(255,255,255,0.85);
+  --indent:rgba(255,255,255,0.48);
+  --indent-soft:rgba(255,255,255,0.35);
+  --accent:#1C1C1E;
+  --accent-fg:#FFFFFF;
+  --warning:#8B6914;--warning-bg:rgba(139,105,20,0.15);--warning-br:rgba(139,105,20,0.3);--warning-halo:rgba(139,105,20,.2);
+  --error:#A93F3F;--error-bg:rgba(169,63,63,0.18);--error-br:rgba(169,63,63,0.35);
+  --success:#4A7A4F;--success-bg:rgba(74,122,79,0.18);--success-br:rgba(74,122,79,0.35);
+  --placeholder:rgba(60,60,67,0.5);
+  --font:-apple-system,'SF Pro Text','SF Pro Display','Helvetica Neue',system-ui,sans-serif;
+  --mono:'IBM Plex Mono','SF Mono',monospace;
+  --card-r:16px;--card-bg:rgba(255,255,255,0.55);--card-hover:rgba(255,255,255,0.7);
+  --card-shadow:0 8px 24px rgba(0,0,0,0.05),0 2px 6px rgba(0,0,0,.03),inset 0 1px 0 rgba(255,255,255,0.8);
+  --composer-bg:rgba(255,255,255,0.62);--composer-br:rgba(255,255,255,0.7);
+  --composer-shadow:0 10px 28px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.04),inset 0 1px 0 rgba(255,255,255,0.85);
+  --btn-r:12px;--btn-w:600;
+  --btn-shadow:0 4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,0.18);
+  --input-r:12px;--input-br:rgba(255,255,255,0.55);
+  --chip-bg:rgba(255,255,255,0.55);--chip-fg:#1C1C1E;--chip-br:rgba(255,255,255,0.7);--chip-r:20px;
+  --icon-r:10px;
+  --pill:16px;
+  --item-r:10px;
+  --hero-w:700;--hero-ls:-.025em;
+  --glass-blur:blur(20px) saturate(180%);
+  --alert-bg:rgba(255,255,255,0.5);
+}
+.ab-frame.apple-frame{
+  background:
+    radial-gradient(circle at 78% 10%, rgba(0,0,0,0.09) 0%, transparent 45%),
+    radial-gradient(circle at 18% 88%, rgba(0,0,0,0.08) 0%, transparent 48%),
+    radial-gradient(circle at 55% 55%, rgba(0,0,0,0.04) 0%, transparent 55%),
+    linear-gradient(135deg, #E8E8EC 0%, #F5F5F7 50%, #E4E4E7 100%);
+}
+.ds-apple .db-sidebar,
+.ds-apple .db-composer,
+.ds-apple .db-prompt,
+.ds-apple .db-signal,
+.ds-apple .db-sb-new,
+.ds-apple .db-composer-voice{
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+}
+.ds-apple .db-sidebar{border-right:1px solid rgba(255,255,255,0.55);background:rgba(255,255,255,0.42)}
+.ds-apple .db-top{border-bottom-color:rgba(255,255,255,0.55)}
+.ds-apple .db-sb-new{
+  background:linear-gradient(180deg,#3C3C43 0%,#1C1C1E 100%);color:#FFF;
+  box-shadow:0 4px 14px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.ds-apple .db-composer-send{
+  background:linear-gradient(180deg,#3C3C43 0%,#1C1C1E 100%);
+  box-shadow:0 4px 14px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,0.22);
+}
+.ds-apple .db-sb-foot{border-top-color:rgba(255,255,255,0.5)}
+.ds-apple .db-signal.alert{background:rgba(255,255,255,0.55)}
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="tb-left">
+    <button class="tb-back" onclick="location.href='index.html'"><i data-lucide="arrow-left" style="width:14px;height:14px"></i> All personas</button>
+    <span class="tb-sep">|</span>
+    <span class="tb-title">Mintrix</span>
+    <span class="tb-sub">Principal dashboard · 4 design systems · same DOM</span>
+  </div>
+  <div class="tb-right">
+    <span style="color:#8A8784;font-size:11px">Drag to pan · scroll / pinch to zoom</span>
+    <button class="zoom-btn" id="zoom-out"><i data-lucide="minus" style="width:12px;height:12px"></i></button>
+    <span class="zoom-pct" id="zoom-pct">30%</span>
+    <button class="zoom-btn" id="zoom-in"><i data-lucide="plus" style="width:12px;height:12px"></i></button>
+    <button class="zoom-btn" id="zoom-fit" title="Fit"><i data-lucide="maximize-2" style="width:12px;height:12px"></i></button>
+  </div>
+</header>
+
+<div class="viewport" id="viewport">
+  <div class="world" id="world">
+
+    <div class="section-head">
+      <div class="section-title">Principal's dashboard · four systems, one DOM</div>
+      <div class="section-sub">The same content — greeting, composer, four prompts, three signals, sidebar with threads — rendered four ways. Tokens scoped per system via CSS custom properties. Flip between them to see how radius, weight, palette, shadow, blur, and chip shape shift the entire read without changing the information architecture.</div>
+    </div>
+
+    <div class="artboard-row">
+
+      <!-- ========= MINTRIX ========= -->
+      <div class="artboard">
+        <div class="ab-label">
+          <span class="ab-label-dot" style="background:#8B6914"></span>
+          <span class="ab-label-name">Mintrix</span>
+          <span class="ab-label-sub">warm paper · flat · muted · Plex Sans</span>
+        </div>
+        <div class="ab-frame">
+          <div class="db-shell ds-mintrix" id="dash-mintrix"></div>
+        </div>
+      </div>
+
+      <!-- ========= MATERIAL 3 ========= -->
+      <div class="artboard">
+        <div class="ab-label">
+          <span class="ab-label-dot" style="background:#52525B"></span>
+          <span class="ab-label-name">Material 3 · Expressive</span>
+          <span class="ab-label-sub">tonal · pill · elevated · Roboto</span>
+        </div>
+        <div class="ab-frame">
+          <div class="db-shell ds-mat3" id="dash-mat3"></div>
+        </div>
+      </div>
+
+      <!-- ========= RADIX ========= -->
+      <div class="artboard">
+        <div class="ab-label">
+          <span class="ab-label-dot" style="background:#18181B"></span>
+          <span class="ab-label-name">Radix / shadcn</span>
+          <span class="ab-label-sub">cool neutral · sharp 6px · Inter</span>
+        </div>
+        <div class="ab-frame">
+          <div class="db-shell ds-radix" id="dash-radix"></div>
+        </div>
+      </div>
+
+      <!-- ========= LIQUID GLASS ========= -->
+      <div class="artboard">
+        <div class="ab-label">
+          <span class="ab-label-dot" style="background:#A1A1AA"></span>
+          <span class="ab-label-name">Apple · Liquid Glass</span>
+          <span class="ab-label-sub">translucent · blur · neutral frost · SF Pro</span>
+        </div>
+        <div class="ab-frame apple-frame">
+          <div class="db-shell ds-apple" id="dash-apple"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* Shared dashboard template — injected into each design system shell.
+   Identical content. The wrapper class (.ds-*) decides the render. */
+const DASHBOARD = `
+  <aside class="db-sidebar">
+    <div class="db-sb-top">
+      <span class="db-wordmark">Mintrix</span>
+      <span class="db-sb-badge">Principal</span>
+    </div>
+    <button class="db-sb-new">
+      <span data-lucide-ctx="edit" style="width:14px;height:14px;display:inline-grid;place-items:center"><i data-lucide="edit" style="width:14px;height:14px"></i></span>
+      New chat
+    </button>
+    <div class="db-sb-search">
+      <i data-lucide="search" style="width:13px;height:13px"></i>
+      <span>Search threads…</span>
+    </div>
+    <div class="db-sb-list">
+      <div class="db-sb-group">Today</div>
+      <div class="db-th active">
+        <div class="db-th-dot"></div>
+        <div class="db-th-body">
+          <div class="db-th-title">Home</div>
+          <div class="db-th-meta">3 unread signals</div>
+        </div>
+      </div>
+      <div class="db-th">
+        <div class="db-th-dot" style="background:var(--error)"></div>
+        <div class="db-th-body">
+          <div class="db-th-title">Grade 9-B attendance review</div>
+          <div class="db-th-meta">Attendance Agent · 14 min</div>
+        </div>
+      </div>
+      <div class="db-th">
+        <div class="db-th-dot" style="background:var(--warning)"></div>
+        <div class="db-th-body">
+          <div class="db-th-title">Fee Agent · L1 → L2 proposal</div>
+          <div class="db-th-meta">awaiting · 1h ago</div>
+        </div>
+      </div>
+      <div class="db-th">
+        <div class="db-th-dot"></div>
+        <div class="db-th-body">
+          <div class="db-th-title">HOD onboarding nudge · Math</div>
+          <div class="db-th-meta">draft WhatsApp · 2h ago</div>
+        </div>
+      </div>
+      <div class="db-sb-group">Yesterday</div>
+      <div class="db-th">
+        <div class="db-th-dot"></div>
+        <div class="db-th-body">
+          <div class="db-th-title">PTA prep · April meeting</div>
+          <div class="db-th-meta">3 messages</div>
+        </div>
+      </div>
+      <div class="db-th">
+        <div class="db-th-dot"></div>
+        <div class="db-th-body">
+          <div class="db-th-title">10-A physics quiz review</div>
+          <div class="db-th-meta">Dr. Nair · collaborative</div>
+        </div>
+      </div>
+    </div>
+    <div class="db-sb-foot">
+      <div class="db-sb-foot-av">AK</div>
+      <div style="flex:1;min-width:0">
+        <div class="db-sb-foot-name">Ananya Krishnan</div>
+        <div class="db-sb-foot-role">Principal · Greenfield High</div>
+      </div>
+      <i data-lucide="settings" style="width:14px;height:14px;color:var(--muted)"></i>
+    </div>
+  </aside>
+
+  <main class="db-main">
+    <div class="db-top">
+      <div class="db-crumbs">
+        <span>Greenfield High</span>
+        <i data-lucide="chevron-right" style="width:11px;height:11px;color:var(--dis)"></i>
+        <span class="crumb-a">Home</span>
+      </div>
+      <div class="db-top-right">
+        <div class="db-pulse"><span class="db-pulse-dot"></span>Calibrating · Day 3 of 14</div>
+        <div class="db-icon-btn"><i data-lucide="bell" style="width:15px;height:15px"></i></div>
+      </div>
+    </div>
+    <div class="db-content">
+      <div class="db-content-inner">
+
+        <div class="db-hero">
+          <div class="db-eyebrow">Mon 19 Apr · morning</div>
+          <h1 class="db-title">Good morning, Ananya.</h1>
+          <p class="db-sub">Three things need you today. Everything else can wait. Ask anything — I'll pull from attendance, fees, staff, agents.</p>
+        </div>
+
+        <div class="db-composer">
+          <div class="db-composer-chips">
+            <span class="db-composer-chip"><i data-lucide="school" style="width:11px;height:11px"></i>Greenfield High</span>
+            <span class="db-composer-chip"><i data-lucide="bot" style="width:11px;height:11px"></i>All agents</span>
+            <span class="db-composer-chip"><i data-lucide="calendar" style="width:11px;height:11px"></i>This week</span>
+          </div>
+          <div class="db-composer-input">Ask about attendance, fees, staff, signals…<span class="caret"></span></div>
+          <div class="db-composer-row">
+            <div class="db-composer-left">
+              <div class="db-composer-btn"><i data-lucide="paperclip" style="width:16px;height:16px"></i></div>
+              <div class="db-composer-btn"><i data-lucide="at-sign" style="width:16px;height:16px"></i></div>
+              <div class="db-composer-btn"><i data-lucide="image" style="width:16px;height:16px"></i></div>
+              <div class="db-composer-btn"><i data-lucide="bot" style="width:16px;height:16px"></i></div>
+            </div>
+            <div class="db-composer-right">
+              <div class="db-composer-voice"><i data-lucide="mic" style="width:16px;height:16px"></i></div>
+              <div class="db-composer-send"><i data-lucide="arrow-up" style="width:16px;height:16px"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="db-prompts">
+          <div class="db-prompt">
+            <div class="db-prompt-icon"><i data-lucide="layout-list" style="width:14px;height:14px"></i></div>
+            <div class="db-prompt-body">
+              <div class="db-prompt-title">Summarise today's 3 priorities</div>
+              <div class="db-prompt-sub">auto from morning briefing</div>
+            </div>
+          </div>
+          <div class="db-prompt">
+            <div class="db-prompt-icon"><i data-lucide="message-square" style="width:14px;height:14px"></i></div>
+            <div class="db-prompt-body">
+              <div class="db-prompt-title">Draft response to 9-B attendance</div>
+              <div class="db-prompt-sub">WhatsApp to 4 parents</div>
+            </div>
+          </div>
+          <div class="db-prompt">
+            <div class="db-prompt-icon"><i data-lucide="trending-up" style="width:14px;height:14px"></i></div>
+            <div class="db-prompt-body">
+              <div class="db-prompt-title">Fee Agent confidence trend</div>
+              <div class="db-prompt-sub">Day-1 to Day-3 · accuracy</div>
+            </div>
+          </div>
+          <div class="db-prompt">
+            <div class="db-prompt-icon"><i data-lucide="user-plus" style="width:14px;height:14px"></i></div>
+            <div class="db-prompt-body">
+              <div class="db-prompt-title">Nudge pending HODs</div>
+              <div class="db-prompt-sub">Mr. Ramesh · Ms. Rao</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="db-signals-label">
+            <span>Today's signals · from your agents</span>
+            <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">3 new</span>
+          </div>
+          <div class="db-signal alert">
+            <div class="db-signal-icon err"><i data-lucide="alert-triangle" style="width:14px;height:14px"></i></div>
+            <div class="db-signal-body">
+              <div class="db-signal-src"><span class="src-tag">Attendance Agent</span><span>·</span><code>attendance_risk</code><span>·</span><span>14 min ago</span></div>
+              <div class="db-signal-title">Grade 9-B attendance dropped to 78% week-over-week</div>
+              <div class="db-signal-sub">Below 85% threshold for 3 consecutive days. Ms. Joshi notified. 4 students share consecutive-absence markers.</div>
+              <span class="db-signal-chip"><i data-lucide="sparkles" style="width:11px;height:11px"></i>Explore with Mintrix →</span>
+            </div>
+          </div>
+          <div class="db-signal">
+            <div class="db-signal-icon warn"><i data-lucide="bot" style="width:14px;height:14px"></i></div>
+            <div class="db-signal-body">
+              <div class="db-signal-src"><span class="src-tag">Fee Agent</span><span>·</span><span>autonomy proposal · L1 → L2</span></div>
+              <div class="db-signal-title">Auto-send routine Tier-1 fee reminders</div>
+              <div class="db-signal-sub">14 drafts ready. Agent accuracy 96% across Days 1–3. Destructive escalations stay manual.</div>
+              <span class="db-signal-chip"><i data-lucide="check" style="width:11px;height:11px"></i>Approve upgrade</span>
+            </div>
+          </div>
+          <div class="db-signal">
+            <div class="db-signal-icon"><i data-lucide="clock" style="width:14px;height:14px"></i></div>
+            <div class="db-signal-body">
+              <div class="db-signal-src"><span class="src-tag">Onboarding</span><span>·</span><span>calibration-era</span></div>
+              <div class="db-signal-title">Maths &amp; English still awaiting HOD activation</div>
+              <div class="db-signal-sub">Invites sent 3 days ago. Autonomy defaults fall back to you until those HODs finish first-run.</div>
+              <span class="db-signal-chip"><i data-lucide="send" style="width:11px;height:11px"></i>Draft reminder</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+`;
+
+// Inject into all four shells
+document.getElementById('dash-mintrix').innerHTML = DASHBOARD;
+document.getElementById('dash-mat3').innerHTML = DASHBOARD;
+document.getElementById('dash-radix').innerHTML = DASHBOARD;
+document.getElementById('dash-apple').innerHTML = DASHBOARD;
+
+lucide.createIcons();
+
+// ============ Pan / Zoom ============
+(function(){
+  const vp = document.getElementById('viewport');
+  const world = document.getElementById('world');
+  const pct = document.getElementById('zoom-pct');
+  const tf = { x:30, y:20, scale:0.3 };
+  const MIN = 0.08, MAX = 3;
+  function apply(){
+    world.style.transform = `translate3d(${tf.x}px,${tf.y}px,0) scale(${tf.scale})`;
+    pct.textContent = Math.round(tf.scale * 100) + '%';
+  }
+  function zoomAt(cx, cy, factor){
+    const r = vp.getBoundingClientRect();
+    const px = cx - r.left, py = cy - r.top;
+    const next = Math.min(MAX, Math.max(MIN, tf.scale * factor));
+    const k = next / tf.scale;
+    tf.x = px - (px - tf.x) * k;
+    tf.y = py - (py - tf.y) * k;
+    tf.scale = next;
+    apply();
+  }
+  const isMouseWheel = (e) => e.deltaMode !== 0 || (e.deltaX === 0 && Number.isInteger(e.deltaY) && Math.abs(e.deltaY) >= 40);
+  vp.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (e.ctrlKey) zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.01));
+    else if (isMouseWheel(e)) zoomAt(e.clientX, e.clientY, Math.exp(-Math.sign(e.deltaY) * 0.18));
+    else { tf.x -= e.deltaX; tf.y -= e.deltaY; apply(); }
+  }, { passive:false });
+  let drag = null;
+  vp.addEventListener('pointerdown', (e) => {
+    const onBg = e.target === vp || e.target === world;
+    if (!(e.button === 1 || (e.button === 0 && onBg))) return;
+    e.preventDefault();
+    vp.setPointerCapture(e.pointerId);
+    drag = { id:e.pointerId, lx:e.clientX, ly:e.clientY };
+    vp.classList.add('dragging');
+  });
+  vp.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    tf.x += e.clientX - drag.lx;
+    tf.y += e.clientY - drag.ly;
+    drag.lx = e.clientX; drag.ly = e.clientY;
+    apply();
+  });
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    vp.releasePointerCapture(e.pointerId);
+    drag = null;
+    vp.classList.remove('dragging');
+  };
+  vp.addEventListener('pointerup', endDrag);
+  vp.addEventListener('pointercancel', endDrag);
+  document.getElementById('zoom-in').onclick  = () => zoomAt(vp.clientWidth/2, vp.clientHeight/2, 1.2);
+  document.getElementById('zoom-out').onclick = () => zoomAt(vp.clientWidth/2, vp.clientHeight/2, 1/1.2);
+  document.getElementById('zoom-fit').onclick = () => { tf.scale = 0.3; tf.x = 30; tf.y = 20; apply(); };
+  apply();
+})();
+</script>
+</body>
+</html>

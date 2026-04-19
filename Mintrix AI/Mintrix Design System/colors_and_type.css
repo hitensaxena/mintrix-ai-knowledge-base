@@ -1,0 +1,338 @@
+/* Mintrix Design System — tokens + semantic type
+ * Source: DESIGN.md §2 (confirmed). All previous "PROPOSED" flags resolved.
+ * Last reconciled: 2026-04-18
+ */
+
+/* IBM Plex Sans — brand-supplied variable fonts */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations');
+  font-weight: 100 700;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('fonts/IBMPlexSans-Italic-VariableFont_wdth_wght.ttf') format('truetype-variations');
+  font-weight: 100 700;
+  font-stretch: 75% 125%;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Surfaces ---------- */
+  --mx-base-surface: #FAF8F5;
+  --mx-on-surface-indented: #F2EFEC;
+  --mx-on-surface-2: #F4F4F4;
+  --mx-primary-surface: #FFFFFF;
+
+  /* ---------- Ink ---------- */
+  --mx-primary: #333333;
+  --mx-sub-text: #4D4D4D;
+
+  /* ---------- Hairlines & Dividers — confirmed DESIGN.md §2.1 ---------- */
+  --mx-hairline: #E5E1DC;   /* 1px borders, default */
+  --mx-divider: #EDEAE5;    /* subtle sectioning within a surface */
+
+  /* ---------- Semantic — confirmed DESIGN.md §2.1 ---------- */
+  /* Each semantic has a strong (text/icon) and a subtle (bg fill) pair */
+  --mx-success:    #3F7A4A;  /* text / icon */
+  --mx-success-bg: #E8EFE6;  /* bg fill */
+  --mx-error:      #A93F3F;  /* text / icon */
+  --mx-error-bg:   #F0E2E0;  /* bg fill */
+  --mx-warning:    #8B6914;  /* text / icon */
+  --mx-warning-bg: #F2EAD8;  /* bg fill */
+
+  /* ---------- Disabled — confirmed DESIGN.md §2.1 ---------- */
+  --mx-disabled-fill:    #F4F4F4; /* same as On Surface 2 */
+  --mx-disabled-text:    #A6A6A6;
+  --mx-disabled-opacity: 0.4;    /* for icons/illustrations layered on any surface */
+
+  /* ---------- Focus ring — confirmed DESIGN.md §2.6 ---------- */
+  /* Usage: outline: 2px solid var(--mx-focus-ring); outline-offset: 2px; */
+  /* Apply only on :focus-visible — never on mouse click */
+  --mx-focus-ring: rgba(51, 51, 51, 0.32);
+
+  /* ---------- Pulse Indicator dot colors — confirmed DESIGN.md §5.3.1 ---------- */
+  /* Normal: dot hidden (no variable needed — use display:none on .mx-pulse--normal) */
+  --mx-pulse-calibration: #8B6914; /* Warning text color */
+  --mx-pulse-exam:        #3F7A4A; /* Success text color */
+  --mx-pulse-alert:       #A93F3F; /* Error text color */
+
+  /* ---------- Elevation / Shadows — confirmed DESIGN.md §2.5 ---------- */
+  /* L0, L1: no shadow — distinguish via surface fills and hairlines */
+  --mx-shadow-l2: 0 1px 2px rgba(28, 27, 31, 0.04), 0 4px 12px rgba(28, 27, 31, 0.06);
+  --mx-shadow-l3: 0 2px 4px rgba(28, 27, 31, 0.06), 0 8px 24px rgba(28, 27, 31, 0.08);
+
+  /* ---------- Radii — confirmed DESIGN.md §2.4 ---------- */
+  --mx-radius-xxs: 2px;
+  --mx-radius-xs:  4px;
+  --mx-radius-sm:  6px;
+  --mx-radius-rg:  8px;
+  --mx-radius-md:  12px;
+  --mx-radius-lx:  16px;
+
+  /* ---------- Spacing (8pt grid) ---------- */
+  --mx-space-1:  4px;
+  --mx-space-2:  8px;
+  --mx-space-3:  12px;
+  --mx-space-4:  16px;
+  --mx-space-5:  24px;
+  --mx-space-6:  32px;
+  --mx-space-8:  48px;
+  --mx-space-10: 64px;
+  --mx-space-12: 72px;
+
+  /* ---------- Type scale — confirmed DESIGN.md §2.2 ---------- */
+  --mx-font-family: 'IBM Plex Sans', system-ui, -apple-system, Segoe UI, sans-serif;
+  --mx-display-large-size: 57px;
+  --mx-display-large-line: 64px;
+  --mx-headline-size:      22px;
+  --mx-headline-line:      28px;
+  --mx-body-large-size:    16px;
+  --mx-body-large-line:    24px;
+  --mx-body-small-size:    14px;
+  --mx-body-small-line:    20px;
+
+  /* ---------- Control heights ---------- */
+  --mx-control-mobile:  48px;
+  --mx-control-desktop: 40px;
+
+  /* ---------- Motion ---------- */
+  --mx-ease:             cubic-bezier(0.2, 0, 0, 1);
+  --mx-duration-fast:    150ms;
+  --mx-duration-default: 200ms;
+}
+
+/* ---------- Base ---------- */
+html, body {
+  background: var(--mx-base-surface);
+  color: var(--mx-primary);
+  font-family: var(--mx-font-family);
+  font-size: var(--mx-body-large-size);
+  line-height: var(--mx-body-large-line);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Semantic type classes ---------- */
+.mx-display-large {
+  font-size: var(--mx-display-large-size);
+  line-height: var(--mx-display-large-line);
+  font-weight: 400;
+  color: var(--mx-primary);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.mx-headline,
+h1, h2 {
+  font-size: var(--mx-headline-size);
+  line-height: var(--mx-headline-line);
+  font-weight: 400;
+  color: var(--mx-primary);
+  letter-spacing: -0.005em;
+  margin: 0;
+}
+
+.mx-body-large, p {
+  font-size: var(--mx-body-large-size);
+  line-height: var(--mx-body-large-line);
+  font-weight: 400;
+  color: var(--mx-primary);
+  margin: 0;
+}
+
+.mx-body-small,
+.mx-helper,
+.mx-label,
+label, small {
+  font-size: var(--mx-body-small-size);
+  line-height: var(--mx-body-small-line);
+  font-weight: 400;
+  color: var(--mx-sub-text);
+  margin: 0;
+}
+
+/* Colour utilities */
+.mx-primary-text  { color: var(--mx-primary); }
+.mx-sub-text      { color: var(--mx-sub-text); }
+.mx-success-text  { color: var(--mx-success); }
+.mx-error-text    { color: var(--mx-error); }
+.mx-warning-text  { color: var(--mx-warning); }
+.mx-success-bg    { background: var(--mx-success-bg); }
+.mx-error-bg      { background: var(--mx-error-bg); }
+.mx-warning-bg    { background: var(--mx-warning-bg); }
+
+/* ---------- Card / surface helpers ---------- */
+.mx-card {
+  background: var(--mx-on-surface-indented);
+  border-radius: var(--mx-radius-rg);
+  padding: var(--mx-space-5);
+  border: none;
+}
+.mx-card--selected {
+  outline: 2px solid var(--mx-primary);
+  outline-offset: -2px;
+}
+
+/* ---------- Buttons ---------- */
+.mx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mx-space-2);
+  height: var(--mx-control-desktop);
+  padding: 0 var(--mx-space-5);
+  border-radius: var(--mx-radius-md);
+  border: none;
+  font-family: inherit;
+  font-size: var(--mx-body-large-size);
+  line-height: 1;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity var(--mx-duration-fast) var(--mx-ease);
+}
+.mx-btn:active { opacity: 0.85; }
+.mx-btn:focus-visible {
+  outline: 2px solid var(--mx-focus-ring);
+  outline-offset: 2px;
+}
+.mx-btn:disabled {
+  background: var(--mx-disabled-fill);
+  color: var(--mx-disabled-text);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.mx-btn--primary {
+  background: var(--mx-primary);
+  color: var(--mx-primary-surface);
+}
+.mx-btn--primary:hover:not(:disabled) { opacity: 0.92; }
+.mx-btn--secondary {
+  background: var(--mx-on-surface-indented);
+  color: var(--mx-primary);
+}
+.mx-btn--ghost {
+  background: transparent;
+  color: var(--mx-sub-text);
+  font-size: var(--mx-body-small-size);
+  height: auto;
+  padding: var(--mx-space-2) 0;
+}
+.mx-btn--ghost:hover { text-decoration: underline; }
+
+/* mobile override: full-width 48px */
+.mx-btn--mobile {
+  height: var(--mx-control-mobile);
+  width: 100%;
+}
+
+/* ---------- Form field ---------- */
+.mx-field {
+  display: flex; flex-direction: column; gap: var(--mx-space-2);
+}
+.mx-field input,
+.mx-field select,
+.mx-field textarea {
+  height: var(--mx-control-desktop);
+  padding: 0 var(--mx-space-3);
+  background: var(--mx-primary-surface);
+  border: 1px solid var(--mx-hairline);
+  border-radius: var(--mx-radius-rg);
+  font-family: inherit;
+  font-size: var(--mx-body-large-size);
+  color: var(--mx-primary);
+  transition: border-color var(--mx-duration-fast) var(--mx-ease);
+}
+.mx-field textarea {
+  height: auto;
+  padding: var(--mx-space-3);
+  resize: vertical;
+  min-height: 96px;
+}
+.mx-field input:focus-visible,
+.mx-field select:focus-visible,
+.mx-field textarea:focus-visible {
+  outline: 2px solid var(--mx-focus-ring);
+  outline-offset: 2px;
+  border-color: var(--mx-primary);
+}
+.mx-field--error input,
+.mx-field--error select,
+.mx-field--error textarea {
+  border-color: var(--mx-error);
+}
+.mx-field__error {
+  font-size: var(--mx-body-small-size);
+  color: var(--mx-error);
+  margin-top: var(--mx-space-1);
+}
+.mx-field__hint {
+  font-size: var(--mx-body-small-size);
+  color: var(--mx-sub-text);
+  margin-top: var(--mx-space-1);
+}
+
+/* ---------- Chip / pill ---------- */
+.mx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mx-space-2);
+  height: 32px;
+  padding: 0 var(--mx-space-3);
+  background: var(--mx-on-surface-indented);
+  color: var(--mx-primary);
+  border-radius: var(--mx-radius-lx);
+  font-size: var(--mx-body-small-size);
+  line-height: 1;
+  white-space: nowrap;
+}
+.mx-chip--selected {
+  background: var(--mx-primary);
+  color: var(--mx-primary-surface);
+}
+.mx-chip--success {
+  background: var(--mx-success-bg);
+  color: var(--mx-success);
+}
+.mx-chip--error {
+  background: var(--mx-error-bg);
+  color: var(--mx-error);
+}
+.mx-chip--warning {
+  background: var(--mx-warning-bg);
+  color: var(--mx-warning);
+}
+
+/* ---------- Divider ---------- */
+.mx-divider {
+  height: 1px;
+  background: var(--mx-on-surface-2);
+  border: none;
+  margin: 0;
+}
+.mx-hairline {
+  height: 1px;
+  background: var(--mx-hairline);
+  border: none;
+}
+
+/* ---------- Pulse Indicator — DESIGN.md §5.3.1 ---------- */
+/* Normal state: dot is hidden (display:none). Only render when non-Normal. */
+.mx-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.mx-pulse--normal {
+  /* Normal: dot hidden per §5.3.1 — do not render */
+  display: none;
+}
+.mx-pulse--calibration { background: var(--mx-pulse-calibration); } /* #8B6914 */
+.mx-pulse--exam        { background: var(--mx-pulse-exam); }        /* #3F7A4A */
+.mx-pulse--alert       { background: var(--mx-pulse-alert); }       /* #A93F3F */

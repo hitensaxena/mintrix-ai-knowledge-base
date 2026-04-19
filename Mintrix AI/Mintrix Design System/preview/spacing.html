@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Spacing</title>
+<style>
+@font-face { font-family: 'IBM Plex Sans'; src: url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations'); font-weight: 100 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('../fonts/IBMPlexSans-Italic-VariableFont_wdth_wght.ttf') format('truetype-variations'); font-weight: 100 700; font-style: italic; font-display: swap; }
+:root {
+  --mx-base-surface:#FAF8F5; --mx-on-surface-indented:#F2EFEC; --mx-on-surface-2:#F4F4F4; --mx-primary-surface:#FFFFFF;
+  --mx-primary:#333333; --mx-sub-text:#4D4D4D; --mx-hairline:#E5E1DC;
+  --mx-error:#A93F3F; --mx-warning:#8B6914; --mx-success:#3F7A4A;
+  --mx-pulse-calibration:#8B6914; --mx-pulse-exam:#3F7A4A; --mx-pulse-alert:#A93F3F; 
+  --mx-radius-rg:8px; --mx-radius-md:12px; --mx-radius-lx:16px;
+  --mx-font-family:'IBM Plex Sans', system-ui, sans-serif;
+}
+html,body { font-family:var(--mx-font-family); color:var(--mx-primary); }
+.mx-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:40px; padding:0 24px; border-radius:12px; border:none; font-family:inherit; font-size:16px; font-weight:500; cursor:pointer; }
+.mx-btn:disabled { background:var(--mx-on-surface-2); color:var(--mx-sub-text); }
+.mx-btn--primary { background:var(--mx-primary); color:#fff; }
+.mx-btn--secondary { background:var(--mx-on-surface-indented); color:var(--mx-primary); }
+.mx-btn--ghost { background:transparent; color:var(--mx-sub-text); font-size:14px; height:auto; padding:8px 0; }
+.mx-btn--mobile { height:48px; width:100%; }
+.mx-chip { display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px; background:var(--mx-on-surface-indented); color:var(--mx-primary); border-radius:16px; font-size:14px; line-height:1; }
+.mx-chip--selected { background:var(--mx-primary); color:#fff; }
+.mx-pulse { width:8px; height:8px; border-radius:50%; display:inline-block; }
+.mx-pulse--calibration { background:var(--mx-pulse-calibration); }
+.mx-pulse--normal { display:none; }
+.mx-pulse--exam { background:var(--mx-pulse-exam); }
+</style>
+<style>
+  body { margin: 0; padding: 24px; background:#FAF8F5; font-family: 'IBM Plex Sans', sans-serif; }
+  .row { display: flex; flex-direction: column; gap: 8px; }
+  .spec { display: flex; align-items: center; gap: 14px; }
+  .tag { width: 48px; font-size: 12px; color:#4D4D4D; font-variant-numeric: tabular-nums; }
+  .bar { background:#333; height: 10px; border-radius: 2px; }
+  .lab { font-size: 12px; color:#4D4D4D; }
+</style></head>
+<body>
+  <div class="row">
+    <div class="spec"><div class="tag">4px</div><div class="bar" style="width:4px"></div><div class="lab">space-1</div></div>
+    <div class="spec"><div class="tag">8px</div><div class="bar" style="width:8px"></div><div class="lab">space-2 · base unit</div></div>
+    <div class="spec"><div class="tag">12px</div><div class="bar" style="width:12px"></div><div class="lab">space-3</div></div>
+    <div class="spec"><div class="tag">16px</div><div class="bar" style="width:16px"></div><div class="lab">space-4 · mobile gutter</div></div>
+    <div class="spec"><div class="tag">24px</div><div class="bar" style="width:24px"></div><div class="lab">space-5 · card padding</div></div>
+    <div class="spec"><div class="tag">32px</div><div class="bar" style="width:32px"></div><div class="lab">space-6</div></div>
+    <div class="spec"><div class="tag">48px</div><div class="bar" style="width:48px"></div><div class="lab">space-8 · mobile control</div></div>
+    <div class="spec"><div class="tag">72px</div><div class="bar" style="width:72px"></div><div class="lab">space-12 · footer height</div></div>
+  </div>
+</body></html>

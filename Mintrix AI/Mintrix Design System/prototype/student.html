@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student First-Run — Mintrix Onboarding</title>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations');font-weight:100 700;font-style:normal;font-display:swap}
+:root{
+  --base:#FAF8F5;--indent:#F2EFEC;--s2:#F4F4F4;--white:#FFFFFF;
+  --ink:#333333;--sub:#4D4D4D;--dis:#A6A6A6;--hair:#E5E1DC;--div:#EDEAE5;
+  --success:#3F7A4A;--success-bg:#E8EFE6;--error:#A93F3F;--error-bg:#F0E2E0;--warning:#8B6914;--warning-bg:#F2EAD8;
+  --r-rg:8px;--r-md:12px;--r-lx:16px;
+  --font:'IBM Plex Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--base);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+
+/* PAGE TOP BAR */
+.page-topbar{height:48px;border-bottom:1px solid var(--hair);display:flex;align-items:center;padding:0 24px;gap:12px;background:var(--base);flex-shrink:0}
+.page-topbar a{font-size:13px;color:var(--sub);text-decoration:none;display:flex;align-items:center;gap:4px}
+.page-topbar a:hover{color:var(--ink)}
+.page-topbar .sep{color:var(--dis);font-size:13px}
+.page-topbar .wordmark{font-size:13px;font-weight:600}
+.page-topbar .persona-label{font-size:13px;color:var(--sub)}
+
+/* STAGE */
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;padding:32px 24px 48px;gap:16px}
+.phone-meta{display:flex;align-items:center;gap:16px}
+.phone-meta-label{font-size:12px;color:var(--sub);font-weight:500;letter-spacing:.03em}
+.screen-counter{font-size:12px;color:var(--sub)}
+.nav-wrapper{display:flex;align-items:center;gap:20px}
+.nav-arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--hair);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);transition:background .15s;flex-shrink:0}
+.nav-arrow:hover{background:var(--indent)}
+.nav-arrow:disabled{opacity:.3;cursor:not-allowed}
+
+/* PHONE FRAME */
+.phone{width:390px;height:844px;border:1.5px solid var(--hair);border-radius:36px;box-shadow:0 8px 40px rgba(28,27,31,.12);background:var(--white);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0}
+.status-bar{height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--white)}
+.status-time{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.status-icons{font-size:12px;letter-spacing:.05em;color:var(--ink)}
+.app-bar{height:48px;border-bottom:1px solid var(--hair);display:flex;align-items:center;padding:0 16px;flex-shrink:0;background:var(--white);gap:8px}
+.app-bar-back{width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:var(--r-rg);flex-shrink:0;color:var(--ink)}
+.app-bar-title{flex:1;text-align:center;font-size:16px;font-weight:500}
+.app-bar-action{width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:var(--r-rg);flex-shrink:0;color:var(--ink)}
+.screen-content{flex:1;overflow-y:auto;padding:16px;background:var(--base)}
+.screen-content::-webkit-scrollbar{display:none}
+.tab-bar{height:56px;border-top:1px solid var(--hair);display:flex;align-items:center;background:var(--white);flex-shrink:0}
+.tab-item{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--dis)}
+.tab-item.active{color:var(--ink)}
+.tab-item span{font-size:10px;font-weight:500}
+.screen{display:none}
+.screen.active{display:flex;flex-direction:column;height:100%}
+
+/* ---- COMPONENT STYLES ---- */
+.mob-h2{font-size:22px;font-weight:400;line-height:1.28;letter-spacing:-.01em;margin-bottom:6px}
+.mob-body{font-size:14px;color:var(--sub);line-height:1.5;margin-bottom:20px}
+.mob-sub{font-size:13px;color:var(--sub);line-height:1.5}
+.btn-primary{width:100%;height:52px;background:var(--ink);color:#fff;border:none;border-radius:var(--r-md);font-family:var(--font);font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:hover{opacity:.88}
+.cta-area{padding:12px 16px 16px;background:var(--white);border-top:1px solid var(--div);flex-shrink:0}
+.ghost-link{font-size:13px;color:var(--sub);background:none;border:none;font-family:var(--font);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px;display:inline-block}
+.section-title{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:16px 0 10px}
+.divider-line{border:none;border-top:1px solid var(--div);margin:16px 0}
+.chip{display:inline-flex;align-items:center;padding:6px 12px;background:var(--indent);border-radius:var(--r-lx);font-size:13px;color:var(--ink);white-space:nowrap}
+.chip.success{background:var(--success-bg);color:var(--success)}
+.chip.warning{background:var(--warning-bg);color:var(--warning)}
+
+/* SCREEN 0 — Privacy (full-bleed, white bg) */
+.privacy-screen{background:var(--white)!important}
+.privacy-header{height:180px;background:var(--indent);display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:0}
+.privacy-body{padding:24px;flex:1;overflow-y:auto}
+.privacy-body::-webkit-scrollbar{display:none}
+.privacy-eyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-bottom:8px}
+.privacy-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
+.privacy-item-icon{width:28px;height:28px;border-radius:var(--r-rg);background:var(--indent);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--sub)}
+.privacy-item-text h4{font-size:14px;font-weight:500;margin-bottom:2px}
+.privacy-item-text p{font-size:13px;color:var(--sub);line-height:1.4}
+.privacy-footer-note{font-size:13px;color:var(--sub);line-height:1.5;text-align:center;padding:0 8px}
+
+/* SCREEN 1 — Avatar */
+.avatar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.avatar-option{border:2px solid transparent;border-radius:var(--r-md);padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:border-color .15s}
+.avatar-option.selected{border-color:var(--ink)}
+.avatar-circle{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600}
+.avatar-option span{font-size:11px;color:var(--sub)}
+.mob-field{margin-bottom:14px}
+.mob-field label{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.mob-input{width:100%;height:48px;border:1px solid var(--hair);border-radius:var(--r-rg);background:var(--white);font-family:var(--font);font-size:15px;color:var(--ink);padding:0 14px;outline:none}
+.mob-input:focus{border-color:#999}
+.privacy-note-small{font-size:12px;color:var(--dis);line-height:1.5;margin-top:8px}
+
+/* SCREEN 2 — Student Home */
+.tutor-card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(28,27,31,.06)}
+.tutor-header{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin-bottom:4px}
+.tutor-title{font-size:15px;font-weight:500;margin-bottom:4px}
+.tutor-sub{font-size:13px;color:var(--sub);margin-bottom:14px}
+.btn-primary-sm{width:100%;height:48px;background:var(--ink);color:#fff;border:none;border-radius:var(--r-md);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.gap-map-card{background:var(--indent);border-radius:var(--r-rg);padding:14px 16px;margin-bottom:12px}
+.gap-map-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.chips-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.link-btn{font-size:13px;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:2px;background:none;border:none;font-family:var(--font);cursor:pointer;padding:0}
+.streak-card{background:var(--success-bg);border-radius:var(--r-rg);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.streak-card p{font-size:14px;color:var(--success);font-weight:500}
+.streak-card span{font-size:13px;color:var(--success)}
+.app-bar-home-left{font-size:15px;font-weight:600;flex:1;padding-left:4px}
+</style>
+</head>
+<body>
+
+<header class="page-topbar">
+  <a href="index.html"><i data-lucide="arrow-left" style="width:14px;height:14px"></i> All personas</a>
+  <span class="sep">|</span>
+  <span class="wordmark">Mintrix</span>
+  <span class="sep">|</span>
+  <span class="persona-label">Student</span>
+</header>
+
+<div class="stage">
+  <div class="phone-meta">
+    <span class="phone-meta-label">Mobile · 3 screens</span>
+    <span class="screen-counter" id="counter">Screen 1 of 3</span>
+  </div>
+
+  <div class="nav-wrapper">
+    <button class="nav-arrow" id="btn-prev" onclick="navigate(-1)" disabled>
+      <i data-lucide="chevron-left" style="width:20px;height:20px"></i>
+    </button>
+
+    <div class="phone">
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <span class="status-icons">●●● ▌▌▌ 🔋</span>
+      </div>
+
+      <!-- ==================== SCREEN 0: PRIVACY CARD ==================== -->
+      <div class="screen active" id="screen-0" style="background:var(--white)">
+        <!-- Full-bleed header, no app bar -->
+        <div class="privacy-header">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+            <div style="width:64px;height:64px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;color:var(--ink)">
+              <i data-lucide="shield-check" style="width:32px;height:32px"></i>
+            </div>
+            <span style="font-size:13px;color:var(--sub);font-weight:500">Your privacy, explained.</span>
+          </div>
+        </div>
+
+        <div class="privacy-body">
+          <div class="privacy-eyebrow">Before you start — here's the deal.</div>
+          <h2 class="mob-h2" style="margin-bottom:16px">What Mintrix shares.</h2>
+
+          <div class="privacy-item">
+            <div class="privacy-item-icon"><i data-lucide="eye" style="width:14px;height:14px"></i></div>
+            <div class="privacy-item-text">
+              <h4>Teachers see</h4>
+              <p>Your attendance and how you're doing in class topics. Not your private notes or tutor chats.</p>
+            </div>
+          </div>
+          <div class="privacy-item">
+            <div class="privacy-item-icon"><i data-lucide="users" style="width:14px;height:14px"></i></div>
+            <div class="privacy-item-text">
+              <h4>Parents see</h4>
+              <p>Your attendance and a weekly summary. They don't see your individual questions to the Tutor.</p>
+            </div>
+          </div>
+          <div class="privacy-item">
+            <div class="privacy-item-icon"><i data-lucide="lock" style="width:14px;height:14px"></i></div>
+            <div class="privacy-item-text">
+              <h4>Stays with you</h4>
+              <p>Your Tutor conversations, your Gap Map, your personal notes.</p>
+            </div>
+          </div>
+
+          <hr class="divider-line">
+          <p class="privacy-footer-note">Mintrix will never share your data without telling you first.</p>
+        </div>
+
+        <div class="cta-area" style="background:var(--white)">
+          <button class="btn-primary" onclick="navigate(1)">Got it — let's start <i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </div>
+      </div>
+
+      <!-- ==================== SCREEN 1: AVATAR ==================== -->
+      <div class="screen" id="screen-1">
+        <div class="app-bar">
+          <div class="app-bar-back" onclick="navigate(-1)"><i data-lucide="arrow-left" style="width:20px;height:20px"></i></div>
+          <div class="app-bar-title">Make it yours</div>
+          <div style="width:36px"></div>
+        </div>
+        <div class="screen-content" style="background:var(--white)">
+          <h2 class="mob-h2">Pick how you show up.</h2>
+          <p class="mob-body">Your avatar appears on your profile. You can change it anytime.</p>
+
+          <div class="avatar-grid">
+            <div class="avatar-option selected" onclick="selectAvatar(this)">
+              <div class="avatar-circle" style="background:#E8EFE6">P</div>
+              <span>Forest</span>
+            </div>
+            <div class="avatar-option" onclick="selectAvatar(this)">
+              <div class="avatar-circle" style="background:#F0E2E0">R</div>
+              <span>Coral</span>
+            </div>
+            <div class="avatar-option" onclick="selectAvatar(this)">
+              <div class="avatar-circle" style="background:#F2EAD8">S</div>
+              <span>Sand</span>
+            </div>
+            <div class="avatar-option" onclick="selectAvatar(this)">
+              <div class="avatar-circle" style="background:#F2EFEC">A</div>
+              <span>Stone</span>
+            </div>
+            <div class="avatar-option" onclick="selectAvatar(this)">
+              <div class="avatar-circle" style="background:#E0ECF0">M</div>
+              <span>Sky</span>
+            </div>
+            <div class="avatar-option" onclick="selectAvatar(this)">
+              <div class="avatar-circle" style="background:#EDE8F5">T</div>
+              <span>Lilac</span>
+            </div>
+          </div>
+
+          <div class="mob-field">
+            <label>What should we call you?</label>
+            <input class="mob-input" type="text" value="Priya" placeholder="Nickname or first name">
+          </div>
+
+          <p class="privacy-note-small">This is just for your Mintrix space — not shown to parents or teachers unless you choose.</p>
+        </div>
+        <div class="cta-area" style="background:var(--white)">
+          <button class="btn-primary" onclick="navigate(1)">Save &amp; start learning <i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </div>
+      </div>
+
+      <!-- ==================== SCREEN 2: STUDENT HOME ==================== -->
+      <div class="screen" id="screen-2">
+        <div class="app-bar">
+          <div class="app-bar-home-left">Hi, Priya</div>
+          <div class="app-bar-action"><i data-lucide="bell" style="width:20px;height:20px"></i></div>
+        </div>
+        <div class="screen-content">
+          <!-- Tutor card -->
+          <div class="tutor-card">
+            <div class="tutor-header">Tutor</div>
+            <div class="tutor-title">Math · Chapter 4: Fractions</div>
+            <div class="tutor-sub">Ready to continue where you left off?</div>
+            <button class="btn-primary-sm"><i data-lucide="message-circle" style="width:16px;height:16px"></i> Ask Tutor</button>
+          </div>
+
+          <!-- Gap Map -->
+          <div class="gap-map-card">
+            <div class="gap-map-title">Your Gap Map · Math</div>
+            <div class="chips-row">
+              <span class="chip success">Addition</span>
+              <span class="chip success">Multiplication</span>
+              <span class="chip warning">Fractions</span>
+            </div>
+            <button class="link-btn">View full Gap Map →</button>
+          </div>
+
+          <!-- Study streak -->
+          <div class="streak-card">
+            <i data-lucide="zap" style="width:20px;height:20px;color:var(--success)"></i>
+            <div>
+              <p>3-day streak</p>
+              <span>Keep it up.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-bar">
+          <div class="tab-item active">
+            <i data-lucide="message-circle" style="width:20px;height:20px"></i>
+            <span>Home</span>
+          </div>
+          <div class="tab-item">
+            <i data-lucide="book-open" style="width:20px;height:20px"></i>
+            <span>Library</span>
+          </div>
+          <div class="tab-item">
+            <i data-lucide="map" style="width:20px;height:20px"></i>
+            <span>Gap Map</span>
+          </div>
+          <div class="tab-item">
+            <i data-lucide="sparkles" style="width:20px;height:20px"></i>
+            <span>Ask</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /phone -->
+
+    <button class="nav-arrow" id="btn-next" onclick="navigate(1)">
+      <i data-lucide="chevron-right" style="width:20px;height:20px"></i>
+    </button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 3;
+let current = 0;
+function navigate(dir) {
+  const next = current + dir;
+  if (next < 0 || next >= TOTAL) return;
+  document.getElementById('screen-' + current).classList.remove('active');
+  current = next;
+  document.getElementById('screen-' + current).classList.add('active');
+  document.getElementById('counter').textContent = 'Screen ' + (current + 1) + ' of ' + TOTAL;
+  document.getElementById('btn-prev').disabled = current === 0;
+  document.getElementById('btn-next').disabled = current === TOTAL - 1;
+}
+function selectAvatar(el) {
+  document.querySelectorAll('.avatar-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('btn-prev').disabled = true;
+  lucide.createIcons();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Motion</title>
+<style>
+@font-face { font-family: 'IBM Plex Sans'; src: url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations'); font-weight: 100 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('../fonts/IBMPlexSans-Italic-VariableFont_wdth_wght.ttf') format('truetype-variations'); font-weight: 100 700; font-style: italic; font-display: swap; }
+:root {
+  --mx-base-surface:#FAF8F5; --mx-on-surface-indented:#F2EFEC; --mx-on-surface-2:#F4F4F4; --mx-primary-surface:#FFFFFF;
+  --mx-primary:#333333; --mx-sub-text:#4D4D4D; --mx-hairline:#E5E1DC;
+  --mx-error:#A93F3F; --mx-warning:#8B6914; --mx-success:#3F7A4A;
+  --mx-pulse-calibration:#8B6914; --mx-pulse-exam:#3F7A4A; --mx-pulse-alert:#A93F3F; 
+  --mx-radius-rg:8px; --mx-radius-md:12px; --mx-radius-lx:16px;
+  --mx-font-family:'IBM Plex Sans', system-ui, sans-serif;
+}
+html,body { font-family:var(--mx-font-family); color:var(--mx-primary); }
+.mx-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:40px; padding:0 24px; border-radius:12px; border:none; font-family:inherit; font-size:16px; font-weight:500; cursor:pointer; }
+.mx-btn:disabled { background:var(--mx-on-surface-2); color:var(--mx-sub-text); }
+.mx-btn--primary { background:var(--mx-primary); color:#fff; }
+.mx-btn--secondary { background:var(--mx-on-surface-indented); color:var(--mx-primary); }
+.mx-btn--ghost { background:transparent; color:var(--mx-sub-text); font-size:14px; height:auto; padding:8px 0; }
+.mx-btn--mobile { height:48px; width:100%; }
+.mx-chip { display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px; background:var(--mx-on-surface-indented); color:var(--mx-primary); border-radius:16px; font-size:14px; line-height:1; }
+.mx-chip--selected { background:var(--mx-primary); color:#fff; }
+.mx-pulse { width:8px; height:8px; border-radius:50%; display:inline-block; }
+.mx-pulse--calibration { background:var(--mx-pulse-calibration); }
+.mx-pulse--normal { display:none; }
+.mx-pulse--exam { background:var(--mx-pulse-exam); }
+</style>
+<style>
+  body { margin: 0; padding: 24px; background:#FAF8F5; font-family:'IBM Plex Sans',sans-serif; color:#333; }
+  .row { display:flex; flex-direction:column; gap: 8px; }
+  .line { display:flex; gap: 14px; font-size: 13px; align-items:center; }
+  .k { width: 110px; color: #4D4D4D; font-size:12px; }
+  .v { font-variant-numeric: tabular-nums; }
+  .rule { font-size: 12px; color:#4D4D4D; margin-top: 14px; line-height:18px; }
+</style></head>
+<body>
+  <div class="row">
+    <div class="line"><div class="k">Duration</div><div class="v">150–200ms</div></div>
+    <div class="line"><div class="k">Easing</div><div class="v">cubic-bezier(0.2, 0, 0, 1)</div></div>
+    <div class="line"><div class="k">Hover</div><div class="v">opacity 0.92 · no lift, no scale</div></div>
+    <div class="line"><div class="k">Press</div><div class="v">opacity 0.85 · no scale</div></div>
+    <div class="line"><div class="k">Toast</div><div class="v">slide-fade in 150ms · dismiss 4s</div></div>
+    <div class="line"><div class="k">Skeleton</div><div class="v">On Surface Indented · no shimmer</div></div>
+  </div>
+  <div class="rule">Fades only. No bounce, no spring, no parallax. Skeleton is explicit: no shimmer.</div>
+</body></html>

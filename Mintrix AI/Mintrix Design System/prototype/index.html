@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mintrix — Onboarding Prototype Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans-VariableFont_wdth_wght.ttf') format('truetype-variations');font-weight:100 700;font-style:normal;font-display:swap}
+:root{
+  --base:#FAF8F5;--indent:#F2EFEC;--s2:#F4F4F4;--white:#FFFFFF;
+  --ink:#333333;--sub:#4D4D4D;--dis:#A6A6A6;--hair:#E5E1DC;--div:#EDEAE5;
+  --success:#3F7A4A;--success-bg:#E8EFE6;--error:#A93F3F;--error-bg:#F0E2E0;--warning:#8B6914;--warning-bg:#F2EAD8;
+  --r-rg:8px;--r-md:12px;--r-lx:16px;
+  --font:'IBM Plex Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--base);color:var(--ink);min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+/* TOP BAR */
+.topbar{height:52px;border-bottom:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:var(--base);position:sticky;top:0;z-index:10}
+.wordmark{font-size:16px;font-weight:600;letter-spacing:-0.01em}
+.topbar-meta{font-size:13px;color:var(--sub);display:flex;gap:16px}
+.topbar-meta span{display:flex;align-items:center;gap:4px}
+
+/* HERO */
+.hero{padding:48px 32px 32px;max-width:960px;margin:0 auto}
+.hero h1{font-size:28px;font-weight:400;line-height:1.3;letter-spacing:-0.01em;margin-bottom:8px}
+.hero p{font-size:15px;color:var(--sub);max-width:520px;line-height:1.6}
+
+/* SECTIONS */
+.section{max-width:960px;margin:0 auto;padding:0 32px 40px}
+.section-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin-bottom:16px}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+
+/* PERSONA CARD */
+.card{background:var(--white);border:1px solid var(--hair);border-radius:var(--r-rg);padding:20px;display:flex;flex-direction:column;gap:12px;transition:border-color .15s,box-shadow .15s;cursor:pointer}
+.card:hover{border-color:#ccc;box-shadow:0 2px 8px rgba(28,27,31,.06)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between}
+.card-icon{width:36px;height:36px;border-radius:var(--r-rg);background:var(--indent);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.card-badges{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.badge-mobile{background:var(--indent);color:var(--sub)}
+.badge-desktop{background:var(--ink);color:#fff}
+.badge-ready{background:var(--success-bg);color:var(--success)}
+.badge-partial{background:var(--warning-bg);color:var(--warning)}
+.badge-blocked{background:var(--error-bg);color:var(--error)}
+
+.card h3{font-size:16px;font-weight:500;line-height:1.3}
+.card p{font-size:13px;color:var(--sub);line-height:1.5;flex:1}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:4px}
+.card-screens{font-size:12px;color:var(--sub)}
+.btn-open{display:inline-flex;align-items:center;gap:6px;font-family:var(--font);font-size:13px;font-weight:500;color:var(--ink);background:var(--indent);border:none;border-radius:var(--r-md);padding:6px 14px;cursor:pointer;transition:opacity .15s}
+.btn-open:hover{opacity:.8}
+.disabled .btn-open{opacity:.4;pointer-events:none;cursor:not-allowed}
+
+/* DIVIDER */
+hr{border:none;border-top:1px solid var(--div);margin:0 32px}
+
+/* FOOTER */
+footer{max-width:960px;margin:0 auto;padding:24px 32px 48px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:var(--indent);border-radius:var(--r-lx);font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="wordmark">Mintrix</span>
+  <div class="topbar-meta">
+    <span><i data-lucide="layers" style="width:14px;height:14px"></i> Onboarding Prototype Kit</span>
+    <span><i data-lucide="monitor" style="width:14px;height:14px"></i> 5 desktop</span>
+    <span><i data-lucide="smartphone" style="width:14px;height:14px"></i> 4 mobile</span>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>8 personas. Every first-run screen.</h1>
+  <p>Click a persona to step through their onboarding flow. Screens follow the specs in <strong>Onboarding User Flows</strong> and <strong>Extended Onboarding Flows</strong>. Token-accurate — all values from DESIGN.md §2–5.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+    <a href="components.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);background:var(--indent);border-radius:var(--r-md);padding:8px 14px;font-weight:500">
+      <span style="width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center"><i data-lucide="layers" style="width:14px;height:14px"></i></span>
+      View component sheet →
+    </a>
+    <a href="mobile-wireframes.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);background:var(--indent);border-radius:var(--r-md);padding:8px 14px;font-weight:500">
+      <span style="width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center"><i data-lucide="smartphone" style="width:14px;height:14px"></i></span>
+      Mobile wireframes (AI chat) →
+    </a>
+    <a href="comparision.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);background:var(--indent);border-radius:var(--r-md);padding:8px 14px;font-weight:500">
+      <span style="width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center"><i data-lucide="columns-3" style="width:14px;height:14px"></i></span>
+      Comparison vs peers →
+    </a>
+    <a href="persona-dashboards.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);background:var(--indent);border-radius:var(--r-md);padding:8px 14px;font-weight:500">
+      <span style="width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center"><i data-lucide="layout-dashboard" style="width:14px;height:14px"></i></span>
+      Persona home screens →
+    </a>
+    <a href="generative-ui.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);background:var(--indent);border-radius:var(--r-md);padding:8px 14px;font-weight:500">
+      <span style="width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center"><i data-lucide="sparkles" style="width:14px;height:14px"></i></span>
+      Generative UI (mid-conversation) →
+    </a>
+    <a href="dashboards-compared.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);background:var(--indent);border-radius:var(--r-md);padding:8px 14px;font-weight:500">
+      <span style="width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center"><i data-lucide="grid-2x2" style="width:14px;height:14px"></i></span>
+      Dashboard · 4 systems →
+    </a>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Admin setup pipeline</div>
+  <div class="grid grid-2">
+
+    <div class="card" onclick="location.href='chain-owner.html'">
+      <div class="card-top">
+        <div class="card-icon"><i data-lucide="building-2" style="width:18px;height:18px"></i></div>
+        <div class="card-badges">
+          <span class="badge badge-desktop">Desktop</span>
+          <span class="badge badge-ready">✅ Ready</span>
+        </div>
+      </div>
+      <h3>Chain Owner</h3>
+      <p>Configure the organisation, add school instances, invite School Admins, monitor setup completion across the portfolio.</p>
+      <div class="card-footer">
+        <span class="card-screens">4 screens</span>
+        <button class="btn-open">Open <i data-lucide="arrow-right" style="width:13px;height:13px"></i></button>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='admin.html'">
+      <div class="card-top">
+        <div class="card-icon"><i data-lucide="settings" style="width:18px;height:18px"></i></div>
+        <div class="card-badges">
+          <span class="badge badge-desktop">Desktop</span>
+          <span class="badge badge-ready">✅ Ready</span>
+        </div>
+      </div>
+      <h3>School Admin</h3>
+      <p>6-phase guided setup — School Profile → Modules → Academic Structure → Staff CSV → Student CSV → Policy Activation.</p>
+      <div class="card-footer">
+        <span class="card-screens">8 screens</span>
+        <button class="btn-open">Open <i data-lucide="arrow-right" style="width:13px;height:13px"></i></button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr>
+
+<div class="section" style="padding-top:32px">
+  <div class="section-label">Mid-tier activation</div>
+  <div class="grid grid-2">
+
+    <div class="card" onclick="location.href='hod.html'">
+      <div class="card-top">
+        <div class="card-icon"><i data-lucide="git-branch" style="width:18px;height:18px"></i></div>
+        <div class="card-badges">
+          <span class="badge badge-desktop">Desktop</span>
+          <span class="badge badge-partial">⚠️ Partial</span>
+        </div>
+      </div>
+      <h3>HOD</h3>
+      <p>Confirm role, scope department (teachers / subjects / rooms), invite remaining staff, set autonomy defaults.</p>
+      <div class="card-footer">
+        <span class="card-screens">4 screens</span>
+        <button class="btn-open">Open <i data-lucide="arrow-right" style="width:13px;height:13px"></i></button>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='principal.html'">
+      <div class="card-top">
+        <div class="card-icon"><i data-lucide="shield-check" style="width:18px;height:18px"></i></div>
+        <div class="card-badges">
+          <span class="badge badge-desktop">Desktop</span>
+          <span class="badge badge-partial">⚠️ Partial</span>
+        </div>
+      </div>
+      <h3>Principal</h3>
+      <p>Minimal profile, first-run calibration tour, approve autonomy boundaries, enter Day 1–14 calibration watch state.</p>
+      <div class="card-footer">
+        <span class="card-screens">4 screens</span>
+        <button class="btn-open">Open <i data-lucide="arrow-right" style="width:13px;height:13px"></i></button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr>
+
+<div class="section" style="padding-top:32px">
+  <div class="section-label">Staff & end-user first-run</div>
+  <div class="grid">
+
+    <div class="card" onclick="location.href='teacher.html'">
+      <div class="card-top">
+        <div class="card-icon"><i data-lucide="book-open" style="width:18px;height:18px"></i></div>
+        <div class="card-badges">
+          <span class="badge badge-mobile">Mobile</span>
+          <span class="badge badge-ready">✅ Ready</span>
+        </div>
+      </div>
+      <h3>Teacher</h3>
+      <p>Profile confirm, assigned subjects & sections, timetable preview, Teacher Home with Morning Briefing.</p>
+      <div class="card-footer">
+        <span class="card-screens">4 screens</span>
+        <button class="btn-open">Open <i data-lucide="arrow-right" style="width:13px;height:13px"></i></button>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='parent.html'">
+      <div class="card-top">
+        <div class="card-icon"><i data-lucide="heart" style="width:18px;height:18px"></i></div>
+        <div class="card-badges">
+          <span class="badge badge-mobile">Mobile</span>
+          <span class="badge badge-partial">⚠️ Partial</span>
+        </div>
+      </div>
+      <h3>Parent</h3>
+      <p>OTP verification, consent capture, link children, Parent Home with child narrative and event feed.</p>
+      <div class="card-footer">
+        <span class="card-screens">4 screens</span>
+        <button class="btn-open">Open <i data-lucide="arrow-right" style="width:13px;height:13px"></i></button>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='student.html'">
+      <div class="card-top">
+        <div class="card-icon"><i data-lucide="graduation-cap" style="width:18px;height:18px"></i></div>
+        <div class="card-badges">
+          <span class="badge badge-mobile">Mobile</span>
+          <span class="badge badge-partial">⚠️ Partial</span>
+        </div>
+      </div>
+      <h3>Student</h3>
+      <p>Privacy card, avatar selection, Student Home with Tutor Agent and Gap Map.</p>
+      <div class="card-footer">
+        <span class="card-screens">3 screens</span>
+        <button class="btn-open">Open <i data-lucide="arrow-right" style="width:13px;height:13px"></i></button>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='ops.html'">
+      <div class="card-top">
+        <div class="card-icon"><i data-lucide="truck" style="width:18px;height:18px"></i></div>
+        <div class="card-badges">
+          <span class="badge badge-mobile">Mobile</span>
+          <span class="badge badge-ready">✅ Ready</span>
+        </div>
+      </div>
+      <h3>Operational Staff</h3>
+      <p>Transport Manager example — profile, route setup, vehicle roster, Transport Home. (8 sub-roles share this entry pattern.)</p>
+      <div class="card-footer">
+        <span class="card-screens">4 screens</span>
+        <button class="btn-open">Open <i data-lucide="arrow-right" style="width:13px;height:13px"></i></button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <span class="chip"><i data-lucide="info" style="width:12px;height:12px"></i> Token-accurate — DESIGN.md §2–5</span>
+  <span class="chip"><i data-lucide="file-text" style="width:12px;height:12px"></i> Specs: Onboarding User Flows + Extended Onboarding Flows</span>
+  <span class="chip"><i data-lucide="calendar" style="width:12px;height:12px"></i> 2026-04-18</span>
+</footer>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>
