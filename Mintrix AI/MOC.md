@@ -38,6 +38,8 @@ Welcome to the Mintrix AI Knowledge Graph. This vault is the "Architecture Bible
 - [[Textbook Indexing]]: RAG pipeline for [[Student Learning Agent]] context.
 - [[Effective Teaching Time]]: Capacity measurement.
 - [[TeachingPeriod]]: The atomic unit of time.
+- [[Time Structure]]: Explicit temporal entity model for academic and operational cycles.
+- [[Timetable Engine Logic]]: Conflict rules, template-based generation, and versioning.
 
 ## 5. The Human Ecosystem (Personas)
 *Every human has a personal agent shaped by their specific world.*
@@ -50,7 +52,8 @@ Welcome to the Mintrix AI Knowledge Graph. This vault is the "Architecture Bible
 - [[Parent]]: Informed participant.
 - [[Student]]: The primary learner.
 - [[Chain Owner]]: Scale control.
-- **[[Operational Staff]]**: [[School Clerk]], [[Fee Counter Staff]], [[Transport Manager]], [[Sports Faculty]], [[Librarian]], [[Inventory Manager]].
+- [[Tutor]]: Personalized AI learning companion paired with [[Student Learning Agent]].
+- **[[Operational Staff]]**: [[School Clerk]], [[Fee Counter Staff]], [[Transport Manager]], [[Sports Faculty]], [[Librarian]], [[Inventory Manager]], [[Gate Keeper]], [[Peon]].
 
 ## 6. Agentive Experience (AX) & Design
 *Designing for active partners, not just tools.*
@@ -62,6 +65,9 @@ Welcome to the Mintrix AI Knowledge Graph. This vault is the "Architecture Bible
 - [[Calibration Period]]: The initial learning phase for the [[Behavioral Model]].
 - [[Comparison View]] & [[Event Card]]: Key interface patterns.
 - [[School Chatbot Receptionist]]: Public-facing AI front desk — converts any school website into authenticated chat.
+- [[DESIGN]]: Mintrix design system — tokens, typography, spacing, motion, component geometry.
+- [[DesignFlows]]: High-level map of 18 design flows across 5 product clusters.
+- [[Screen Flow Specs]]: AI-ready, self-contained screen prompts for every product flow.
 
 ## 7. Setup, Operations & Governance
 *System health, authority, and institutional processes.*
@@ -74,6 +80,11 @@ Welcome to the Mintrix AI Knowledge Graph. This vault is the "Architecture Bible
 - [[Integration Layer]]: ERP, GPS, and Biometric connections.
 - [[Setup and Onboarding]]: Hierarchical delegation pipeline.
 - [[Setup Modes]]: Express, Guided, and Enterprise paths.
+- [[Onboarding Flows Index]]: Master entry point for every onboarding flow.
+- [[Onboarding User Flows]]: Persona-level first-run flow spec (senior actors).
+- [[Extended Onboarding Flows]]: Sub-role, ERP, Express, and Calibration flows.
+- [[Onboarding UX Research]]: Persona-lens onboarding research with vault citations.
+- [[Onboarding Screen Specs]]: Stitch-ready specs for the critical-path onboarding screens.
 - [[Internal Setup Engine]]: Provisioning and configuration tools.
 - [[Custom Departments]]: Specialized programs as first-class citizens.
 - [[System Edge Cases]] & [[Short-Term Event Management]].
